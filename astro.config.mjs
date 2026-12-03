@@ -18,6 +18,8 @@ export default defineConfig({
   site: 'https://began-zhao.github.io',
   base: BASE,
   trailingSlash: 'always',
+  // 开发工具栏会挡住截图检查，用不上，关掉
+  devToolbar: { enabled: false },
   integrations: [
     mdx(),
     sitemap(),

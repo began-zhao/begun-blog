@@ -1,35 +1,67 @@
 ---
-import { getCollection } from 'astro:content';
+// 古法编程：书架 + 各栏目卡片 + 最近更新
 import Base from '../../layouts/Base.astro';
-import { url, LEGACY_SECTIONS } from '../../lib/site';
+import Bookshelf from '../../components/Bookshelf.astro';
+import { url, legacyTitle, formatDate } from '../../lib/site';
+import { getLegacyBooks } from '../../lib/legacy';
 
-const entries = await getCollection('legacy');
-const shelves = LEGACY_SECTIONS.map((s) => ({
-  ...s,
-  count: entries.filter((e) => e.id === s.id || e.id.startsWith(s.id + '/')).length,
-  href: url(s.id),
-}));
+const { books, total, entries } = await getLegacyBooks();
+const recent = entries
+  .filter((e) => e.data.date && e.id.includes('/'))
+  .sort((a, b) => b.data.date!.valueOf() - a.data.date!.valueOf())
+  .slice(0, 8);
+const years = entries.map((e) => e.data.date?.getFullYear()).filter((y): y is number => !!y);
+const span = `${Math.min(...years)}–${Math.max(...years)}`;
 ---
-<Base title="古法编程" description="2019–2024 年的 Java 后端、运维与设计笔记">
-  <h1>古法编程</h1>
-  <p class="lead">AI 时代之前手写代码的那些年：Java 后端、计算机基础、运维与产品设计笔记，共 {entries.length} 篇。</p>
-  <ul class="shelves">
-    {shelves.map((s) => (
-      <li>
-        <a href={s.href}>
-          <strong>{s.label}</strong>
-          <span>{s.desc}</span>
-          <em>{s.count} 篇</em>
-        </a>
-      </li>
-    ))}
-  </ul>
+<Base title="古法编程" description={`AI 时代之前手写代码的那些年：Java 后端、计算机基础、运维与产品设计笔记，共 ${total} 篇。`}>
+  <div class="tone">
+    <header class="intro">
+      <p class="eyebrow">{span} · {total} 篇</p>
+      <h1 class="page-title">古法编程</h1>
+      <p class="page-lead">AI 时代之前，一行一行手写代码的那些年。Java 后端、计算机基础、运维与产品设计笔记都原样保存在这里；有些内容可能已经过时，图片也有一部分失效了，权当一份存档。</p>
+    </header>
+
+    <div class="shelf-wrap"><Bookshelf books={books} /></div>
+
+    <ul class="sections">
+      {books.map((b) => (
+        <li>
+          <a href={url(b.id)}>
+            <span class="name">{b.label}</span>
+            <span class="desc">{b.desc}</span>
+            <span class="count">{b.count} 篇</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <section class="recent" aria-labelledby="recent-h">
+      <h2 id="recent-h">最后写下的几篇</h2>
+      <ol>
+        {recent.map((e) => (
+          <li><a href={url(e.id)}>{legacyTitle(e)}</a><time datetime={e.data.date!.toISOString()}>{formatDate(e.data.date)}</time></li>
+        ))}
+      </ol>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .lead { color: var(--muted); }
-  .shelves { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
-  .shelves a { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); text-decoration: none; height: 100%; }
-  .shelves a:hover { border-color: var(--accent); }
-  .shelves span, .shelves em { color: var(--muted); font-size: 0.875rem; font-style: normal; }
+  .tone { --accent-text: var(--legacy); }
+  .eyebrow { color: var(--legacy); }
+  .intro { margin-bottom: 2.5rem; }
+  .shelf-wrap { padding: 2rem 1rem 0; border-radius: 14px; background: var(--legacy-soft); margin-bottom: 2.5rem; overflow: hidden; }
+  .sections { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .sections a { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; height: 100%; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
+  .sections a:hover { border-color: var(--legacy); transform: translateY(-1px); }
+  .name { font-family: var(--font-serif); font-weight: 700; font-size: 1.1rem; }
+  .count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--legacy); align-self: center; }
+  .desc { grid-column: 1 / -1; color: var(--text-2); font-size: 0.88rem; }
+  .recent { margin-top: 3rem; }
+  .recent h2 { font-family: var(--font-serif); font-size: 1.3rem; margin: 0 0 1rem; }
+  .recent ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+  .recent li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
+  .recent a { color: var(--text); text-decoration: none; }
+  .recent a:hover { color: var(--legacy); text-decoration: underline; }
+  .recent time { flex: none; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
 </style>

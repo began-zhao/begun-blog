@@ -1,15 +1,24 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
-import { url, AI_STAGE_META } from '../../lib/site';
+import { url, AI_STAGE_META, readingMinutes } from '../../lib/site';
+import { getAiPosts, type AiPost } from '../../lib/ai';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('ai', (e) => import.meta.env.DEV || !e.data.draft);
-  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const posts = await getAiPosts();
+  return posts.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: posts[i - 1] ?? null, next: posts[i + 1] ?? null },
+  }));
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
+interface Props {
+  entry: AiPost;
+  prev: AiPost | null;
+  next: AiPost | null;
+}
+const { entry, prev, next } = Astro.props;
+const { Content, headings } = await render(entry);
 const stage = AI_STAGE_META[entry.data.stage];
 const crumbs = [
   { href: url('ai'), label: 'AI 学习路线' },
@@ -20,8 +29,38 @@ const crumbs = [
   title={entry.data.title}
   description={entry.data.description}
   date={entry.data.date}
-  tags={entry.data.tags}
+  updated={entry.data.updated}
+  minutes={readingMinutes(entry.body)}
+  tags={entry.data.tags.map((t) => ({ label: t, href: url(`ai/tags/${t}`) }))}
   crumbs={crumbs}
+  headings={headings}
+  tone="ai"
 >
+  {entry.data.draft && <p class="draft-note">草稿：只在本地开发时显示，正式构建不会发布。</p>}
   <Content />
+  <nav slot="after" class="pager" aria-label="学习路线上的上一篇和下一篇">
+    {prev ? (
+      <a class="prev" href={url(`ai/${prev.id}`)}>
+        <small>上一篇 · {AI_STAGE_META[prev.data.stage].label}</small>
+        <span>{prev.data.title}</span>
+      </a>
+    ) : <span />}
+    {next ? (
+      <a class="next" href={url(`ai/${next.id}`)}>
+        <small>下一篇 · {AI_STAGE_META[next.data.stage].label}</small>
+        <span>{next.data.title}</span>
+      </a>
+    ) : <span />}
+  </nav>
 </Article>
+
+<style>
+  .draft-note { padding: 0.5rem 0.9rem; border-radius: 8px; background: color-mix(in srgb, #d97706 12%, transparent); color: #b45309; font-size: 0.9rem; }
+  .pager { max-width: var(--measure); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3.5rem; }
+  .pager a { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.9rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: var(--text); transition: border-color 0.15s, transform 0.15s; }
+  .pager a:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .pager small { color: var(--muted); font-size: 0.78rem; }
+  .pager span { font-weight: 600; line-height: 1.45; }
+  .pager .next { text-align: right; }
+  @media (max-width: 560px) { .pager { grid-template-columns: 1fr; } .pager .next { text-align: left; } }
+</style>

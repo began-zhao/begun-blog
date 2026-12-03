@@ -2,7 +2,8 @@ import type { CollectionEntry } from 'astro:content';
 
 export const SITE = {
   title: '咖飞',
-  description: 'AI 知识分享，以及一些「古法编程」的旧笔记',
+  tagline: 'AI 学习笔记',
+  description: '从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。',
   author: '咖飞',
   repo: 'https://github.com/began-zhao/begun-blog',
 };
@@ -17,12 +18,20 @@ export function url(path = ''): string {
 }
 
 export const AI_STAGE_META = {
-  basics: { label: '基础', desc: '机器学习与深度学习的基本概念' },
-  llm: { label: 'LLM', desc: '大语言模型的原理与使用' },
-  rag: { label: 'RAG', desc: '检索增强生成：让模型用上你的数据' },
-  agent: { label: 'Agent', desc: '工具调用、规划与多智能体' },
-  engineering: { label: '工程化', desc: '评测、部署、成本与可观测性' },
+  basics: { label: '基础', en: 'Foundations', desc: '机器学习、深度学习与神经网络的基本概念，读懂后面内容的底子' },
+  llm: { label: 'LLM', en: 'Language Models', desc: '大语言模型怎么工作、怎么用好：Token、上下文、采样与 Prompt' },
+  rag: { label: 'RAG', en: 'Retrieval', desc: '检索增强生成：向量检索、切块与重排，让模型用上你的数据' },
+  agent: { label: 'Agent', en: 'Agents', desc: '工具调用、规划与记忆，从单个函数调用走到多步自主任务' },
+  engineering: { label: '工程化', en: 'Engineering', desc: '评测、部署、成本与可观测性，把 Demo 变成能上线的系统' },
 } as const;
+
+/** 首页「专题」：按标签聚合的文章合集 */
+export const AI_TOPICS = [
+  { tag: 'Prompt', label: 'Prompt 工程', desc: '把需求写成模型听得懂的话' },
+  { tag: 'RAG', label: '检索增强', desc: '向量库、切块、召回与重排' },
+  { tag: 'Agent', label: 'Agent 设计', desc: '工具、规划、记忆与多智能体' },
+  { tag: '原理', label: '模型原理', desc: 'Transformer、注意力与训练' },
+] as const;
 
 /** 「古法编程」下的一级栏目，顺序即书架顺序 */
 export const LEGACY_SECTIONS = [
@@ -45,4 +54,12 @@ export function legacyTitle(entry: CollectionEntry<'legacy'>): string {
 export function formatDate(d?: Date): string {
   if (!d) return '';
   return d.toISOString().slice(0, 10);
+}
+
+/** 估算阅读时长：中文按每分钟 400 字，英文按每分钟 200 词 */
+export function readingMinutes(body = ''): number {
+  const text = body.replace(/```[\s\S]*?```/g, ' ').replace(/<[^>]+>/g, ' ');
+  const cjk = (text.match(/[\u3400-\u9fff]/g) || []).length;
+  const words = (text.match(/[A-Za-z0-9_]+/g) || []).length;
+  return Math.max(1, Math.round(cjk / 400 + words / 200));
 }

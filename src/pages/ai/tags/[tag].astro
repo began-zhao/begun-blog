@@ -1,0 +1,31 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { url, AI_TOPICS } from '../../../lib/site';
+import { getAiPosts, allTags, byRoute, type AiPost } from '../../../lib/ai';
+
+export async function getStaticPaths() {
+  const posts = await getAiPosts();
+  return allTags(posts).map(({ tag }) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)).sort(byRoute) },
+  }));
+}
+
+interface Props { tag: string; posts: AiPost[] }
+const { tag, posts } = Astro.props;
+const topic = AI_TOPICS.find((t) => t.tag === tag);
+---
+<Base title={topic ? topic.label : `#${tag}`} description={topic?.desc}>
+  <p class="eyebrow"><a href={url('ai')}>AI 学习路线</a> / 专题</p>
+  <h1 class="page-title">{topic ? topic.label : `#${tag}`}</h1>
+  <p class="page-lead">{topic ? topic.desc + '。' : ''}共 {posts.length} 篇，按学习路线顺序排列。</p>
+  <ul class="grid">
+    {posts.map((p) => <li><PostCard post={p} /></li>)}
+  </ul>
+</Base>
+
+<style>
+  .eyebrow a { color: inherit; }
+  .grid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+</style>

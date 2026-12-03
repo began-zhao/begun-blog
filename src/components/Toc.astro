@@ -1,0 +1,50 @@
+---
+// 文章目录：只取 h2 / h3。滚动时高亮当前小节。
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+{items.length >= 2 && (
+  <nav class="toc" aria-label="本文目录">
+    <p class="toc-title">本文目录</p>
+    <ol>
+      {items.map((h) => (
+        <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<style>
+  .toc { font-size: 0.84rem; line-height: 1.5; }
+  .toc-title { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
+  ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border); }
+  li { margin: 0; }
+  a { display: block; padding: 0.25rem 0 0.25rem 0.85rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
+  .d3 a { padding-left: 1.7rem; font-size: 0.8rem; }
+  a:hover { color: var(--text); }
+  a.active { color: var(--tone, var(--accent-text)); border-left-color: var(--tone, var(--accent)); font-weight: 600; }
+</style>
+
+<script>
+  // 当前小节 = 最后一个已经滚过视口上方 30% 位置的标题
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const targets = links
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter((el): el is HTMLElement => !!el);
+  if (targets.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = innerHeight * 0.3;
+      let idx = 0;
+      targets.forEach((t, i) => { if (t.getBoundingClientRect().top <= line) idx = i; });
+      links.forEach((a, i) => a.classList.toggle('active', i === idx));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+</script>

@@ -1,39 +1,61 @@
 ---
+// 文章页：侧边栏（可选） | 正文 | 目录（可选）
+// ≥1240px 三栏；960–1239px 侧边栏 + 正文；更窄只有正文，侧边栏收成顶部的折叠块。
+import type { MarkdownHeading } from 'astro';
 import Base from './Base.astro';
+import Toc from '../components/Toc.astro';
 import { formatDate } from '../lib/site';
 
 interface Props {
   title: string;
   description?: string;
   date?: Date;
-  tags?: string[];
+  updated?: Date;
+  minutes?: number;
+  tags?: { label: string; href?: string }[];
   crumbs?: { href: string; label: string }[];
+  headings?: MarkdownHeading[];
+  /** 'ai' 用靛蓝主色，'legacy'（古法编程）用暖棕 */
+  tone?: 'ai' | 'legacy';
+  /** 侧边栏折叠块的标题（窄屏） */
+  sidebarLabel?: string;
 }
-const { title, description, date, tags = [], crumbs = [] } = Astro.props;
+const {
+  title, description, date, updated, minutes, tags = [], crumbs = [], headings = [], tone = 'ai',
+  sidebarLabel = '本栏目文章',
+} = Astro.props;
 const hasSidebar = Astro.slots.has('sidebar');
+const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 2;
 ---
-<Base title={title} description={description}>
-  <div class:list={['article-grid', { 'with-sidebar': hasSidebar }]}>
+<Base title={title} description={description} wide>
+  <div class:list={['layout', `tone-${tone}`, { 'has-sidebar': hasSidebar, 'has-toc': hasToc }]}>
     {hasSidebar && (
-      <aside class="sidebar" aria-label="本栏目文章">
-        <details class="sidebar-toggle" open>
-          <summary>本栏目文章</summary>
-          <slot name="sidebar" />
+      <aside class="sidebar">
+        <details class="sidebar-box" open>
+          <summary>{sidebarLabel}</summary>
+          <div class="sidebar-scroll"><slot name="sidebar" /></div>
         </details>
       </aside>
     )}
-    <article>
-      {crumbs.length > 0 && (
-        <nav class="crumbs" aria-label="位置">
-          {crumbs.map((c, i) => (<>{i > 0 && <span aria-hidden="true"> / </span>}<a href={c.href}>{c.label}</a></>))}
-        </nav>
-      )}
+    <article class="main">
       <header class="head">
+        {crumbs.length > 0 && (
+          <nav class="crumbs" aria-label="位置">
+            {crumbs.map((c, i) => (<>{i > 0 && <span class="sep" aria-hidden="true">/</span>}<a href={c.href}>{c.label}</a></>))}
+          </nav>
+        )}
         <h1>{title}</h1>
-        {(date || tags.length > 0) && (
+        {description && <p class="desc">{description}</p>}
+        {(date || minutes || tags.length > 0) && (
           <p class="meta">
             {date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}
-            {tags.map((t) => <span class="tag">#{t}</span>)}
+            {updated && <span>更新于 <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
+            {minutes && <span>约 {minutes} 分钟读完</span>}
+            {tags.length > 0 && (
+              <span class="tags">
+                {tags.map((t) => (t.href ? <a class="tag" href={t.href}>#{t.label}</a> : <span class="tag">#{t.label}</span>))}
+              </span>
+            )}
           </p>
         )}
       </header>
@@ -42,40 +64,75 @@ const hasSidebar = Astro.slots.has('sidebar');
       </div>
       <slot name="after" />
     </article>
+    {hasToc && (
+      <aside class="toc-col">
+        <div class="toc-sticky"><Toc headings={headings} /></div>
+      </aside>
+    )}
   </div>
 </Base>
 
 <style>
-  .article-grid { display: grid; gap: 2.5rem; }
-  .article-grid > article { min-width: 0; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .main { min-width: 0; max-width: var(--measure); width: 100%; margin: 0 auto; }
+  .toc-col { display: none; }
+
   @media (min-width: 960px) {
-    .with-sidebar { grid-template-columns: 16rem minmax(0, 1fr); }
-    .sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain; }
-    .sidebar-toggle > summary { display: none; }
+    .layout.has-sidebar { grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; }
+    .has-sidebar .main { margin: 0; }
+    .sidebar { position: sticky; top: calc(var(--header-h) + 1.25rem); align-self: start; }
+    .sidebar-box > summary { display: none; }
+    .sidebar-scroll { max-height: calc(100vh - var(--header-h) - 3rem); overflow-y: auto; overscroll-behavior: contain; padding-right: 0.5rem; scrollbar-width: thin; }
+  }
+  @media (min-width: 1240px) {
+    .layout.has-toc { grid-template-columns: minmax(0, 1fr) 13rem; }
+    .layout.has-toc .main { margin: 0 0 0 auto; }
+    .layout.has-sidebar.has-toc { grid-template-columns: 15rem minmax(0, 1fr) 13rem; }
+    .has-sidebar.has-toc .main { margin: 0 auto; }
+    .toc-col { display: block; }
+    .toc-sticky { position: sticky; top: calc(var(--header-h) + 1.25rem); max-height: calc(100vh - var(--header-h) - 3rem); overflow-y: auto; scrollbar-width: thin; }
   }
   @media (max-width: 959px) {
-    .sidebar-toggle { border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.75rem; background: var(--surface); }
-    .sidebar-toggle:not([open]) { padding-bottom: 0.5rem; }
-    .sidebar-toggle > summary { cursor: pointer; font-weight: 600; }
+    .sidebar-box { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .sidebar-box > summary { cursor: pointer; padding: 0.65rem 1rem; font-weight: 600; font-size: 0.92rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .sidebar-box > summary::-webkit-details-marker { display: none; }
+    .sidebar-box > summary::after { content: '展开'; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+    .sidebar-box[open] > summary::after { content: '收起'; }
+    .sidebar-box[open] > summary { border-bottom: 1px solid var(--border); }
+    .sidebar-scroll { padding: 0.5rem 0.75rem 0.75rem; max-height: 60vh; overflow-y: auto; }
   }
-  .crumbs { font-size: 0.875rem; color: var(--muted); }
-  .crumbs a { color: var(--muted); }
-  .head { max-width: var(--measure); }
-  h1 { font-family: var(--font-serif); font-size: clamp(1.6rem, 4vw, 2.25rem); line-height: 1.3; margin: 0.5rem 0; }
-  .meta { color: var(--muted); font-size: 0.875rem; display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 0 0 2rem; }
+
+  .head { margin-bottom: 2.25rem; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.2rem 0.45rem; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.75rem; }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--text); text-decoration: underline; }
+  .sep { opacity: 0.5; }
+  h1 { font-family: var(--font-serif); font-size: clamp(1.75rem, 4.2vw, 2.4rem); line-height: 1.3; margin: 0 0 0.75rem; letter-spacing: -0.005em; text-wrap: balance; }
+  .desc { font-size: 1.1rem; color: var(--text-2); margin: 0 0 1rem; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; margin: 0; color: var(--muted); font-size: 0.86rem; }
+  .tags { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag { padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--tone-soft); color: var(--tone); text-decoration: none; font-size: 0.8rem; }
+  a.tag:hover { text-decoration: underline; }
+
+  .tone-ai { --tone: var(--accent-text); --tone-soft: var(--accent-soft); }
+  .tone-legacy { --tone: var(--legacy); --tone-soft: var(--legacy-soft); }
+  .head { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
 </style>
 
 <script>
-  // 窄屏下侧边栏默认收起（服务端统一输出 open，宽屏下 summary 是隐藏的）
-  const sidebar = document.querySelector<HTMLElement>('.sidebar');
-  if (matchMedia('(max-width: 959px)').matches) {
-    document.querySelector('.sidebar-toggle')?.removeAttribute('open');
-  } else if (sidebar) {
-    // 宽屏下侧边栏可以独立滚动：把当前文章滚到侧边栏中间
-    const current = sidebar.querySelector<HTMLElement>('[aria-current="page"]');
-    if (current) {
-      const offset = current.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
-      sidebar.scrollTop = offset - sidebar.clientHeight / 2;
+  const box = document.querySelector<HTMLDetailsElement>('.sidebar-box');
+  if (box) {
+    if (matchMedia('(max-width: 959px)').matches) {
+      // 窄屏默认收起（服务端统一输出 open，宽屏下 summary 隐藏）
+      box.open = false;
+    } else {
+      // 宽屏下侧边栏可以独立滚动：把当前文章滚到侧边栏中间
+      const scroller = box.querySelector<HTMLElement>('.sidebar-scroll');
+      const current = scroller?.querySelector<HTMLElement>('[aria-current="page"]');
+      if (scroller && current) {
+        const offset = current.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+        scroller.scrollTop = offset - scroller.clientHeight / 2;
+      }
     }
   }
 </script>

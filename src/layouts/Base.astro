@@ -1,19 +1,25 @@
 ---
 import '../styles/global.css';
 import { SITE, url } from '../lib/site';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  /** 文章页用更宽的容器（侧边栏 + 正文 + 目录） */
+  wide?: boolean;
+  /** 首页 Hero 紧贴顶栏，不要 main 的上边距 */
+  bleed?: boolean;
 }
-const { title, description = SITE.description } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const { title, description = SITE.description, wide = false, bleed = false } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} · ${SITE.tagline}`;
 const path = decodeURI(Astro.url.pathname);
 const nav = [
-  { href: url('ai'), label: 'AI 学习路线' },
-  { href: url('gufa'), label: '古法编程' },
-  { href: url('about/author'), label: '关于' },
+  { href: url('ai'), label: 'AI 学习路线', match: [url('ai')] },
+  { href: url('gufa'), label: '古法编程', match: [url('gufa'), ...['code', 'design', 'linux', 'interview', 'note'].map((s) => url(s))] },
+  { href: url('about/author'), label: '关于', match: [url('about')] },
 ];
+const isActive = (m: string[]) => m.some((p) => path.startsWith(decodeURI(p)));
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -22,11 +28,22 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href={url('favicon.ico')} />
+    <link rel="icon" href={url('favicon.ico')} sizes="any" />
+    <link rel="icon" href={url('logo.svg')} type="image/svg+xml" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <slot name="head" />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // 在首次绘制前应用用户选过的主题，避免闪烁
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <script is:inline>
       // 正文图片加载失败（多是旧文章的外链图床失效）时，换成一个占位框。
       // 放在 <head> 里、用捕获阶段监听，才能接住在页面脚本执行前就已经失败的图片。
@@ -49,39 +66,88 @@ const nav = [
         true,
       );
     </script>
+    <slot name="head" />
   </head>
   <body>
+    <a class="skip" href="#main">跳到正文</a>
     <header class="site-header">
-      <div class="container bar">
-        <a class="brand" href={url()}>
+      <div class:list={['container', 'bar', { wide }]}>
+        <a class="brand" href={url()} aria-label={`${SITE.title} 首页`}>
           <img src={url('logo.svg')} alt="" width="28" height="28" />
           <span>{SITE.title}</span>
         </a>
-        <nav aria-label="主导航">
+        <nav class="nav" aria-label="主导航">
           {nav.map((n) => (
-            <a href={n.href} aria-current={path.startsWith(decodeURI(n.href)) ? 'page' : undefined}>{n.label}</a>
+            <a href={n.href} aria-current={isActive(n.match) ? 'page' : undefined}>{n.label}</a>
           ))}
         </nav>
+        <div class="tools">
+          <a class="icon-btn" href={SITE.repo} aria-label="GitHub 仓库" title="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
-    <main class="container">
-      <slot />
+    <main id="main" class:list={[{ bleed }]}>
+      {bleed ? <slot /> : <div class:list={['container', { wide }]}><slot /></div>}
     </main>
     <footer class="site-footer">
-      <div class="container">
-        © {new Date().getFullYear()} {SITE.author} · <a href={SITE.repo}>GitHub</a>
+      <div class:list={['container', 'foot', { wide }]}>
+        <div>
+          <a class="brand small" href={url()}><img src={url('logo.svg')} alt="" width="22" height="22" /><span>{SITE.title}</span></a>
+          <p>{SITE.description}</p>
+        </div>
+        <nav aria-label="页脚导航">
+          <a href={url('ai')}>AI 学习路线</a>
+          <a href={url('gufa')}>古法编程</a>
+          <a href={url('about/author')}>关于</a>
+          <a href={SITE.repo}>GitHub</a>
+        </nav>
+        <p class="copy">© 2019–{new Date().getFullYear()} {SITE.author}</p>
       </div>
     </footer>
   </body>
 </html>
 
 <style>
-  .site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 56px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--text); text-decoration: none; }
-  nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-  nav a { color: var(--muted); text-decoration: none; }
-  nav a[aria-current='page'], nav a:hover { color: var(--text); }
-  main { padding-top: 2rem; padding-bottom: 4rem; min-height: 70vh; }
-  .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; padding: 1.5rem 0; }
+  .skip { position: absolute; left: -999px; top: 0.5rem; z-index: 100; padding: 0.5rem 1rem; background: var(--surface); border-radius: 6px; }
+  .skip:focus { left: 1rem; }
+
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar { display: flex; align-items: center; gap: 1rem; height: var(--header-h); }
+  .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; letter-spacing: 0.02em; flex: none; }
+  .brand.small { font-size: 0.95rem; }
+  .nav { display: flex; gap: 0.25rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { padding: 0.35rem 0.7rem; border-radius: 8px; color: var(--text-2); text-decoration: none; font-size: 0.94rem; white-space: nowrap; }
+  .nav a:hover { color: var(--text); background: var(--surface-2); }
+  .nav a[aria-current='page'] { color: var(--text); font-weight: 600; background: var(--surface-2); }
+  .tools { display: flex; align-items: center; gap: 0.25rem; flex: none; }
+  .icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: var(--text-2); }
+  .icon-btn:hover { background: var(--surface-2); color: var(--text); }
+  @media (max-width: 560px) {
+    .bar { gap: 0.25rem; }
+    .brand span { display: none; }
+    .nav a { padding: 0.35rem 0.5rem; font-size: 0.9rem; }
+    .tools a.icon-btn { display: none; }
+  }
+
+  main { padding: 2.5rem 0 5rem; min-height: 70vh; }
+  main.bleed { padding: 0; }
+
+  .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; padding: 2.5rem 0 3rem; background: var(--surface-2); }
+  .foot { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+  .foot p { margin: 0.5rem 0 0; max-width: 28rem; }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-content: start; }
+  .foot nav a { color: var(--text-2); text-decoration: none; }
+  .foot nav a:hover { color: var(--text); text-decoration: underline; }
+  .foot .copy { grid-column: 1 / -1; font-size: 0.8rem; margin: 0; }
+  @media (min-width: 720px) { .foot { grid-template-columns: 1fr auto; } .foot nav { justify-content: flex-end; } }
 </style>

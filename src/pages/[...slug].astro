@@ -4,7 +4,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Article from '../layouts/Article.astro';
 import LegacySidebar from '../components/LegacySidebar.astro';
-import { url, legacyTitle, formatDate, LEGACY_SECTIONS } from '../lib/site';
+import { url, legacyTitle, formatDate, readingMinutes, LEGACY_SECTIONS } from '../lib/site';
 import { sidebarFor, flattenIds, allDirs, DIR_TITLES } from '../lib/legacy-nav';
 
 export async function getStaticPaths() {
@@ -33,7 +33,8 @@ const dirTitle = (dir: string) =>
   dir === section?.id ? section.label : byId.has(dir) ? titles[dir] : DIR_TITLES[dir] ?? dir.split('/').pop()!;
 
 const title = entry ? titles[id] : dirTitle(id);
-const Content = entry ? (await render(entry)).Content : null;
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content ?? null;
 
 // 面包屑：古法编程 / 各级目录
 const parts = id.split('/');
@@ -68,8 +69,12 @@ const countIn = (dir: string) => all.filter((e) => e.id.startsWith(dir + '/')).l
 <Article
   title={title}
   date={entry?.data.date}
-  tags={entry?.data.tag}
+  minutes={entry?.body && entry.body.length > 400 ? readingMinutes(entry.body) : undefined}
+  tags={(entry?.data.tag ?? []).map((t) => ({ label: t }))}
   crumbs={crumbs}
+  headings={rendered?.headings}
+  tone="legacy"
+  sidebarLabel={sidebar ? `${dirTitle(sidebar.key)} · 目录` : undefined}
 >
   {sidebar && <LegacySidebar slot="sidebar" items={sidebar.items} current={id} titles={titles} />}
 

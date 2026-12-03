@@ -48,7 +48,7 @@ const label = (it: { id?: string; text?: string | null }) => it.text || (it.id !
   li { margin: 0; }
   a, summary span { display: block; padding: 0.2rem 0.5rem; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 0.875rem; line-height: 1.5; }
   a:hover { color: var(--text); }
-  a[aria-current='page'] { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); font-weight: 600; }
+  a[aria-current='page'] { color: var(--tone, var(--accent-text)); background: var(--tone-soft, var(--accent-soft)); font-weight: 600; }
   summary { cursor: pointer; list-style: none; display: flex; align-items: center; }
   summary::-webkit-details-marker { display: none; }
   summary::before { content: '▸'; color: var(--muted); font-size: 0.7rem; width: 0.75rem; transition: transform 0.15s; }
