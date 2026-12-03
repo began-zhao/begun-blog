@@ -27,6 +27,28 @@ const nav = [
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <slot name="head" />
+    <script is:inline>
+      // 正文图片加载失败（多是旧文章的外链图床失效）时，换成一个占位框。
+      // 放在 <head> 里、用捕获阶段监听，才能接住在页面脚本执行前就已经失败的图片。
+      document.addEventListener(
+        'error',
+        function (e) {
+          var img = e.target;
+          if (!(img instanceof HTMLImageElement) || !img.closest('.prose')) return;
+          var alt = (img.getAttribute('alt') || '').trim();
+          // 「image-20210326105256」「Untitled」这类自动生成的 alt 没有信息量，不显示
+          var meaningful = alt && !/^(image|img|pic|picture|截图|图片|untitled|无标题)?[-_ .\d]*(\.(png|jpe?g|gif|webp))?$/i.test(alt);
+          var box = document.createElement('span');
+          box.className = 'img-missing';
+          box.setAttribute('role', 'img');
+          box.setAttribute('aria-label', '图片已失效' + (meaningful ? '：' + alt : ''));
+          box.title = img.currentSrc || img.src;
+          box.textContent = meaningful ? '图片已失效：' + alt : '图片已失效';
+          img.replaceWith(box);
+        },
+        true,
+      );
+    </script>
   </head>
   <body>
     <header class="site-header">
