@@ -1,60 +1,126 @@
 ---
 // 「古法编程」旧文章，地址沿用原来的路径：/code/java/xxx/
-import { getCollection, render } from 'astro:content';
+// 没有 README 的目录（比如 /code/java/）自动生成目录页。
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Article from '../layouts/Article.astro';
+import LegacySidebar from '../components/LegacySidebar.astro';
 import { url, legacyTitle, formatDate, LEGACY_SECTIONS } from '../lib/site';
+import { sidebarFor, flattenIds, allDirs, DIR_TITLES } from '../lib/legacy-nav';
 
 export async function getStaticPaths() {
   const entries = await getCollection('legacy');
-  return entries.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry, all: entries },
+  const ids = new Set(entries.map((e) => e.id));
+  const articlePaths = entries.map((entry) => ({
+    params: { slug: entry.id || undefined },
+    props: { id: entry.id, entry, all: entries },
   }));
+  const dirPaths = allDirs([...ids])
+    .filter((dir) => !ids.has(dir))
+    .map((dir) => ({ params: { slug: dir }, props: { id: dir, entry: undefined, all: entries } }));
+  return [...articlePaths, ...dirPaths];
 }
 
-const { entry, all } = Astro.props;
-const { Content } = await render(entry);
-const title = legacyTitle(entry);
+interface Props {
+  id: string;
+  entry?: CollectionEntry<'legacy'>;
+  all: CollectionEntry<'legacy'>[];
+}
+const { id, entry, all } = Astro.props;
+const byId = new Map(all.map((e) => [e.id, e]));
+const titles = Object.fromEntries(all.map((e) => [e.id, legacyTitle(e)]));
+const section = LEGACY_SECTIONS.find((s) => s.id === id.split('/')[0]);
+const dirTitle = (dir: string) =>
+  dir === section?.id ? section.label : byId.has(dir) ? titles[dir] : DIR_TITLES[dir] ?? dir.split('/').pop()!;
 
-// 面包屑：古法编程 / 栏目 / 各级目录（有首页的目录才给链接）
-const ids = new Set(all.map((e) => e.id));
-const parts = entry.id.split('/');
-const section = LEGACY_SECTIONS.find((s) => s.id === parts[0]);
+const title = entry ? titles[id] : dirTitle(id);
+const Content = entry ? (await render(entry)).Content : null;
+
+// 面包屑：古法编程 / 各级目录
+const parts = id.split('/');
 const crumbs = [{ href: url('gufa'), label: '古法编程' }];
 for (let i = 1; i < parts.length; i++) {
   const dir = parts.slice(0, i).join('/');
-  if (!ids.has(dir)) continue;
-  const label = i === 1 && section ? section.label : legacyTitle(all.find((e) => e.id === dir)!);
-  crumbs.push({ href: url(dir), label });
+  crumbs.push({ href: url(dir), label: dirTitle(dir) });
 }
 
-// 目录首页（README）下面列出该目录里的文章，后续第 2 步会换成完整的侧边栏
-const isDirIndex = all.some((e) => e.id.startsWith(entry.id + '/'));
-const children = isDirIndex
-  ? all
-      .filter((e) => e.id.startsWith(entry.id + '/'))
-      .sort((a, b) => a.id.localeCompare(b.id, 'zh-CN'))
-  : [];
+// 侧边栏与上一篇/下一篇（按旧站侧边栏顺序）
+const sidebar = sidebarFor(id);
+const order = sidebar ? flattenIds(sidebar.items).filter((x) => byId.has(x)) : [];
+const pos = order.indexOf(id);
+const prev = pos > 0 ? order[pos - 1] : null;
+const next = pos >= 0 && pos < order.length - 1 ? order[pos + 1] : null;
+
+// 目录页（README 或自动生成）列出直接子项：子目录 + 文章
+const isDir = !entry || all.some((e) => e.id.startsWith(id + '/'));
+let subdirs: string[] = [];
+let articles: CollectionEntry<'legacy'>[] = [];
+if (isDir) {
+  const depth = parts.length + 1;
+  const inside = all.filter((e) => e.id.startsWith(id + '/'));
+  // 直接子目录：更深一层还有文章的目录（带 README 的子目录也在其中）
+  subdirs = [...new Set(inside.filter((e) => e.id.split('/').length > depth).map((e) => e.id.split('/').slice(0, depth).join('/')))].sort();
+  articles = inside
+    .filter((e) => e.id.split('/').length === depth && !subdirs.includes(e.id))
+    .sort((a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0));
+}
+const countIn = (dir: string) => all.filter((e) => e.id.startsWith(dir + '/')).length + (byId.has(dir) ? 1 : 0);
 ---
-<Article title={title} date={entry.data.date} tags={entry.data.tag} crumbs={crumbs}>
-  <Content />
-  {children.length > 0 && (
-    <section slot="after" class="children">
-      <h2>本目录下的文章（{children.length}）</h2>
-      <ul>
-        {children.map((c) => (
-          <li>
-            <a href={url(c.id)}>{legacyTitle(c)}</a>
-            <span class="path">{c.id.slice(entry.id.length + 1)}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+<Article
+  title={title}
+  date={entry?.data.date}
+  tags={entry?.data.tag}
+  crumbs={crumbs}
+>
+  {sidebar && <LegacySidebar slot="sidebar" items={sidebar.items} current={id} titles={titles} />}
+
+  {Content && <Content />}
+
+  <Fragment slot="after">
+    {isDir && (subdirs.length > 0 || articles.length > 0) && (
+      <section class="dir">
+        {subdirs.length > 0 && (
+          <>
+            <h2>子目录</h2>
+            <ul class="subdirs">
+              {subdirs.map((d) => (
+                <li><a href={url(d)}><strong>{dirTitle(d)}</strong><span>{countIn(d)} 篇</span></a></li>
+              ))}
+            </ul>
+          </>
+        )}
+        {articles.length > 0 && (
+          <>
+            <h2>文章</h2>
+            <ul class="articles">
+              {articles.map((a) => (
+                <li><a href={url(a.id)}>{titles[a.id]}</a>{a.data.date && <time>{formatDate(a.data.date)}</time>}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+    )}
+    {(prev || next) && (
+      <nav class="pager" aria-label="上一篇和下一篇">
+        {prev ? <a class="prev" href={url(prev)}><small>上一篇</small>{titles[prev]}</a> : <span />}
+        {next ? <a class="next" href={url(next)}><small>下一篇</small>{titles[next]}</a> : <span />}
+      </nav>
+    )}
+  </Fragment>
 </Article>
 
 <style>
-  .children { max-width: var(--measure); margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1rem; }
-  .children ul { padding-left: 1.25rem; }
-  .path { color: var(--muted); font-size: 0.8rem; margin-left: 0.5rem; }
+  .dir { max-width: var(--measure); margin-top: 2.5rem; }
+  .dir h2 { font-size: 1.1rem; margin: 1.5rem 0 0.75rem; }
+  .subdirs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.75rem; }
+  .subdirs a { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); text-decoration: none; }
+  .subdirs a:hover { border-color: var(--accent); }
+  .subdirs span, .articles time { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+  .articles { padding-left: 1.25rem; }
+  .articles time { margin-left: 0.5rem; }
+  .pager { max-width: var(--measure); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+  .pager a { display: flex; flex-direction: column; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); }
+  .pager a:hover { border-color: var(--accent); }
+  .pager small { color: var(--muted); }
+  .pager .next { text-align: right; }
 </style>

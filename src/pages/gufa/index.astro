@@ -4,12 +4,10 @@ import Base from '../../layouts/Base.astro';
 import { url, LEGACY_SECTIONS } from '../../lib/site';
 
 const entries = await getCollection('legacy');
-const ids = new Set(entries.map((e) => e.id));
 const shelves = LEGACY_SECTIONS.map((s) => ({
   ...s,
   count: entries.filter((e) => e.id === s.id || e.id.startsWith(s.id + '/')).length,
-  // 「关于」没有栏目首页，链到作者页
-  href: ids.has(s.id) ? url(s.id) : url(`${s.id}/author`),
+  href: url(s.id),
 }));
 ---
 <Base title="古法编程" description="2019–2024 年的 Java 后端、运维与设计笔记">

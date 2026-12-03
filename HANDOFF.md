@@ -33,7 +33,7 @@
 
 ## 进度
 
-### 第 1 步：搭骨架（已完成，2026-12-03，未提交）
+### 第 1 步：搭骨架（已完成，2026-12-03，commit 26615358）
 
 - 旧文章用 `git mv` 移到 `src/content/legacy/`，logo 和 favicon 移到 `public/`；VuePress 配置、`package.json` 和 lock 文件已删。旧的 sidebar、navbar 配置里有文章顺序，第 2 步可以从 master 上取：`git show master:src/.vuepress/sidebar/code.ts`
 - 内容集合（`src/content.config.ts`）：`legacy` 的 schema 比较宽松；`ai` 有 `stage`（basics/llm/rag/agent/engineering）、`order`、`draft` 等字段
@@ -43,16 +43,34 @@
 - Actions：所有分支都会构建，只有 master 部署到 `gh-pages` 分支；Node 26，pnpm 版本取自 `packageManager` 字段
 - 构建通过：306 页，625 张图片转成 webp（动图保留了动画），带 base 的站内链接 4157 条，没有断的
 
-### 第 2 步要处理的已知问题
+### 第 2 步：迁旧文章（已完成，2026-12-03）
 
-- 157 个链到 `.md` 文件的相对链接要改写成新地址，比如 `life/README.md` → `life/`
-- 没有 README 的目录（比如 `/code/java/`）现在是 404，要自动生成目录页
-- `::: 容器`、`==高亮==`、`<Badge>` 还没处理，现在按原文显示
-- 正文开头的 `# 标题` 和页面标题重复了
-- 图片路径带空格的：`gossip.md` 那条要用 `<>` 包起来
-- 缺协议的外链：`www.webfx.com/...`，在 `github-tips.md` 里；还有 `efficient-book-publishing-and-practice-guide` 里有一条相对链接是断的
+- **Markdown 处理器**：Astro 7 默认用 Sätteri，我们换成了 `@astrojs/markdown-remark` 的 `unified()`，配置在 `astro.config.mjs` 的 `markdown.processor`，MDX 也继承这套。`smartypants` 关掉了
+- **源文件一次性转换**（54 个文件）：
+  - `::: tip/info/note/warning/caution` → GitHub 风格提示块 `> [!TIP]`，自定义标题写成紧跟标记的一行 `**标题**`
+  - `::: details` → `<details>`；`::: center` → `<div class="center">`；`::: v-pre` 去掉
+  - `==高亮==` → `<mark>`；`<Badge>` → `<span class="badge">`
+  - 改正 4 篇写错的 title（两篇 ZooKeeper、JDK 监控工具、Spring Cloud 入门），修了几处坏链接和图片路径
+- **构建时的插件**（`src/lib/markdown/`）：
+  - `remark-alerts`：渲染提示块
+  - `remark-md-links`：把 `.md` 链接改写成新地址，源文件里的链接保持原样
+  - `rehype-legacy-headings`：去掉正文开头重复的 H1，把 `#` 当章节标题用的文章整体降一级
+  - `rehype-external-images`：外链图片加 `referrerpolicy="no-referrer"`，绕过 CSDN、新浪、掘金的防盗链
+- **侧边栏**：从旧站的 sidebar 配置转换成 `src/data/legacy-sidebar.json`，分组和顺序都和旧站一样，可以直接手改。旧站没放进侧边栏的 30 篇文章归到各侧边栏末尾的「更多文章」分组。上一篇/下一篇按侧边栏顺序
+- **目录页**：没有 README 的 40 个目录自动生成目录页，列出子目录和文章，标题见 `src/lib/legacy-nav.ts` 的 `DIR_TITLES`
+- **验证**：构建出 346 页，站内链接没有断的，提示块 88 个（和原来的容器数量一致），每页只有一个 H1。截图检查了桌面和手机宽度，以及深色模式
+
+### 待决定：失效的外链图片
+
+- 外链图片一共 853 张，大约 420 张拿不到。主要是 JavaGuide 的两个阿里云 OSS 存储桶（367 张），已经改成私有（返回 bucket acl 403）；其余是零散图床的 404 或超时
+- 受影响的文章有 87 篇、443 处引用，基本都在 `code/java` 下，最多的是 rocketmq-intro（27 处）
+- Wayback Machine 抽查 12 张，只找到 1 张存档，基本找不回来
+- 检查结果在 scratchpad：`imgcheck/result.txt`（会话结束可能被清掉，可以重新跑）
+
+### 其他遗留
+
 - `ai` 集合现在是空的，构建会出一条 warning，第 5 步写文章后自然消失
-- 机器上没有浏览器。第 3 步做 UI 前要装 Playwright 和 Chromium 用来截图
+- 截图工具：Playwright 1.65.2 和 Chromium headless shell 装在 scratchpad 的 `shot/` 目录；中文字体（思源黑体、思源宋体）装在 `~/.local/share/fonts/noto-cjk`
 
 ## 环境说明
 

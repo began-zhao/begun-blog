@@ -1,0 +1,57 @@
+---
+// 「古法编程」侧边栏，递归渲染分组。当前文章所在的分组默认展开。
+import { url } from '../lib/site';
+import { isGroup, groupContains, type NavItem } from '../lib/legacy-nav';
+
+interface Props {
+  items: NavItem[];
+  current: string;
+  titles: Record<string, string>;
+  depth?: number;
+}
+const { items, current, titles, depth = 0 } = Astro.props;
+const label = (it: { id?: string; text?: string | null }) => it.text || (it.id != null ? titles[it.id] : '') || it.id;
+---
+<ul class:list={['nav', `depth-${depth}`]}>
+  {items.map((it) => {
+    if (isGroup(it)) {
+      const open = !it.collapsible || groupContains(it, current);
+      return (
+        <li class="group">
+          <details open={open}>
+            <summary>
+              {it.id != null ? (
+                <a href={url(it.id)} aria-current={it.id === current ? 'page' : undefined}>{it.text}</a>
+              ) : (
+                <span>{it.text}</span>
+              )}
+            </summary>
+            <Astro.self items={it.children} current={current} titles={titles} depth={depth + 1} />
+          </details>
+        </li>
+      );
+    }
+    if ('href' in it) {
+      return <li><a href={it.href} rel="noopener" target="_blank">{it.text} ↗</a></li>;
+    }
+    return (
+      <li>
+        <a href={url(it.id)} aria-current={it.id === current ? 'page' : undefined}>{label(it)}</a>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .nav { list-style: none; margin: 0; padding: 0; }
+  .nav .nav { padding-left: 0.75rem; border-left: 1px solid var(--border); margin-left: 0.25rem; }
+  li { margin: 0; }
+  a, summary span { display: block; padding: 0.2rem 0.5rem; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 0.875rem; line-height: 1.5; }
+  a:hover { color: var(--text); }
+  a[aria-current='page'] { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); font-weight: 600; }
+  summary { cursor: pointer; list-style: none; display: flex; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '▸'; color: var(--muted); font-size: 0.7rem; width: 0.75rem; transition: transform 0.15s; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  summary span, summary a { color: var(--text); font-weight: 600; flex: 1; }
+</style>

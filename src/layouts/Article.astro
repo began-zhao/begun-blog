@@ -10,34 +10,72 @@ interface Props {
   crumbs?: { href: string; label: string }[];
 }
 const { title, description, date, tags = [], crumbs = [] } = Astro.props;
+const hasSidebar = Astro.slots.has('sidebar');
 ---
 <Base title={title} description={description}>
-  <article>
-    {crumbs.length > 0 && (
-      <nav class="crumbs" aria-label="位置">
-        {crumbs.map((c, i) => (<>{i > 0 && <span aria-hidden="true"> / </span>}<a href={c.href}>{c.label}</a></>))}
-      </nav>
+  <div class:list={['article-grid', { 'with-sidebar': hasSidebar }]}>
+    {hasSidebar && (
+      <aside class="sidebar" aria-label="本栏目文章">
+        <details class="sidebar-toggle" open>
+          <summary>本栏目文章</summary>
+          <slot name="sidebar" />
+        </details>
+      </aside>
     )}
-    <header class="head">
-      <h1>{title}</h1>
-      {(date || tags.length > 0) && (
-        <p class="meta">
-          {date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}
-          {tags.map((t) => <span class="tag">#{t}</span>)}
-        </p>
+    <article>
+      {crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="位置">
+          {crumbs.map((c, i) => (<>{i > 0 && <span aria-hidden="true"> / </span>}<a href={c.href}>{c.label}</a></>))}
+        </nav>
       )}
-    </header>
-    <div class="prose">
-      <slot />
-    </div>
-    <slot name="after" />
-  </article>
+      <header class="head">
+        <h1>{title}</h1>
+        {(date || tags.length > 0) && (
+          <p class="meta">
+            {date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}
+            {tags.map((t) => <span class="tag">#{t}</span>)}
+          </p>
+        )}
+      </header>
+      <div class="prose">
+        <slot />
+      </div>
+      <slot name="after" />
+    </article>
+  </div>
 </Base>
 
 <style>
+  .article-grid { display: grid; gap: 2.5rem; }
+  .article-grid > article { min-width: 0; }
+  @media (min-width: 960px) {
+    .with-sidebar { grid-template-columns: 16rem minmax(0, 1fr); }
+    .sidebar { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain; }
+    .sidebar-toggle > summary { display: none; }
+  }
+  @media (max-width: 959px) {
+    .sidebar-toggle { border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.75rem; background: var(--surface); }
+    .sidebar-toggle:not([open]) { padding-bottom: 0.5rem; }
+    .sidebar-toggle > summary { cursor: pointer; font-weight: 600; }
+  }
   .crumbs { font-size: 0.875rem; color: var(--muted); }
   .crumbs a { color: var(--muted); }
   .head { max-width: var(--measure); }
   h1 { font-family: var(--font-serif); font-size: clamp(1.6rem, 4vw, 2.25rem); line-height: 1.3; margin: 0.5rem 0; }
   .meta { color: var(--muted); font-size: 0.875rem; display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 0 0 2rem; }
 </style>
+
+<script>
+  // 窄屏下侧边栏默认收起（服务端统一输出 open，宽屏下 summary 是隐藏的）
+  const sidebar = document.querySelector<HTMLElement>('.sidebar');
+  if (matchMedia('(max-width: 959px)').matches) {
+    document.querySelector('.sidebar-toggle')?.removeAttribute('open');
+  } else if (sidebar) {
+    // 宽屏下侧边栏可以独立滚动：把当前文章滚到侧边栏中间
+    const current = sidebar.querySelector<HTMLElement>('[aria-current="page"]');
+    if (current) {
+      const offset = current.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
+      sidebar.scrollTop = offset - sidebar.clientHeight / 2;
+    }
+  }
+</script>

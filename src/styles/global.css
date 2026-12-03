@@ -7,8 +7,8 @@
   --border: #e6e3dc;
   --accent: #5b5bd6;
   --code-bg: #f4f2ec;
-  --font-sans: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
+  --font-sans: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-serif: 'Noto Serif SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', serif;
   --font-mono: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
   --measure: 46rem;
   color-scheme: light;
@@ -71,3 +71,22 @@ img { max-width: 100%; height: auto; }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose th, .prose td { border: 1px solid var(--border); padding: 0.4em 0.75em; }
 .prose blockquote { margin: 1em 0; padding: 0.25em 1em; border-left: 3px solid var(--border); color: var(--muted); }
+
+/* 提示块：> [!TIP] 等（见 src/lib/markdown/remark-alerts.ts） */
+.callout { --c: var(--accent); margin: 1.25em 0; padding: 0.75em 1em; border-left: 4px solid var(--c); border-radius: 6px; background: color-mix(in srgb, var(--c) 8%, var(--surface)); color: var(--text); }
+.callout > :first-child { margin-top: 0; }
+.callout > :last-child { margin-bottom: 0; }
+.callout-title { font-weight: 700; color: var(--c); margin-bottom: 0.25em; }
+.callout-note { --c: #3b82f6; }
+.callout-tip { --c: #16a34a; }
+.callout-important { --c: #8b5cf6; }
+.callout-warning { --c: #d97706; }
+.callout-caution { --c: #dc2626; }
+
+/* 旧文章里的 Badge、高亮、居中 */
+.badge { display: inline-block; padding: 0 0.5em; border-radius: 999px; font-size: 0.75em; line-height: 1.6; vertical-align: middle; background: color-mix(in srgb, #16a34a 15%, transparent); color: #15803d; }
+.badge-warn, .badge-warning { background: color-mix(in srgb, #d97706 18%, transparent); color: #b45309; }
+mark { background: color-mix(in srgb, #facc15 45%, transparent); color: inherit; padding: 0 0.15em; border-radius: 3px; }
+.center { text-align: center; }
+.prose details { margin: 1em 0; padding: 0.5em 1em; border: 1px solid var(--border); border-radius: 6px; }
+.prose summary { cursor: pointer; font-weight: 600; }

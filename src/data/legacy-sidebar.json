@@ -1,0 +1,1268 @@
+{
+ "note": [
+  {
+   "id": "note"
+  },
+  {
+   "text": "读书笔记",
+   "children": [
+    {
+     "id": "note/life"
+    },
+    {
+     "id": "note/life/1"
+    }
+   ],
+   "collapsible": true
+  },
+  {
+   "id": "note/debug"
+  },
+  {
+   "text": "更多文章",
+   "collapsible": true,
+   "children": [
+    {
+     "id": "note/debug/debug"
+    }
+   ]
+  }
+ ],
+ "linux": [
+  {
+   "id": "linux"
+  },
+  {
+   "text": "简介",
+   "children": [
+    {
+     "id": "linux/intro/intro"
+    },
+    {
+     "id": "linux/intro/history"
+    },
+    {
+     "id": "linux/intro/language"
+    },
+    {
+     "id": "linux/intro/advantage"
+    },
+    {
+     "id": "linux/intro/desktop"
+    }
+   ],
+   "id": "linux/intro"
+  },
+  {
+   "text": "文件结构",
+   "children": [
+    {
+     "id": "linux/file/file"
+    },
+    {
+     "id": "linux/file/dir"
+    },
+    {
+     "id": "linux/file/mount"
+    }
+   ],
+   "id": "linux/file"
+  },
+  {
+   "text": "命令",
+   "children": [
+    {
+     "id": "linux/command/command"
+    },
+    {
+     "id": "linux/command/dir"
+    },
+    {
+     "id": "linux/command/file"
+    },
+    {
+     "id": "linux/command/other"
+    },
+    {
+     "id": "linux/command/add"
+    },
+    {
+     "id": "linux/command/excu"
+    },
+    {
+     "id": "linux/command/path"
+    },
+    {
+     "id": "linux/command/ln"
+    }
+   ],
+   "id": "linux/command"
+  },
+  {
+   "text": "Bash",
+   "children": [
+    {
+     "id": "linux/bash/intro"
+    },
+    {
+     "id": "linux/bash/grammar"
+    },
+    {
+     "id": "linux/bash/expansion"
+    },
+    {
+     "id": "linux/bash/quotation"
+    },
+    {
+     "id": "linux/bash/variable"
+    },
+    {
+     "id": "linux/bash/string"
+    },
+    {
+     "id": "linux/bash/arithmetic"
+    },
+    {
+     "id": "linux/bash/readline"
+    },
+    {
+     "id": "linux/bash/stack"
+    },
+    {
+     "id": "linux/bash/script"
+    },
+    {
+     "id": "linux/bash/read"
+    },
+    {
+     "id": "linux/bash/condition"
+    },
+    {
+     "id": "linux/bash/loop"
+    },
+    {
+     "id": "linux/bash/function"
+    },
+    {
+     "id": "linux/bash/array"
+    },
+    {
+     "id": "linux/bash/set"
+    },
+    {
+     "id": "linux/bash/debug"
+    },
+    {
+     "id": "linux/bash/mktemp"
+    },
+    {
+     "id": "linux/bash/startup"
+    },
+    {
+     "id": "linux/bash/prompt"
+    }
+   ],
+   "id": "linux/bash"
+  },
+  {
+   "text": "ubuntu",
+   "children": [
+    {
+     "id": "linux/ubuntu/manage"
+    },
+    {
+     "id": "linux/ubuntu/debug"
+    },
+    {
+     "id": "linux/ubuntu/webserver"
+    },
+    {
+     "id": "linux/ubuntu/lang"
+    }
+   ],
+   "id": "linux/ubuntu"
+  },
+  {
+   "id": "linux/centos"
+  },
+  {
+   "id": "linux/WSL"
+  },
+  {
+   "id": "linux/ssh"
+  },
+  {
+   "text": "更多文章",
+   "collapsible": true,
+   "children": [
+    {
+     "id": "linux/command/temp"
+    },
+    {
+     "id": "linux/intro/startup"
+    }
+   ]
+  }
+ ],
+ "design": [
+  {
+   "id": "design"
+  },
+  {
+   "text": "图标",
+   "children": [
+    {
+     "id": "design/icon"
+    },
+    {
+     "id": "design/icon/intro"
+    },
+    {
+     "id": "design/icon/type"
+    },
+    {
+     "id": "design/icon/guide"
+    },
+    {
+     "id": "design/icon/software"
+    },
+    {
+     "id": "design/icon/draw"
+    },
+    {
+     "id": "design/icon/line"
+    },
+    {
+     "id": "design/icon/flour"
+    },
+    {
+     "id": "design/icon/decorative"
+    },
+    {
+     "id": "design/icon/start"
+    },
+    {
+     "id": "design/icon/skill"
+    },
+    {
+     "id": "design/icon/apply"
+    }
+   ]
+  },
+  {
+   "text": "导航",
+   "children": [
+    {
+     "id": "design/navigation/intro"
+    },
+    {
+     "id": "design/navigation/navbar"
+    },
+    {
+     "id": "design/navigation/navbar-design"
+    },
+    {
+     "id": "design/navigation/sidebar-navigate"
+    },
+    {
+     "id": "design/navigation/tabbar"
+    },
+    {
+     "id": "design/navigation/tabbar-design"
+    }
+   ]
+  },
+  {
+   "text": "交互",
+   "children": [
+    {
+     "id": "design/interact"
+    },
+    {
+     "id": "design/interact/search"
+    },
+    {
+     "id": "design/interact/text-field"
+    }
+   ]
+  },
+  {
+   "text": "文章",
+   "children": [
+    {
+     "id": "design/articles"
+    },
+    {
+     "id": "design/articles/gestalt-principle"
+    },
+    {
+     "id": "design/articles/left-or-right"
+    },
+    {
+     "id": "design/articles/infomation-flow"
+    }
+   ]
+  },
+  {
+   "id": "design/APP"
+  },
+  {
+   "text": "更多文章",
+   "collapsible": true,
+   "children": [
+    {
+     "id": "design/icon/rule"
+    },
+    {
+     "id": "design/navigation"
+    }
+   ]
+  }
+ ],
+ "interview": [
+  {
+   "id": "interview"
+  },
+  {
+   "id": "interview/Java-Basics-FAQ"
+  },
+  {
+   "id": "interview/Collections-FAQ"
+  },
+  {
+   "id": "interview/JUC-FAQ"
+  },
+  {
+   "id": "interview/JVM-FAQ"
+  },
+  {
+   "id": "interview/MySQL-FAQ"
+  },
+  {
+   "id": "interview/Redis-FAQ"
+  },
+  {
+   "id": "interview/Network-FAQ"
+  },
+  {
+   "id": "interview/Kafka-FAQ"
+  },
+  {
+   "id": "interview/ZooKeeper-FAQ"
+  },
+  {
+   "id": "interview/RPC-FAQ"
+  },
+  {
+   "id": "interview/MyBatis-FAQ"
+  },
+  {
+   "id": "interview/Spring-FAQ"
+  },
+  {
+   "id": "interview/SpringBoot-FAQ"
+  },
+  {
+   "id": "interview/Design-Pattern-FAQ"
+  },
+  {
+   "id": "interview/Tomcat-FAQ"
+  },
+  {
+   "id": "interview/Elasticsearch-FAQ"
+  },
+  {
+   "text": "更多文章",
+   "collapsible": true,
+   "children": [
+    {
+     "id": "interview/GC-FAQ"
+    },
+    {
+     "id": "interview/Java-Develop-FAQ"
+    },
+    {
+     "id": "interview/networks-interview"
+    }
+   ]
+  }
+ ],
+ "code/windows": [
+  {
+   "id": "code/windows"
+  },
+  {
+   "id": "code/windows/shortcut-key"
+  },
+  {
+   "id": "code/windows/hidden-file"
+  },
+  {
+   "id": "code/windows/add-path"
+  },
+  {
+   "id": "code/windows/cmd"
+  },
+  {
+   "id": "code/windows/notepad"
+  }
+ ],
+ "code/github": [
+  {
+   "id": "code/github"
+  },
+  {
+   "id": "code/github/intro"
+  },
+  {
+   "id": "code/github/pr"
+  },
+  {
+   "id": "code/github/semantic"
+  },
+  {
+   "id": "code/github/pages"
+  },
+  {
+   "id": "code/github/speedup"
+  },
+  {
+   "id": "code/github/token"
+  },
+  {
+   "text": "Github Actions",
+   "children": [
+    {
+     "id": "code/github/actions"
+    },
+    {
+     "id": "code/github/actions/intro"
+    },
+    {
+     "id": "code/github/actions/config"
+    },
+    {
+     "text": "常见 Actions",
+     "children": [
+      {
+       "id": "code/github/actions/checkout"
+      },
+      {
+       "id": "code/github/actions/cache"
+      },
+      {
+       "id": "code/github/actions/gh-pages-deploy"
+      }
+     ],
+     "collapsible": true
+    }
+   ]
+  },
+  {
+   "id": "code/github/deploy"
+  }
+ ],
+ "code/basic": [
+  {
+   "id": "code/basic"
+  },
+  {
+   "id": "code/basic/computer"
+  },
+  {
+   "id": "code/basic/OS"
+  },
+  {
+   "id": "code/basic/file-extension"
+  },
+  {
+   "id": "code/basic/encoding"
+  },
+  {
+   "id": "code/basic/path"
+  },
+  {
+   "id": "code/basic/glob"
+  },
+  {
+   "id": "code/basic/debug"
+  },
+  {
+   "id": "code/basic/ci"
+  },
+  {
+   "id": "code/basic/license"
+  },
+  {
+   "id": "code/basic/open-source-and-free"
+  }
+ ],
+ "code": [
+  {
+   "id": "code"
+  },
+  {
+   "text": "基础介绍",
+   "children": [
+    {
+     "id": "code/basic"
+    },
+    {
+     "id": "code/windows"
+    },
+    {
+     "id": "code/github"
+    }
+   ]
+  },
+  {
+   "text": "Java",
+   "children": [
+    {
+     "text": "基础",
+     "children": [
+      {
+       "id": "code/java/common/basic/java-basic-questions-01"
+      },
+      {
+       "id": "code/java/common/basic/java-basic-questions-02"
+      },
+      {
+       "id": "code/java/common/basic/java-basic-questions-03"
+      },
+      {
+       "text": "重要知识点",
+       "children": [
+        {
+         "id": "code/java/common/basic/why-there-only-value-passing-in-java"
+        },
+        {
+         "id": "code/java/common/basic/serialization"
+        },
+        {
+         "id": "code/java/common/basic/generics-and-wildcards"
+        },
+        {
+         "id": "code/java/common/basic/reflection"
+        },
+        {
+         "id": "code/java/common/basic/proxy"
+        },
+        {
+         "id": "code/java/common/basic/io"
+        },
+        {
+         "id": "code/java/common/basic/bigdecimal"
+        }
+       ],
+       "collapsible": true
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "容器",
+     "children": [
+      {
+       "id": "code/java/common/collection/java-collection-questions-01"
+      },
+      {
+       "id": "code/java/common/collection/java-collection-questions-02"
+      },
+      {
+       "id": "code/java/common/collection/java-collection-precautions-for-use"
+      },
+      {
+       "text": "源码分析",
+       "children": [
+        {
+         "id": "code/java/common/collection/arraylist-source-code"
+        },
+        {
+         "id": "code/java/common/collection/hashmap-source-code"
+        },
+        {
+         "id": "code/java/common/collection/concurrent-hash-map-source-code"
+        }
+       ],
+       "collapsible": true
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "并发编程",
+     "children": [
+      {
+       "id": "code/java/common/concurrent/java-concurrent-questions-01"
+      },
+      {
+       "id": "code/java/common/concurrent/java-concurrent-questions-02"
+      },
+      {
+       "text": "重要知识点",
+       "children": [
+        {
+         "id": "code/java/common/concurrent/java-thread-pool-summary"
+        },
+        {
+         "id": "code/java/common/concurrent/java-thread-pool-best-practices"
+        },
+        {
+         "id": "code/java/common/concurrent/java-concurrent-collections"
+        },
+        {
+         "id": "code/java/common/concurrent/aqs"
+        },
+        {
+         "id": "code/java/common/concurrent/reentrantlock"
+        },
+        {
+         "id": "code/java/common/concurrent/atomic-classes"
+        },
+        {
+         "id": "code/java/common/concurrent/threadlocal"
+        },
+        {
+         "id": "code/java/common/concurrent/completablefuture-intro"
+        }
+       ],
+       "collapsible": true
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "JVM",
+     "children": [
+      {
+       "id": "code/java/common/jvm/memory-area"
+      },
+      {
+       "id": "code/java/common/jvm/jvm-garbage-collection"
+      },
+      {
+       "id": "code/java/common/jvm/class-file-structure"
+      },
+      {
+       "id": "code/java/common/jvm/class-loading-process"
+      },
+      {
+       "id": "code/java/common/jvm/classloader"
+      },
+      {
+       "id": "code/java/common/jvm/jvm-parameters-intro"
+      },
+      {
+       "id": "code/java/common/jvm/jvm-intro"
+      },
+      {
+       "id": "code/java/common/jvm/JVMOptimize"
+      },
+      {
+       "id": "code/java/common/jvm/jdk-monitoring-and-troubleshooting-tools"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "新特性",
+     "children": [
+      {
+       "id": "code/java/common/new-features/java8-common-new-features"
+      },
+      {
+       "id": "code/java/common/new-features/java8-tutorial-translate"
+      },
+      {
+       "id": "code/java/common/new-features/java9"
+      },
+      {
+       "id": "code/java/common/new-features/java10"
+      },
+      {
+       "id": "code/java/common/new-features/java11"
+      },
+      {
+       "id": "code/java/common/new-features/java12-13"
+      },
+      {
+       "id": "code/java/common/new-features/java14-15"
+      }
+     ],
+     "collapsible": true
+    }
+   ],
+   "collapsible": true
+  },
+  {
+   "text": "大数据",
+   "children": [
+    {
+     "text": "hadoop",
+     "children": [
+      {
+       "id": "code/bigData/hadoop/hadoop-base"
+      }
+     ],
+     "collapsible": true
+    }
+   ],
+   "collapsible": true
+  },
+  {
+   "text": "计算机基础",
+   "children": [
+    {
+     "text": "网络",
+     "children": [
+      {
+       "id": "code/java/cs-basics/network/osi&tcp-ip-model"
+      },
+      {
+       "id": "code/java/cs-basics/network/http&https"
+      },
+      {
+       "id": "code/java/cs-basics/network/http1.0&http1.1"
+      },
+      {
+       "id": "code/java/cs-basics/network/other-network-questions"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "操作系统",
+     "children": [
+      {
+       "id": "code/java/cs-basics/operating-system/operating-system-basic-questions-01"
+      },
+      {
+       "id": "code/java/cs-basics/operating-system/linux-intro"
+      },
+      {
+       "id": "code/java/cs-basics/operating-system/shell-intro"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "数据结构",
+     "children": [
+      {
+       "id": "code/java/cs-basics/data-structure/linear-data-structure"
+      },
+      {
+       "id": "code/java/cs-basics/data-structure/graph"
+      },
+      {
+       "id": "code/java/cs-basics/data-structure/heap"
+      },
+      {
+       "id": "code/java/cs-basics/data-structure/tree"
+      },
+      {
+       "id": "code/java/cs-basics/data-structure/red-black-tree"
+      },
+      {
+       "id": "code/java/cs-basics/data-structure/bloom-filter"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "算法",
+     "children": [
+      {
+       "id": "code/java/cs-basics/algorithms/string-algorithm-problems"
+      },
+      {
+       "id": "code/java/cs-basics/algorithms/linkedlist-algorithm-problems"
+      },
+      {
+       "id": "code/java/cs-basics/algorithms/the-sword-refers-to-offer"
+      },
+      {
+       "id": "code/java/cs-basics/algorithms/10-classical-sorting-algorithms"
+      }
+     ],
+     "collapsible": true
+    }
+   ],
+   "collapsible": true
+  },
+  {
+   "text": "数据库",
+   "children": [
+    {
+     "text": "基础",
+     "children": [
+      {
+       "id": "code/java/database/basic"
+      },
+      {
+       "id": "code/java/database/character-set"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "MySQL",
+     "children": [
+      {
+       "id": "code/java/database/mysql/mysql-questions-01"
+      },
+      {
+       "id": "code/java/database/mysql/a-thousand-lines-of-mysql-study-notes"
+      },
+      {
+       "id": "code/java/database/mysql/mysql-high-performance-optimization-specification-recommendations"
+      },
+      {
+       "text": "重要知识点",
+       "children": [
+        {
+         "id": "code/java/database/mysql/mysql-index"
+        },
+        {
+         "id": "code/java/database/mysql/mysql-logs"
+        },
+        {
+         "id": "code/java/database/mysql/transaction-isolation-level"
+        },
+        {
+         "id": "code/java/database/mysql/innodb-implementation-of-mvcc"
+        },
+        {
+         "id": "code/java/database/mysql/how-sql-executed-in-mysql"
+        },
+        {
+         "id": "code/java/database/mysql/some-thoughts-on-database-storage-time"
+        },
+        {
+         "id": "code/java/database/mysql/index-invalidation-caused-by-implicit-conversion"
+        }
+       ],
+       "collapsible": true
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "Redis",
+     "children": [
+      {
+       "id": "code/java/database/redis/redis-basic"
+      },
+      {
+       "id": "code/java/database/redis/redis-data"
+      },
+      {
+       "id": "code/java/database/redis/redis-highAvailability"
+      },
+      {
+       "id": "code/java/database/redis/redis-highAvailability-combat"
+      },
+      {
+       "id": "code/java/database/redis/redis-questions-01"
+      },
+      {
+       "text": "重要知识点",
+       "children": [
+        {
+         "id": "code/java/database/redis/3-commonly-used-cache-read-and-write-strategies"
+        },
+        {
+         "id": "code/java/database/redis/redis-memory-fragmentation"
+        }
+       ],
+       "collapsible": true
+      }
+     ],
+     "collapsible": true
+    }
+   ],
+   "collapsible": true
+  },
+  {
+   "text": "开发工具",
+   "children": [
+    {
+     "text": "Git",
+     "children": [
+      {
+       "id": "code/java/tools/git/git-intro"
+      },
+      {
+       "id": "code/java/tools/git/github-tips"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "Docker",
+     "children": [
+      {
+       "id": "code/java/tools/docker/docker-intro"
+      },
+      {
+       "id": "code/java/tools/docker/docker-in-action"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "href": "https://gitee.com/SnailClimb/awesome-idea-tutorial",
+     "text": "IDEA"
+    }
+   ],
+   "collapsible": true
+  },
+  {
+   "text": "常用框架",
+   "children": [
+    {
+     "text": "Spring&Spring Boot",
+     "children": [
+      {
+       "id": "code/java/system-design/framework/spring/spring-knowledge-and-questions-summary"
+      },
+      {
+       "id": "code/java/system-design/framework/spring/springboot-knowledge-and-questions-summary"
+      },
+      {
+       "id": "code/java/system-design/framework/spring/spring-common-annotations"
+      },
+      {
+       "text": "重要知识点",
+       "children": [
+        {
+         "id": "code/java/system-design/framework/spring/spring-transaction"
+        },
+        {
+         "id": "code/java/system-design/framework/spring/spring-design-patterns-summary"
+        },
+        {
+         "id": "code/java/system-design/framework/spring/spring-boot-auto-assembly-principles"
+        }
+       ],
+       "collapsible": true
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "id": "code/java/system-design/framework/mybatis/mybatis-interview"
+    },
+    {
+     "id": "code/java/system-design/framework/netty"
+    },
+    {
+     "id": "code/java/system-design/framework/springcloud/springcloud-intro"
+    },
+    {
+     "id": "code/java/system-design/framework/BPMN"
+    }
+   ],
+   "collapsible": true
+  },
+  {
+   "text": "系统设计",
+   "children": [
+    {
+     "id": "code/java/system-design/system-design-questions"
+    },
+    {
+     "text": "基础",
+     "children": [
+      {
+       "id": "code/java/system-design/basic/RESTfulAPI"
+      },
+      {
+       "id": "code/java/system-design/basic/naming"
+      },
+      {
+       "id": "code/java/system-design/basic/refactoring"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "安全",
+     "children": [
+      {
+       "id": "code/java/system-design/security/basis-of-authority-certification"
+      },
+      {
+       "id": "code/java/system-design/security/jwt-intro"
+      },
+      {
+       "id": "code/java/system-design/security/advantages&disadvantages-of-jwt"
+      },
+      {
+       "id": "code/java/system-design/security/sso-intro"
+      },
+      {
+       "id": "code/java/system-design/security/sentive-words-filter"
+      },
+      {
+       "id": "code/java/system-design/security/data-desensitization"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "调度",
+     "children": [
+      {
+       "id": "code/java/system-design/schedule/schedule-task"
+      },
+      {
+       "id": "code/java/system-design/schedule/schedule-change"
+      },
+      {
+       "id": "code/java/system-design/schedule/big-data-schedule"
+      }
+     ],
+     "collapsible": true
+    }
+   ],
+   "collapsible": true
+  },
+  {
+   "text": "分布式",
+   "children": [
+    {
+     "text": "理论&算法&协议",
+     "children": [
+      {
+       "id": "code/java/distributed-system/theorem&algorithm&protocol/cap&base-theorem"
+      },
+      {
+       "id": "code/java/distributed-system/theorem&algorithm&protocol/paxos-algorithm"
+      },
+      {
+       "id": "code/java/distributed-system/theorem&algorithm&protocol/raft-algorithm"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "id": "code/java/distributed-system/api-gateway"
+    },
+    {
+     "id": "code/java/distributed-system/distributed-id"
+    },
+    {
+     "id": "code/java/distributed-system/paxos-raft"
+    },
+    {
+     "text": "RPC",
+     "children": [
+      {
+       "id": "code/java/distributed-system/rpc/dubbo"
+      },
+      {
+       "id": "code/java/distributed-system/rpc/why-use-rpc"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "id": "code/java/distributed-system/distributed-transaction"
+    },
+    {
+     "text": "分布式协调",
+     "children": [
+      {
+       "id": "code/java/distributed-system/distributed-process-coordination/zookeeper/zookeeper-intro"
+      },
+      {
+       "id": "code/java/distributed-system/distributed-process-coordination/zookeeper/zookeeper-plus"
+      },
+      {
+       "id": "code/java/distributed-system/distributed-process-coordination/zookeeper/zookeeper-in-action"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "text": "分布式缓存",
+     "children": [
+      {
+       "id": "code/java/distributed-system/cache/cache-king-1"
+      },
+      {
+       "id": "code/java/distributed-system/cache/cache-king-2"
+      }
+     ],
+     "collapsible": true
+    }
+   ],
+   "collapsible": true
+  },
+  {
+   "text": "高性能",
+   "children": [
+    {
+     "id": "code/java/high-performance/read-and-write-separation-and-library-subtable"
+    },
+    {
+     "id": "code/java/high-performance/load-balancing"
+    },
+    {
+     "text": "消息队列",
+     "children": [
+      {
+       "id": "code/java/high-performance/message-queue/message-queue"
+      },
+      {
+       "id": "code/java/high-performance/message-queue/kafka-questions-01"
+      },
+      {
+       "id": "code/java/high-performance/message-queue/rocketmq-intro"
+      },
+      {
+       "id": "code/java/high-performance/message-queue/rocketmq-questions"
+      },
+      {
+       "id": "code/java/high-performance/message-queue/rabbitmq-intro"
+      }
+     ],
+     "collapsible": true
+    }
+   ],
+   "collapsible": true
+  },
+  {
+   "text": "高可用",
+   "children": [
+    {
+     "id": "code/java/high-availability/high-availability-system-design"
+    },
+    {
+     "id": "code/java/high-availability/limit-request"
+    },
+    {
+     "id": "code/java/high-availability/fallback&circuit-breaker"
+    },
+    {
+     "id": "code/java/high-availability/timeout-and-retry"
+    },
+    {
+     "id": "code/java/high-availability/cluster"
+    },
+    {
+     "id": "code/java/high-availability/disaster-recovery&remote-live"
+    },
+    {
+     "id": "code/java/high-availability/performance-test"
+    }
+   ],
+   "collapsible": true
+  },
+  {
+   "text": "更多文章",
+   "collapsible": true,
+   "children": [
+    {
+     "id": "code/bigData"
+    },
+    {
+     "id": "code/bigData/flink"
+    },
+    {
+     "id": "code/bigData/hadoop"
+    },
+    {
+     "id": "code/bigData/spark"
+    },
+    {
+     "id": "code/java/common/basic/java-keyword-summary"
+    },
+    {
+     "id": "code/java/common/jvm/java-jvm-questions-01"
+    },
+    {
+     "id": "code/java/cs-basics/network/谢希仁老师的《计算机网络》内容总结"
+    },
+    {
+     "id": "code/java/database/mysql/mysql-basic"
+    },
+    {
+     "id": "code/java/distributed-system/theorem&algorithm&protocol/gossip"
+    },
+    {
+     "id": "code/java/high-quality-technical-articles"
+    },
+    {
+     "id": "code/java/high-quality-technical-articles/advanced-programmer/seven-tips-for-becoming-an-advanced-programmer"
+    },
+    {
+     "id": "code/java/high-quality-technical-articles/interview/screen-candidates-for-packaging"
+    },
+    {
+     "id": "code/java/high-quality-technical-articles/interview/technical-preliminary-preparation"
+    },
+    {
+     "id": "code/java/high-quality-technical-articles/interview/the-experience-and-thinking-of-an-interview-experienced-by-an-older-programmer"
+    },
+    {
+     "id": "code/java/high-quality-technical-articles/personal-experience/8-years-programmer-work-summary"
+    },
+    {
+     "id": "code/java/high-quality-technical-articles/personal-experience/two-years-of-back-end-develop--experience-in-didi&toutiao"
+    },
+    {
+     "id": "code/java/high-quality-technical-articles/programmer/efficient-book-publishing-and-practice-guide"
+    },
+    {
+     "id": "code/java/high-quality-technical-articles/programmer/how-do-programmers-publish-a-technical-book"
+    },
+    {
+     "id": "code/java/high-quality-technical-articles/work/employee-performance"
+    },
+    {
+     "id": "code/java/high-quality-technical-articles/work/get-into-work-mode-quickly-when-you-join-a-company"
+    },
+    {
+     "id": "code/java/system-design/J2EE基础知识"
+    },
+    {
+     "id": "code/java/tools"
+    }
+   ]
+  }
+ ],
+ "about/openSourceProject": [
+  {
+   "id": "about/openSourceProject"
+  },
+  {
+   "id": "about/openSourceProject/tutorial"
+  },
+  {
+   "id": "about/openSourceProject/practical-project"
+  },
+  {
+   "id": "about/openSourceProject/system-design"
+  },
+  {
+   "id": "about/openSourceProject/tool-library"
+  },
+  {
+   "id": "about/openSourceProject/tools"
+  },
+  {
+   "id": "about/openSourceProject/machine-learning"
+  },
+  {
+   "id": "about/openSourceProject/big-data"
+  }
+ ],
+ "about/author": [
+  {
+   "id": "about/author"
+  }
+ ]
+}

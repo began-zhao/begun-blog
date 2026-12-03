@@ -2,19 +2,48 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { unified } from '@astrojs/markdown-remark';
 import { fileURLToPath } from 'node:url';
 import legacyRedirects from './integrations/legacy-redirects.mjs';
+import remarkMdLinks from './src/lib/markdown/remark-md-links.ts';
+import remarkAlerts from './src/lib/markdown/remark-alerts.ts';
+import rehypeLegacyHeadings from './src/lib/markdown/rehype-legacy-headings.ts';
+import rehypeExternalImages from './src/lib/markdown/rehype-external-images.ts';
+
+const BASE = '/begun-blog/';
+const LEGACY_DIR = fileURLToPath(new URL('./src/content/legacy', import.meta.url));
+const AI_DIR = fileURLToPath(new URL('./src/content/ai', import.meta.url));
 
 export default defineConfig({
   site: 'https://began-zhao.github.io',
-  base: '/begun-blog/',
+  base: BASE,
   trailingSlash: 'always',
   integrations: [
     mdx(),
     sitemap(),
-    legacyRedirects({ contentDir: fileURLToPath(new URL('./src/content/legacy', import.meta.url)) }),
+    legacyRedirects({ contentDir: LEGACY_DIR }),
   ],
   markdown: {
+    // Astro 7 默认用 Sätteri 处理 Markdown；我们的插件是 remark/rehype 插件，所以换成 unified。
+    // MDX 会继承这个处理器。smartypants 关掉，避免改动原文里的引号和 --。
+    processor: unified({
+      smartypants: false,
+      remarkPlugins: [
+        remarkAlerts,
+        [
+          remarkMdLinks,
+          {
+            base: BASE,
+            absoluteRoot: LEGACY_DIR,
+            roots: [
+              { dir: LEGACY_DIR, prefix: '' },
+              { dir: AI_DIR, prefix: 'ai/' },
+            ],
+          },
+        ],
+      ],
+      rehypePlugins: [[rehypeLegacyHeadings, { dir: LEGACY_DIR }], rehypeExternalImages],
+    }),
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },
     },
