@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url, LEGACY_SECTIONS } from '../../lib/site';
+
+const entries = await getCollection('legacy');
+const ids = new Set(entries.map((e) => e.id));
+const shelves = LEGACY_SECTIONS.map((s) => ({
+  ...s,
+  count: entries.filter((e) => e.id === s.id || e.id.startsWith(s.id + '/')).length,
+  // 「关于」没有栏目首页，链到作者页
+  href: ids.has(s.id) ? url(s.id) : url(`${s.id}/author`),
+}));
+---
+<Base title="古法编程" description="2019–2024 年的 Java 后端、运维与设计笔记">
+  <h1>古法编程</h1>
+  <p class="lead">AI 时代之前手写代码的那些年：Java 后端、计算机基础、运维与产品设计笔记，共 {entries.length} 篇。</p>
+  <ul class="shelves">
+    {shelves.map((s) => (
+      <li>
+        <a href={s.href}>
+          <strong>{s.label}</strong>
+          <span>{s.desc}</span>
+          <em>{s.count} 篇</em>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .lead { color: var(--muted); }
+  .shelves { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
+  .shelves a { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); text-decoration: none; height: 100%; }
+  .shelves a:hover { border-color: var(--accent); }
+  .shelves span, .shelves em { color: var(--muted); font-size: 0.875rem; font-style: normal; }
+</style>

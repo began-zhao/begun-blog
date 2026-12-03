@@ -1,0 +1,73 @@
+/* 颜色与字体 token。第 3 步做正式设计时在这里调整。 */
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6b6b70;
+  --border: #e6e3dc;
+  --accent: #5b5bd6;
+  --code-bg: #f4f2ec;
+  --font-sans: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
+  --font-mono: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  --measure: 46rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #121214;
+    --surface: #1a1a1d;
+    --text: #e8e6e3;
+    --muted: #9a9aa0;
+    --border: #2c2c31;
+    --accent: #9d9dff;
+    --code-bg: #1e1e22;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #121214;
+  --surface: #1a1a1d;
+  --text: #e8e6e3;
+  --muted: #9a9aa0;
+  --border: #2c2c31;
+  --accent: #9d9dff;
+  --code-bg: #1e1e22;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+}
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; }
+.container { max-width: 72rem; margin: 0 auto; padding: 0 16px; }
+
+/* Shiki 双主题：暗色下切到 dark 变量 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .astro-code,
+  :root:not([data-theme='light']) .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+:root[data-theme='dark'] .astro-code,
+:root[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* 文章正文 */
+.prose { max-width: var(--measure); overflow-wrap: break-word; }
+.prose h1, .prose h2, .prose h3 { font-family: var(--font-serif); line-height: 1.35; }
+.prose pre { padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.875rem; }
+.prose :not(pre) > code { font-family: var(--font-mono); background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose th, .prose td { border: 1px solid var(--border); padding: 0.4em 0.75em; }
+.prose blockquote { margin: 1em 0; padding: 0.25em 1em; border-left: 3px solid var(--border); color: var(--muted); }

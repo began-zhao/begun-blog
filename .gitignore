@@ -1,5 +1,18 @@
+# build output
+dist/
+# generated types
+.astro/
 
+# dependencies
 node_modules/
-src/.vuepress/.cache/
-src/.vuepress/.temp/
-src/.vuepress/dist/
+
+# logs
+*-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# OS / editor
+.DS_Store
+.idea/

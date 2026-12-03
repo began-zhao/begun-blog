@@ -1,0 +1,60 @@
+---
+// 「古法编程」旧文章，地址沿用原来的路径：/code/java/xxx/
+import { getCollection, render } from 'astro:content';
+import Article from '../layouts/Article.astro';
+import { url, legacyTitle, formatDate, LEGACY_SECTIONS } from '../lib/site';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('legacy');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, all: entries },
+  }));
+}
+
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const title = legacyTitle(entry);
+
+// 面包屑：古法编程 / 栏目 / 各级目录（有首页的目录才给链接）
+const ids = new Set(all.map((e) => e.id));
+const parts = entry.id.split('/');
+const section = LEGACY_SECTIONS.find((s) => s.id === parts[0]);
+const crumbs = [{ href: url('gufa'), label: '古法编程' }];
+for (let i = 1; i < parts.length; i++) {
+  const dir = parts.slice(0, i).join('/');
+  if (!ids.has(dir)) continue;
+  const label = i === 1 && section ? section.label : legacyTitle(all.find((e) => e.id === dir)!);
+  crumbs.push({ href: url(dir), label });
+}
+
+// 目录首页（README）下面列出该目录里的文章，后续第 2 步会换成完整的侧边栏
+const isDirIndex = all.some((e) => e.id.startsWith(entry.id + '/'));
+const children = isDirIndex
+  ? all
+      .filter((e) => e.id.startsWith(entry.id + '/'))
+      .sort((a, b) => a.id.localeCompare(b.id, 'zh-CN'))
+  : [];
+---
+<Article title={title} date={entry.data.date} tags={entry.data.tag} crumbs={crumbs}>
+  <Content />
+  {children.length > 0 && (
+    <section slot="after" class="children">
+      <h2>本目录下的文章（{children.length}）</h2>
+      <ul>
+        {children.map((c) => (
+          <li>
+            <a href={url(c.id)}>{legacyTitle(c)}</a>
+            <span class="path">{c.id.slice(entry.id.length + 1)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Article>
+
+<style>
+  .children { max-width: var(--measure); margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+  .children ul { padding-left: 1.25rem; }
+  .path { color: var(--muted); font-size: 0.8rem; margin-left: 0.5rem; }
+</style>

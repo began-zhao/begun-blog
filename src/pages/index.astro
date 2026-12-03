@@ -1,0 +1,26 @@
+---
+// 首页占位：第 3 步会换成正式设计（深色 Hero + 学习路线 + 专题 + 最新文章 + 古法编程书架）
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { SITE, url, AI_STAGE_META, LEGACY_SECTIONS } from '../lib/site';
+import { AI_STAGES } from '../content.config';
+
+const legacyCount = (await getCollection('legacy')).length;
+---
+<Base>
+  <section class="hero">
+    <h1>{SITE.title}</h1>
+    <p>{SITE.description}</p>
+  </section>
+  <h2>AI 学习路线</h2>
+  <ol class="route">
+    {AI_STAGES.map((s) => <li><a href={url('ai') + '#' + s}>{AI_STAGE_META[s].label}</a></li>)}
+  </ol>
+  <h2>古法编程</h2>
+  <p><a href={url('gufa')}>{legacyCount} 篇旧笔记</a>：{LEGACY_SECTIONS.map((s) => s.label).join('、')}</p>
+</Base>
+
+<style>
+  .hero p { color: var(--muted); }
+  .route { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding-left: 1.25rem; }
+</style>

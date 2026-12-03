@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import { SITE, url } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const path = decodeURI(Astro.url.pathname);
+const nav = [
+  { href: url('ai'), label: 'AI 学习路线' },
+  { href: url('gufa'), label: '古法编程' },
+  { href: url('about/author'), label: '关于' },
+];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={url('favicon.ico')} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="brand" href={url()}>
+          <img src={url('logo.svg')} alt="" width="28" height="28" />
+          <span>{SITE.title}</span>
+        </a>
+        <nav aria-label="主导航">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={path.startsWith(decodeURI(n.href)) ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        © {new Date().getFullYear()} {SITE.author} · <a href={SITE.repo}>GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 56px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--text); text-decoration: none; }
+  nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a[aria-current='page'], nav a:hover { color: var(--text); }
+  main { padding-top: 2rem; padding-bottom: 4rem; min-height: 70vh; }
+  .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; padding: 1.5rem 0; }
+</style>

@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url, AI_STAGE_META, formatDate } from '../../lib/site';
+import { AI_STAGES } from '../../content.config';
+
+const posts = await getCollection('ai', (e) => import.meta.env.DEV || !e.data.draft);
+const byStage = AI_STAGES.map((stage) => ({
+  stage,
+  ...AI_STAGE_META[stage],
+  posts: posts
+    .filter((p) => p.data.stage === stage)
+    .sort((a, b) => a.data.order - b.data.order || a.data.date.valueOf() - b.data.date.valueOf()),
+}));
+---
+<Base title="AI 学习路线" description="基础 → LLM → RAG → Agent → 工程化">
+  <h1>AI 学习路线</h1>
+  <p class="lead">基础 → LLM → RAG → Agent → 工程化</p>
+  {byStage.map((s, i) => (
+    <section id={s.stage}>
+      <h2><span class="num">{i + 1}</span> {s.label}</h2>
+      <p class="desc">{s.desc}</p>
+      {s.posts.length > 0 ? (
+        <ul>
+          {s.posts.map((p) => (
+            <li><a href={url(`ai/${p.id}`)}>{p.data.title}</a> <time>{formatDate(p.data.date)}</time></li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty">还没有文章，敬请期待。</p>
+      )}
+    </section>
+  ))}
+</Base>
+
+<style>
+  .lead, .desc, .empty, time { color: var(--muted); }
+  time { font-size: 0.8rem; margin-left: 0.5rem; }
+  .num { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--accent); color: var(--bg); font-size: 0.8em; }
+</style>
