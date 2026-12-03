@@ -13,11 +13,10 @@ tag:
 
 当前工作流程的版本文件哈希值与历史缓存中的某一项完全相同时，直接载入这些依赖项缓存，这样就可以免去安装步骤。
 
-::: info 缓存依赖
-
-关于缓存依赖的文档，详见 [缓存依赖项以加快工作流程](https://docs.github.com/cn/actions/guides/caching-dependencies-to-speed-up-workflows)。
-
-:::
+> [!NOTE]
+> **缓存依赖**
+>
+> 关于缓存依赖的文档，详见 [缓存依赖项以加快工作流程](https://docs.github.com/cn/actions/guides/caching-dependencies-to-speed-up-workflows)。
 
 <!-- more -->
 
@@ -27,11 +26,8 @@ tag:
 
 要缓存和还原的文件，目录和通配符模式的列表。
 
-::: info
-
-支持的 glob 模式，请参见 [@actions/glob](https://github.com/actions/toolkit/tree/main/packages/glob)。
-
-:::
+> [!NOTE]
+> 支持的 glob 模式，请参见 [@actions/glob](https://github.com/actions/toolkit/tree/main/packages/glob)。
 
 ### key
 

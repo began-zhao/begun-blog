@@ -90,7 +90,7 @@ Gossip 设计了两种可能的消息传播模式：**反熵（Anti-Entropy）**
 
 如下图所示（下图来自于[INTRODUCTION TO GOSSIP](https://managementfromscratch.wordpress.com/2016/04/01/introduction-to-gossip/) 这篇文章）：
 
-![Gossip 传播示意图](./images/gossip/gossip-rumor- mongering.gif)
+![Gossip 传播示意图](<./images/gossip/gossip-rumor- mongering.gif>)
 
 伪代码如下：
 

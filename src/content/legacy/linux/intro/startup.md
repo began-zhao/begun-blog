@@ -5,11 +5,8 @@ category: Linux
 ---
 # Linux 系统启动过程
 
-::: tip
-
-本篇教程以 CentOS 为例介绍系统的启动过程。
-
-:::
+> [!TIP]
+> 本篇教程以 CentOS 为例介绍系统的启动过程。
 
 Linux 启动时我们会看到许多启动信息。
 
@@ -21,15 +18,12 @@ Linux 系统的启动过程并不是大家想象中的那么复杂，其过程�
 - 建立终端 。
 - 用户登录系统。
 
-::: tip
-
-init 程序的类型:
-
-- SysV: init, CentOS 5 之前, 配置文件: /etc/inittab。
-- Upstart: init,CentOS 6, 配置文件: /etc/inittab, /etc/init/\*.conf。
-- Systemd: systemd, CentOS 7,配置文件: /usr/lib/systemd/system、 /etc/systemd/system。
-
-:::
+> [!TIP]
+> init 程序的类型:
+>
+> - SysV: init, CentOS 5 之前, 配置文件: /etc/inittab。
+> - Upstart: init,CentOS 6, 配置文件: /etc/inittab, /etc/init/\*.conf。
+> - Systemd: systemd, CentOS 7,配置文件: /usr/lib/systemd/system、 /etc/systemd/system。
 
 ## 内核引导
 

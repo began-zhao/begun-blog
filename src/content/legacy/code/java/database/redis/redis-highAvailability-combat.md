@@ -149,12 +149,10 @@ systemctl enable redis
 **除了slaveof之外也可以用`replicaof <masterip> <masterport>`**
 
 > 5.0之后建议使用replicaof
-> 
 
 从节点启动时就会自动向主节点发起连接,完成主从同步的一系列过程。
 
 > 也可以在命令行中配置，但仅本次生效
-> 
 
 查看主从信息:
 
@@ -297,7 +295,6 @@ redis-server redis-slave2.conf
 配置哨兵节点的配置文件
 
 > redis的源码包下面有sentinel.conf文件，它是配置哨兵的示例文件，各种参数也有解释，可以根据它来配置合适的。
-> 
 
 ```
 #redis-sentinel-6379.conf
@@ -753,8 +750,7 @@ redis-server cluster-7005.conf
 ### **4.4.3 加入集群**
 
 > redis4以上，可以使用--cluster,例如
-> 
-> 
+>
 > ```
 > redis-cli --cluster create 127.0.0.1:7000 127.0.0.1:7001 \
 > 127.0.0.1:7002 127.0.0.1:7003 127.0.0.1:7004 127.0.0.1:7005 \
@@ -762,7 +758,6 @@ redis-server cluster-7005.conf
 > ```
 > 
 > 也可以用官方的工具
-> 
 
 连接上后使用`cluster meet`命令分别连接其余节点：
 

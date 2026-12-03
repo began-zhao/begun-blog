@@ -27,11 +27,9 @@ tag:
 
 个人访问令牌，又称 Personal access token (PAT)，用于配置机器 Git 配置，以运行需要身份验证的 Git 命令，详见 [GitHub Token](../token.md)。
 
-::: v-pre
 
 默认为工作流提供的 `${{ github.token }}`
 
-:::
 
 ### fetch-depth
 
@@ -65,23 +63,17 @@ tag:
 
 用于获取仓库的 SSH 私钥，用于配置机器 Git 配置，以运行需要身份验证的 Git 命令。
 
-::: tip
-
-默认的 token 有权限拉取工作流所在的仓库。
-
-如果仓库包含了存放于其他代码托管商或私有的 submodules，或是的仓库，可能需要设置上述两选项之一，才能拉取对应 submodule。
-
-:::
+> [!TIP]
+> 默认的 token 有权限拉取工作流所在的仓库。
+>
+> 如果仓库包含了存放于其他代码托管商或私有的 submodules，或是的仓库，可能需要设置上述两选项之一，才能拉取对应 submodule。
 
 ### ssh-known-hosts
 
 除了用户和全局主机密钥数据库外的已知主机。可以使用 `ssh-keyscan` 获得主机的公共 SSH 密钥。 例如，`ssh-keyscan github.com`。 github.com 的公钥总是隐式添加的。
 
-::: info
-
-当您需要获取其他代码托管商的仓库时，需要设置此选项
-
-:::
+> [!NOTE]
+> 当您需要获取其他代码托管商的仓库时，需要设置此选项
 
 ### ssh-strict
 
@@ -170,15 +162,8 @@ tag:
       path: my-tools
   ```
 
-:::: info
-
-::: v-pre
-
-`${{ github.token }}` 仅限于当前存储库，因此，如果要签出其他私有存储库，则需要提供自己的 PAT。
-
-:::
-
-::::
+> [!NOTE]
+> `${{ github.token }}` 仅限于当前存储库，因此，如果要签出其他私有存储库，则需要提供自己的 PAT。
 
 - 检出 PR HEAD commit 而不是 merge commit
 

@@ -31,16 +31,13 @@ breadcrumb: false
 
 - [MDN](https://developer.mozilla.org/zh-CN/)
 
-  ::: info
-
-  MDN 的中文文档翻译很差，大多都是机翻，十分建议直接阅读英文文档。
-
-  :::
+  > [!NOTE]
+  > MDN 的中文文档翻译很差，大多都是机翻，十分建议直接阅读英文文档。
 
 ### 杂牌网站
 
-- [菜鸟教程](https://www.runoob.com/) <Badge text="内容比较新" />
+- [菜鸟教程](https://www.runoob.com/) <span class="badge">内容比较新</span>
 
-- [w3cschool](https://www.w3cschool.cn) <Badge text="内容最新" /> <Badge text="有手机APP" /> <Badge text="广告信息多" type="warn" />
+- [w3cschool](https://www.w3cschool.cn) <span class="badge">内容最新</span> <span class="badge">有手机APP</span> <span class="badge badge-warn">广告信息多</span>
 
-- [w3school](http://www.w3school.com.cn/) <Badge text="内容比较旧" type="warn" />
+- [w3school](http://www.w3school.com.cn/) <span class="badge badge-warn">内容比较旧</span>

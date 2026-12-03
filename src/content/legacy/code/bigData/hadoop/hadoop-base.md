@@ -14,7 +14,6 @@ tag:
 安装虚拟机，可参考k8s中的介绍文章
 
 > 虚拟机处理器配置：所有虚拟机处理器内核数<当前虚拟机cpu数量
-> 
 
 创建新的磁盘：磁盘大小推荐为50G
 
@@ -25,7 +24,6 @@ tag:
 `yum install -y epel-release`
 
 > 注意：如果 Linux 安装的是最小系统版，还需要安装如下工具；如果安装的是Linux 桌面标准版，不需要执行如下操作
-> 
 - [ ]  net-tool:工具包集合，包含ifconfig等命令`yum install -y net-tools`
 - [ ]  vim：编辑器`yum install -y vim`
 
@@ -36,7 +34,6 @@ tag:
 `systemctl disable firewalld.service`
 
 > 注意：在企业开发中，通常单个服务器的防火墙是关闭的。公司整体会对外设置非常安全的防火墙
-> 
 
 **3）、创建用户，并修改用户密码:begin123**
 
@@ -349,7 +346,6 @@ yarn:资源调度相关命令
     ```
     
     > 注意：如果使用了 sudo ，那么 xsync 一定要给它的路径补全
-    > 
     
     让环境变量生效 `source /etc/profile`
     
@@ -409,10 +405,8 @@ yarn:资源调度相关命令
     注意：
     
     > NameNode 和 SecondaryNameNode 不要安装在同一台服务器
-    > 
     
     > ResourceManager 也很消耗内存，不要和NameNode、SecondaryNameNode 配置在同一台机器上。
-    > 
     
     |  | hadoop102 | hadoop103 | hadoop104 |
     | --- | --- | --- | --- |
@@ -442,7 +436,6 @@ yarn:资源调度相关命令
     core-site.xml、hdfs-site.xml、yarn-site.xml、mapred-site.xml 四个配置文件存放在 $HADOOP_HOME/etc/hadoop 这个路径上，用户可以根据项目需求重新进行修改配置。
     
     > 注意：Hadoop2.x和Hadoop3.x的自定义配置文件有一些改变
-    > 
     
     Hadoop2.x：core-site.xml、hdfs-site.xml、mapred-site.xml、yarn-site.xml、slaves
     Hadoop3.x：core-site.xml、hdfs-site.xml、mapred-site.xml、yarn-site.xml、workers
@@ -457,7 +450,6 @@ yarn:资源调度相关命令
 3. **配置集群**
     
     > 先在单个节点上配置好，然后在向集群分发文件。
-    > 
     - 进入配置文件目录
     
     ```html
@@ -639,7 +631,6 @@ hadoop102
     ```
     
     > **`注意`**：格式化 NameNode ,会产生新的集群 id，导致 NameNode 和 DataNode 的集群 id 不一致,集群找不到已往数据。如果集群在运行过程中报错，需要重新格式化 NameNode 的话，一定要先`停止`上次启动的所有 `namenode`和 `datanode`进程，然后再删除集群中每台虚拟机上的 `data`和`logs`目录。
-    > 
     
     出现如下两个文件表示初始化成功：
     
@@ -698,7 +689,6 @@ hadoop102
     ```
     
     > 注意：`NameNode`和`ResourceManger`如果不是同一台机器，不能在`NameNode`上启动 YARN，应该在`ResouceManager`所在的机器上启动YARN。
-    > 
 - (4) Web端查看 HDFS 的 `NameNode`
     
     浏览器中输入：**http://hadoop102:9087** 如下图：
@@ -776,7 +766,6 @@ hadoop102
     - 日志聚集功能好处：可以方便的查看到程序运行详情，方便开发调试。
     
     > 注意：开启日志聚集功能，需要重新启动NodeManager 、ResourceManager和HistoryManager。
-    > 
     
     开启日志聚集功能具体步骤如下：
     
@@ -983,7 +972,6 @@ done
 
 > 时间同步的方式：找一个机器，作为**时间服务器**
 ，所有的机器与这台集群时间进行定时的同步，比如，每隔十分钟，同步一次时间。
-> 
 
 时间服务器配置（必须root用户）步骤:
 

@@ -53,10 +53,8 @@ Guava是Google团队开源的一款 Java 核心增强库，包含集合、并发
 - 支持两种过期删除策略:
     
     > expireAfterAccess(long, TimeUnit)：在这个时间段内没有被读/写访问，就会被回收。
-    > 
     
     > expireAfterWrite(long, TimeUnit)：在这个时间段内没有被写访问，就会被回收 。
-    > 
 - 支持简单的统计功能
 - 基于LRU算法实现
 - 监听事件：removalListener(RemovalListener)

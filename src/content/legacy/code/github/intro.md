@@ -37,11 +37,8 @@ tag:
 - 将此 issue assign (分派) 给特定的项目成员解决。
 - 将此 issue 加入特定的 project (项目) 以安排处理日期与进度。
 
-::: tip
-
-为了 GitHub 的友好交流环境，请在汇报 bug 时永远带上 bug 的一个简易的复现流程，可以直接建立一个简单的 reproduction repo 并把链接放置在您提出的 issue 中。
-
-:::
+> [!TIP]
+> 为了 GitHub 的友好交流环境，请在汇报 bug 时永远带上 bug 的一个简易的复现流程，可以直接建立一个简单的 reproduction repo 并把链接放置在您提出的 issue 中。
 
 ### Pull Request
 

@@ -18,7 +18,6 @@ date: 2024-06-16
 BPMN 标准是听得比较多的工作流标准，但工作流的规范其实不止一种，还有 XPDL(XML Process Definition Language)，BPML(Business Process Execution Language) 等。甚至他们的出现时间比BPMN 更早，只是因为一些技术和非技术原因，BPMN2.0 被普遍使用了，而非 BMPN2.0 规范的厂商也逐渐转移了。
 
 > 对象管理组织（英文Object Management Group,缩写为OMG）是一个国际协会，开始的目的是为分布式面向对象系统建立标准，现在致力于建立对程序、系统 和 业务流程建模的标准，以及基于模型的标准。
-> 
 
 ### **BPMN 的价值**
 
@@ -188,8 +187,7 @@ BPMN 强调的是流程与固定步骤的执行，CMMN 强调的是事件驱动�
 单个任务执行过程是一个传统数据库事务，整个流程是一个长活事务。而且整个流程的事务表现上更具有明显的分布式事务的特征。其中事务失败回滚补偿机制的问题需要进行更多考虑，这也是我们讨论分布式事务时的 Saga 模式：
 
 > Saga 模式
-> 
-> 
+>
 > 1987年普林斯顿大学的 Hector Garcia-Molina 和 Kenneth Salem 发表了一篇 Paper Sagas，讲述的是如何处理 long lived transaction（长活事务）。Saga 是一个长活事务可被分解成可以交错运行的子事务集合。其中每个子事务都是一个保持数据库一致性的真实事务。
 > 
 > **Saga 的组成及执行顺序**
