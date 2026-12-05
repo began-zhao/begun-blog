@@ -8,18 +8,16 @@ import { url } from '../lib/site';
     <h1 class="page-title">这一页走丢了</h1>
     <p class="page-lead">可能是地址写错了，也可能是旧文章搬家时换了位置。旧站以 <code>.html</code> 结尾的地址都会自动跳到新地址。</p>
     <p class="links">
-      <a href={url()}>回到首页</a>
-      <a href={url('ai')}>AI 学习路线</a>
-      <a href={url('gufa')}>古法编程</a>
+      <a class="btn btn-primary" href={url()}>回到首页</a>
+      <a class="btn btn-secondary" href={url('ai')}>学习路线</a>
+      <a class="btn btn-secondary" href={url('gufa')}>古法编程</a>
     </p>
   </div>
 </Base>
 
 <style>
-  .nf { padding: 3rem 0; }
-  .code { font-family: var(--font-mono); font-size: clamp(4rem, 14vw, 7rem); font-weight: 700; line-height: 1; margin: 0; background: linear-gradient(135deg, var(--stage-basics), var(--stage-rag), var(--stage-engineering)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nf { padding: 3rem 0; max-width: 40rem; }
+  .code { font-family: var(--font-serif); font-size: clamp(4rem, 14vw, 6.5rem); font-weight: 800; line-height: 1; margin: 0; color: var(--accent); }
   .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  .links a { padding: 0.55rem 1.1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); text-decoration: none; }
-  .links a:hover { border-color: var(--accent); }
   code { font-family: var(--font-mono); font-size: 0.9em; }
 </style>

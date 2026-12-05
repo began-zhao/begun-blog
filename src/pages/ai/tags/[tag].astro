@@ -17,15 +17,16 @@ const { tag, posts } = Astro.props;
 const topic = AI_TOPICS.find((t) => t.tag === tag);
 ---
 <Base title={topic ? topic.label : `#${tag}`} description={topic?.desc}>
-  <p class="eyebrow"><a href={url('ai')}>AI 学习路线</a> / 专题</p>
+  <p class="kicker"><a href={url('ai')}>学习路线</a> / 专题</p>
   <h1 class="page-title">{topic ? topic.label : `#${tag}`}</h1>
   <p class="page-lead">{topic ? topic.desc + '。' : ''}共 {posts.length} 篇，按学习路线顺序排列。</p>
-  <ul class="grid">
+  <ul class="list">
     {posts.map((p) => <li><PostCard post={p} /></li>)}
   </ul>
 </Base>
 
 <style>
-  .eyebrow a { color: inherit; }
-  .grid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+  .kicker a { color: inherit; text-decoration: none; }
+  .kicker a:hover { text-decoration: underline; }
+  .list { list-style: none; padding: 0; margin: 2rem 0 0; max-width: 46rem; border-top: 2px solid var(--text); }
 </style>

@@ -1,10 +1,11 @@
 ---
-// AI 学习路线：五个阶段的竖向时间线，每个阶段列出文章
+// AI 学习路线：五个阶段的竖向时间线，每个阶段列出文章，带本地已读标记
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import PostCard from '../../components/PostCard.astro';
 import { url, AI_STAGE_META, AI_TOPICS } from '../../lib/site';
 import { AI_STAGES } from '../../content.config';
-import { getAiPosts, allTags } from '../../lib/ai';
+import { getAiPosts, allTags, routeData } from '../../lib/ai';
 
 const posts = await getAiPosts();
 const stages = AI_STAGES.map((stage, i) => ({
@@ -17,24 +18,31 @@ const tags = allTags(posts);
 const topicLabel = (tag: string) => AI_TOPICS.find((t) => t.tag === tag)?.label;
 ---
 <Base title="AI 学习路线" description="基础 → LLM → RAG → Agent → 工程化：一条能跟着走完的 AI 学习路线。">
+  <script type="application/json" data-route set:html={JSON.stringify(routeData(posts, url))} />
   <header class="intro">
-    <p class="eyebrow">Learning Path · {posts.length} 篇</p>
+    <p class="kicker">学习路线 · {stages.length} 个阶段 · {posts.length} 篇</p>
     <h1 class="page-title">AI 学习路线</h1>
     <p class="page-lead">从底层概念出发，一路走到能上线的 AI 应用。每个阶段都假设你读过前面的内容；如果已经熟悉，可以直接跳到感兴趣的那一站。</p>
-    <ol class="jump" aria-label="跳到阶段">
-      {stages.map((s) => (
-        <li><a href={`#${s.stage}`} style={`--stage: var(--stage-${s.stage})`}><span>{s.n}</span>{s.label}</a></li>
-      ))}
-    </ol>
+    <div class="progress">
+      <div class="bar" aria-hidden="true"><span data-read-bar></span></div>
+      <p>已读 <b data-read-count>0</b> / {posts.length} 篇<span class="hint"> · 进度只保存在本机浏览器</span></p>
+      <a class="btn btn-primary" href={posts[0] ? url(`ai/${posts[0].id}`) : url('ai')} data-continue data-continue-done={url('ai')}>
+        <span data-when-new>从第一站开始</span>
+        <span class="ellipsis" data-when-started hidden>继续：<span data-continue-title></span></span>
+        <Icon name="arrow" size={17} />
+      </a>
+    </div>
   </header>
 
   <ol class="timeline">
     {stages.map((s) => (
-      <li id={s.stage} class="stage" style={`--stage: var(--stage-${s.stage})`}>
+      <li id={s.stage} class="stage" data-stage={s.stage}>
         <div class="marker" aria-hidden="true"><span>{s.n}</span></div>
         <div class="body">
-          <p class="en">{s.en}</p>
-          <h2>{s.label}</h2>
+          <div class="stage-head">
+            <h2><Icon name={s.stage} size={22} />{s.label}</h2>
+            <span class="status" data-stage-status>{s.posts.length > 0 ? `${s.posts.length} 篇` : '即将更新'}</span>
+          </div>
           <p class="desc">{s.desc}</p>
           {s.posts.length > 0 ? (
             <ul class="posts">
@@ -53,7 +61,7 @@ const topicLabel = (tag: string) => AI_TOPICS.find((t) => t.tag === tag)?.label;
       <h2 id="tags-h">按标签浏览</h2>
       <ul>
         {tags.map((t) => (
-          <li><a href={url(`ai/tags/${t.tag}`)}>{topicLabel(t.tag) ?? `#${t.tag}`}<span>{t.count}</span></a></li>
+          <li><a class="chip" href={url(`ai/tags/${t.tag}`)}>{topicLabel(t.tag) ?? `#${t.tag}`}<span>{t.count}</span></a></li>
         ))}
       </ul>
     </section>
@@ -61,29 +69,37 @@ const topicLabel = (tag: string) => AI_TOPICS.find((t) => t.tag === tag)?.label;
 </Base>
 
 <style>
-  .intro { margin-bottom: 3rem; }
-  .jump { list-style: none; padding: 0; margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .jump a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.9rem 0.4rem 0.45rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
-  .jump a:hover { border-color: var(--stage); }
-  .jump span { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--stage); color: var(--on-stage); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; }
+  .intro { margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+  .progress { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.75rem; }
+  .progress .bar { flex: 0 0 10rem; height: 4px; border-radius: 4px; background: var(--border); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+  .progress p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .progress b { color: var(--text); }
+  .progress .btn { margin-left: auto; max-width: 100%; }
+  .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 18rem; }
+  @media (max-width: 640px) { .hint { display: none; } .progress .btn { margin-left: 0; } }
 
   .timeline { list-style: none; padding: 0; margin: 0; position: relative; }
-  .stage { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 1rem; position: relative; padding-bottom: 3rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
-  .stage:not(:last-child)::before {
-    content: ''; position: absolute; left: calc(1.375rem - 1px); top: 2.75rem; bottom: 0; width: 2px;
-    background: linear-gradient(var(--stage), color-mix(in srgb, var(--stage) 25%, var(--border)));
-  }
-  .marker span { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--stage); color: var(--on-stage); font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem; box-shadow: 0 0 0 5px color-mix(in srgb, var(--stage) 15%, var(--bg)); }
-  .en { margin: 0.2rem 0 0; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--stage); }
-  h2 { font-family: var(--font-serif); font-size: 1.6rem; margin: 0.1rem 0 0.35rem; line-height: 1.3; }
-  .desc { color: var(--text-2); margin: 0 0 1.25rem; max-width: 40rem; }
-  .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .stage { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1.25rem; position: relative; padding-bottom: 3rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .stage:not(:last-child)::before { content: ''; position: absolute; left: calc(1.25rem - 0.5px); top: 2.75rem; bottom: 0.25rem; width: 1px; background: var(--border-strong); }
+  .stage.done:not(:last-child)::before { background: var(--text); }
+  .marker span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text-2); font-family: var(--font-mono); font-weight: 600; font-size: 0.85rem; }
+  .done .marker span { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .now .marker span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+  .stage-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  h2 { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-serif); font-size: 1.6rem; margin: 0.2rem 0 0.35rem; line-height: 1.3; }
+  h2 :global(svg) { color: var(--muted); }
+  .now h2 :global(svg) { color: var(--accent); }
+  .status { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+  .now .status { color: var(--accent-text); font-weight: 600; }
+  .desc { color: var(--text-2); margin: 0 0 1rem; max-width: 40rem; }
+  .posts { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
   .empty { margin: 0; padding: 1rem 1.15rem; border: 1px dashed var(--border-strong); border-radius: var(--radius); color: var(--muted); font-size: 0.92rem; }
 
-  .tags { margin-top: 1rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .tags { padding-top: 2rem; border-top: 1px solid var(--border); }
   .tags h2 { font-size: 1.2rem; }
   .tags ul { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .tags a { display: inline-flex; gap: 0.45rem; align-items: center; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.88rem; }
-  .tags a:hover { border-color: var(--accent); }
+  .tags .chip { gap: 0.45rem; padding: 0.3rem 0.85rem; font-size: 0.88rem; }
   .tags span { color: var(--muted); font-size: 0.78rem; }
+  [hidden] { display: none !important; }
 </style>

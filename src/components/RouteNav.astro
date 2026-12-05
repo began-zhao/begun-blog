@@ -1,0 +1,70 @@
+---
+// AI 文章的左侧栏：整条学习路线，带本地已读标记
+import Icon from './Icon.astro';
+import { url, AI_STAGE_META } from '../lib/site';
+import { AI_STAGES } from '../content.config';
+import type { AiPost } from '../lib/ai';
+
+interface Props {
+  posts: AiPost[];
+  current: string;
+}
+const { posts, current } = Astro.props;
+const stages = AI_STAGES.map((stage, i) => ({
+  stage,
+  n: String(i + 1).padStart(2, '0'),
+  label: AI_STAGE_META[stage].label,
+  posts: posts.filter((p) => p.data.stage === stage),
+}));
+---
+<nav class="route" aria-label="学习路线">
+  <p class="head"><a href={url('ai')}>学习路线</a><span>已读 <b data-read-count>0</b>/{posts.length}</span></p>
+  <div class="bar" aria-hidden="true"><span data-read-bar></span></div>
+  {stages.map((s) => (
+    <section class="stage" data-stage={s.stage}>
+      <p class="stage-name"><Icon name={s.stage} size={16} /><span class="n">{s.n}</span>{s.label}</p>
+      {s.posts.length > 0 ? (
+        <ul>
+          {s.posts.map((p) => (
+            <li data-post-id={p.id}>
+              <a href={url(`ai/${p.id}`)} aria-current={p.id === current ? 'page' : undefined}>
+                <span class="st" aria-hidden="true">
+                  {p.id === current ? <Icon name="reading" size={16} /> : <><Icon name="read" size={16} class="i-read" /><Icon name="unread" size={16} class="i-unread" /></>}
+                </span>
+                <span>{p.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="soon">即将更新</p>
+      )}
+    </section>
+  ))}
+</nav>
+
+<style>
+  .route { font-size: 0.875rem; line-height: 1.5; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 0.5rem; font-weight: 700; }
+  .head a { color: var(--text); text-decoration: none; }
+  .head a:hover { color: var(--accent-text); }
+  .head span { font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+  .head b { color: var(--text); font-weight: 600; }
+  .bar { height: 3px; border-radius: 3px; background: var(--border); overflow: hidden; margin-bottom: 1.25rem; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+  .stage + .stage { margin-top: 1rem; }
+  .stage-name { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.3rem; color: var(--text-2); font-weight: 600; font-size: 0.82rem; }
+  .stage-name :global(svg) { color: var(--muted); }
+  .n { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { display: flex; gap: 0.5rem; padding: 0.35rem 0.5rem; border-radius: 6px; color: var(--text-2); text-decoration: none; }
+  a:hover { color: var(--text); background: var(--surface-2); }
+  a[aria-current='page'] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+  .st { flex: none; display: grid; padding-top: 0.12rem; color: var(--muted); }
+  .st :global(svg) { grid-area: 1 / 1; }
+  a[aria-current='page'] .st { color: var(--accent); }
+  .st :global(.i-read) { display: none; }
+  .is-read .st :global(.i-read) { display: block; color: var(--text); }
+  .is-read .st :global(.i-unread) { display: none; }
+  .soon { margin: 0; padding: 0.2rem 0.5rem 0.2rem 1.85rem; color: var(--muted); font-size: 0.8rem; }
+</style>

@@ -1,34 +1,46 @@
 ---
-import { url, AI_STAGE_META, formatDate } from '../lib/site';
+// 文章条目：一行一篇，左边已读标记，右边标题、简介和日期。用在学习路线和标签页。
+import Icon from './Icon.astro';
+import { url, AI_STAGE_META, formatDate, readingMinutes } from '../lib/site';
 import type { AiPost } from '../lib/ai';
 
 interface Props {
   post: AiPost;
-  /** 显示所属阶段的小标签 */
+  /** 显示所属阶段 */
   showStage?: boolean;
-  compact?: boolean;
 }
-const { post, showStage = true, compact = false } = Astro.props;
-const stage = post.data.stage;
+const { post, showStage = true } = Astro.props;
 ---
-<a class:list={['card', { compact }]} href={url(`ai/${post.id}`)} style={`--stage: var(--stage-${stage})`}>
-  <span class="top">
-    {showStage && <span class="stage">{AI_STAGE_META[stage].label}</span>}
-    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-    {post.data.draft && <span class="draft">草稿</span>}
+<a class="item" href={url(`ai/${post.id}`)} data-post-id={post.id}>
+  <span class="st" aria-hidden="true"><Icon name="read" size={20} class="i-read" /><Icon name="unread" size={20} class="i-unread" /></span>
+  <span class="main">
+    <span class="title">{post.data.title}{post.data.draft && <span class="draft">草稿</span>}</span>
+    {post.data.description && <span class="desc">{post.data.description}</span>}
+    <span class="meta">
+      {showStage && <span class="stage">{AI_STAGE_META[post.data.stage].label}</span>}
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <span>约 {readingMinutes(post.body)} 分钟</span>
+      <span class="read-text">已读</span>
+    </span>
   </span>
-  <span class="title">{post.data.title}</span>
-  {!compact && post.data.description && <span class="desc">{post.data.description}</span>}
 </a>
 
 <style>
-  .card { display: flex; flex-direction: column; gap: 0.35rem; height: 100%; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
-  .card:hover { border-color: color-mix(in srgb, var(--stage) 55%, var(--border)); box-shadow: var(--shadow); transform: translateY(-1px); }
-  .card.compact { padding: 0.75rem 1rem; }
-  .top { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--muted); }
-  .stage { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--stage); font-weight: 600; }
-  .stage::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--stage); }
-  .draft { padding: 0 0.45rem; border-radius: 999px; background: var(--legacy-soft); color: var(--legacy); }
-  .title { font-weight: 650; font-size: 1.02rem; line-height: 1.45; }
-  .desc { color: var(--text-2); font-size: 0.9rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0.9rem; padding: 1.1rem 0.25rem; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; }
+  .st { display: grid; padding-top: 0.2rem; color: var(--border-strong); }
+  .st :global(svg) { grid-area: 1 / 1; }
+  .st :global(.i-read) { display: none; }
+  .item.is-read .st { color: var(--text); }
+  .item.is-read .st :global(.i-read) { display: block; }
+  .item.is-read .st :global(.i-unread) { display: none; }
+  .main { display: flex; flex-direction: column; gap: 0.25rem; }
+  .title { font-weight: 700; font-size: 1.08rem; line-height: 1.5; }
+  .item:hover .title { color: var(--accent-text); }
+  .desc { color: var(--text-2); font-size: 0.92rem; line-height: 1.65; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin-top: 0.15rem; font-size: 0.8rem; color: var(--muted); }
+  .meta time { font-family: var(--font-mono); }
+  .stage { color: var(--accent-text); font-weight: 600; }
+  .read-text { display: none; }
+  .is-read .read-text { display: inline; }
+  .draft { margin-left: 0.5rem; padding: 0 0.45rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-size: 0.72rem; font-weight: 500; vertical-align: 0.15em; }
 </style>

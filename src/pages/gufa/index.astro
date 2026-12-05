@@ -1,7 +1,7 @@
 ---
-// 古法编程：书架 + 各栏目卡片 + 最近更新
+// 古法编程：像一本书的目录。每个栏目一章，列出下面的子目录和篇数；最后是最后写下的几篇
 import Base from '../../layouts/Base.astro';
-import Bookshelf from '../../components/Bookshelf.astro';
+import Icon from '../../components/Icon.astro';
 import { url, legacyTitle, formatDate } from '../../lib/site';
 import { getLegacyBooks } from '../../lib/legacy';
 
@@ -12,56 +12,100 @@ const recent = entries
   .slice(0, 8);
 const years = entries.map((e) => e.data.date?.getFullYear()).filter((y): y is number => !!y);
 const span = `${Math.min(...years)}–${Math.max(...years)}`;
+const CN = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 ---
 <Base title="古法编程" description={`AI 时代之前手写代码的那些年：Java 后端、计算机基础、运维与产品设计笔记，共 ${total} 篇。`}>
-  <div class="tone">
-    <header class="intro">
-      <p class="eyebrow">{span} · {total} 篇</p>
+  <header class="intro">
+    <span class="seal" aria-hidden="true">古法</span>
+    <div>
+      <p class="kicker">{span} · {total} 篇</p>
       <h1 class="page-title">古法编程</h1>
       <p class="page-lead">AI 时代之前，一行一行手写代码的那些年。Java 后端、计算机基础、运维与产品设计笔记都原样保存在这里；有些内容可能已经过时，图片也有一部分失效了，权当一份存档。</p>
-    </header>
+    </div>
+  </header>
 
-    <div class="shelf-wrap"><Bookshelf books={books} /></div>
-
-    <ul class="sections">
-      {books.map((b) => (
-        <li>
-          <a href={url(b.id)}>
-            <span class="name">{b.label}</span>
-            <span class="desc">{b.desc}</span>
-            <span class="count">{b.count} 篇</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-
-    <section class="recent" aria-labelledby="recent-h">
-      <h2 id="recent-h">最后写下的几篇</h2>
-      <ol>
-        {recent.map((e) => (
-          <li><a href={url(e.id)}>{legacyTitle(e)}</a><time datetime={e.data.date!.toISOString()}>{formatDate(e.data.date)}</time></li>
+  <div class="layout">
+    <nav class="contents" aria-labelledby="contents-h">
+      <h2 id="contents-h" class="rule-head">目录</h2>
+      <ol class="chapters">
+        {books.map((b, i) => (
+          <li class="chapter">
+            <a class="ch-link" href={url(b.id)}>
+              <span class="ch-no">第{CN[i]}章</span>
+              <Icon name={b.id as 'code'} size={18} />
+              <span class="ch-name">{b.label}</span>
+              <span class="dots" aria-hidden="true"></span>
+              <span class="n">{b.count} 篇</span>
+            </a>
+            <p class="ch-desc">{b.desc}</p>
+            {b.children.length > 0 && (
+              <ol class="sections">
+                {b.children.slice(0, 12).map((c) => (
+                  <li>
+                    <a href={url(c.id)}>
+                      <span>{c.label}</span>
+                      {c.count > 0 && <><span class="dots" aria-hidden="true"></span><span class="n">{c.count}</span></>}
+                    </a>
+                  </li>
+                ))}
+                {b.children.length > 12 && (
+                  <li class="more"><a href={url(b.id)}>还有 {b.children.length - 12} 项 →</a></li>
+                )}
+              </ol>
+            )}
+          </li>
         ))}
       </ol>
-    </section>
+    </nav>
+
+    <aside class="recent" aria-labelledby="recent-h">
+      <h2 id="recent-h" class="rule-head">最后写下的几篇</h2>
+      <ol>
+        {recent.map((e) => (
+          <li>
+            <time datetime={e.data.date!.toISOString()}>{formatDate(e.data.date)}</time>
+            <a href={url(e.id)}>{legacyTitle(e)}</a>
+          </li>
+        ))}
+      </ol>
+      <p class="note">找某一篇？按 <kbd>/</kbd> 直接搜索，旧文章都在索引里。</p>
+    </aside>
   </div>
 </Base>
 
 <style>
-  .tone { --accent-text: var(--legacy); }
-  .eyebrow { color: var(--legacy); }
-  .intro { margin-bottom: 2.5rem; }
-  .shelf-wrap { padding: 2rem 1rem 0; border-radius: 14px; background: var(--legacy-soft); margin-bottom: 2.5rem; overflow: hidden; }
-  .sections { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
-  .sections a { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; height: 100%; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
-  .sections a:hover { border-color: var(--legacy); transform: translateY(-1px); }
-  .name { font-family: var(--font-serif); font-weight: 700; font-size: 1.1rem; }
-  .count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--legacy); align-self: center; }
-  .desc { grid-column: 1 / -1; color: var(--text-2); font-size: 0.88rem; }
-  .recent { margin-top: 3rem; }
-  .recent h2 { font-family: var(--font-serif); font-size: 1.3rem; margin: 0 0 1rem; }
-  .recent ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
-  .recent li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
-  .recent a { color: var(--text); text-decoration: none; }
-  .recent a:hover { color: var(--legacy); text-decoration: underline; }
-  .recent time { flex: none; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+  .intro { display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 3rem; }
+  .intro .seal { flex: none; display: grid; place-items: center; width: 4rem; height: 4rem; margin-top: 0.5rem; border: 2px solid var(--accent); border-radius: 8px; color: var(--accent-text); font-family: var(--font-serif); font-weight: 800; font-size: 1.2rem; line-height: 1.05; writing-mode: vertical-rl; letter-spacing: 0.12em; }
+  @media (max-width: 640px) { .intro .seal { display: none; } }
+
+  .layout { display: grid; gap: 3rem; }
+  @media (min-width: 960px) { .layout { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 4rem; align-items: start; } }
+  .rule-head { margin: 0 0 0.5rem; padding-bottom: 0.7rem; border-bottom: 2px solid var(--text); font-family: var(--font-serif); font-size: 1.3rem; }
+
+  .chapters { list-style: none; margin: 0; padding: 0; }
+  .chapter { padding: 1.35rem 0 1.25rem; border-bottom: 1px solid var(--border); }
+  a { color: var(--text); text-decoration: none; }
+  .ch-link { display: flex; align-items: center; gap: 0.6rem; }
+  .ch-no { font-family: var(--font-serif); font-size: 0.85rem; color: var(--muted); min-width: 3.2rem; }
+  .ch-link :global(svg) { color: var(--muted); flex: none; }
+  .ch-name { font-family: var(--font-serif); font-weight: 700; font-size: 1.25rem; }
+  .ch-link:hover .ch-name, .ch-link:hover :global(svg) { color: var(--accent-text); }
+  .dots { flex: 1; min-width: 1rem; border-bottom: 1px dotted var(--border-strong); translate: 0 0.25em; }
+  .n { flex: none; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+  .ch-desc { margin: 0.2rem 0 0 3.8rem; color: var(--text-2); font-size: 0.9rem; }
+  .sections { list-style: none; margin: 0.75rem 0 0 3.8rem; padding: 0; display: grid; gap: 0 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+  .sections a { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0; font-size: 0.92rem; color: var(--text-2); }
+  .sections a > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sections a:hover { color: var(--accent-text); }
+  .sections .more a { color: var(--muted); }
+  @media (max-width: 640px) { .ch-desc, .sections { margin-left: 0; } .ch-no { min-width: 0; } }
+
+  .recent ol { list-style: none; padding: 0; margin: 0; }
+  .recent li { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border); }
+  .recent time { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+  .recent a { line-height: 1.55; }
+  .recent a:hover { color: var(--accent-text); }
+  .note { margin: 1.25rem 0 0; font-size: 0.85rem; color: var(--muted); }
+  kbd { font-family: var(--font-mono); font-size: 0.8em; padding: 0.05em 0.4em; border: 1px solid var(--border-strong); border-radius: 4px; }
+  @media (min-width: 960px) { .recent { position: sticky; top: calc(var(--header-h) + 1.5rem); } }
 </style>

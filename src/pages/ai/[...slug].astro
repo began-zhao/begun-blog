@@ -2,29 +2,34 @@
 import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
 import Comments from '../../components/Comments.astro';
+import RouteNav from '../../components/RouteNav.astro';
+import Icon from '../../components/Icon.astro';
 import { url, AI_STAGE_META, readingMinutes } from '../../lib/site';
-import { getAiPosts, type AiPost } from '../../lib/ai';
+import { AI_STAGES } from '../../content.config';
+import { getAiPosts, routeData, type AiPost } from '../../lib/ai';
 
 export async function getStaticPaths() {
   const posts = await getAiPosts();
   return posts.map((entry, i) => ({
     params: { slug: entry.id },
-    props: { entry, prev: posts[i - 1] ?? null, next: posts[i + 1] ?? null },
+    props: { entry, posts, prev: posts[i - 1] ?? null, next: posts[i + 1] ?? null },
   }));
 }
 
 interface Props {
   entry: AiPost;
+  posts: AiPost[];
   prev: AiPost | null;
   next: AiPost | null;
 }
-const { entry, prev, next } = Astro.props;
+const { entry, posts, prev, next } = Astro.props;
 const { Content, headings } = await render(entry);
 const stage = AI_STAGE_META[entry.data.stage];
 const crumbs = [
-  { href: url('ai'), label: 'AI 学习路线' },
+  { href: url('ai'), label: '学习路线' },
   { href: url('ai') + '#' + entry.data.stage, label: stage.label },
 ];
+const stageNo = (s: AiPost['data']['stage']) => String(AI_STAGES.indexOf(s) + 1).padStart(2, '0');
 ---
 <Article
   title={entry.data.title}
@@ -35,36 +40,50 @@ const crumbs = [
   tags={entry.data.tags.map((t) => ({ label: t, href: url(`ai/tags/${t}`) }))}
   crumbs={crumbs}
   headings={headings}
-  tone="ai"
+  sidebarLabel="学习路线"
+  next={next ? { href: url(`ai/${next.id}`), label: '下一站' } : undefined}
+  readId={entry.id}
 >
+  <RouteNav slot="sidebar" posts={posts} current={entry.id} />
   {entry.data.draft && <p class="draft-note">草稿：只在本地开发时显示，正式构建不会发布。</p>}
   <Content />
   <Fragment slot="after">
-  <nav class="pager" aria-label="学习路线上的上一篇和下一篇">
-    {prev ? (
-      <a class="prev" href={url(`ai/${prev.id}`)}>
-        <small>上一篇 · {AI_STAGE_META[prev.data.stage].label}</small>
-        <span>{prev.data.title}</span>
-      </a>
-    ) : <span />}
-    {next ? (
-      <a class="next" href={url(`ai/${next.id}`)}>
-        <small>下一篇 · {AI_STAGE_META[next.data.stage].label}</small>
-        <span>{next.data.title}</span>
-      </a>
-    ) : <span />}
-  </nav>
-  <Comments path={`/ai/${entry.id}/`} />
+    <script type="application/json" data-route set:html={JSON.stringify(routeData(posts, url))} />
+    <nav class="pager" aria-label="学习路线上的上一篇和下一篇">
+      {next ? (
+        <a class="next-card" href={url(`ai/${next.id}`)}>
+          <span class="label">下一站 · {stageNo(next.data.stage)} {AI_STAGE_META[next.data.stage].label}</span>
+          <span class="title">{next.data.title}</span>
+          {next.data.description && <span class="desc">{next.data.description}</span>}
+          <span class="go" aria-hidden="true"><Icon name="arrow" size={22} /></span>
+        </a>
+      ) : (
+        <a class="next-card" href={url('ai')}>
+          <span class="label">路线终点</span>
+          <span class="title">这是目前路线上的最后一篇</span>
+          <span class="desc">后面的阶段还在写，回到学习路线看看全貌。</span>
+          <span class="go" aria-hidden="true"><Icon name="arrow" size={22} /></span>
+        </a>
+      )}
+      {prev && (
+        <a class="prev" href={url(`ai/${prev.id}`)}><Icon name="back" size={16} /><span>上一篇：{prev.data.title}</span></a>
+      )}
+    </nav>
+    <Comments path={`/ai/${entry.id}/`} />
   </Fragment>
 </Article>
 
 <style>
-  .draft-note { padding: 0.5rem 0.9rem; border-radius: 8px; background: color-mix(in srgb, #d97706 12%, transparent); color: #b45309; font-size: 0.9rem; }
-  .pager { max-width: var(--measure); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3.5rem; }
-  .pager a { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.9rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: var(--text); transition: border-color 0.15s, transform 0.15s; }
-  .pager a:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .pager small { color: var(--muted); font-size: 0.78rem; }
-  .pager span { font-weight: 600; line-height: 1.45; }
-  .pager .next { text-align: right; }
-  @media (max-width: 560px) { .pager { grid-template-columns: 1fr; } .pager .next { text-align: left; } }
+  .draft-note { padding: 0.5rem 0.9rem; border-radius: 8px; background: var(--accent-soft); color: var(--accent-text); font-size: 0.9rem; }
+  .pager { max-width: var(--measure); margin-top: 1.5rem; }
+  .next-card { position: relative; display: flex; flex-direction: column; gap: 0.35rem; padding: 1.5rem 4.5rem 1.6rem 1.6rem; border-radius: 14px; background: var(--text); color: var(--bg); text-decoration: none; transition: background-color 0.2s; }
+  .next-card:hover { background: var(--accent); color: var(--on-accent); }
+  .label { font-size: 0.82rem; opacity: 0.7; }
+  .title { font-family: var(--font-serif); font-weight: 700; font-size: 1.35rem; line-height: 1.45; }
+  .desc { font-size: 0.92rem; line-height: 1.7; opacity: 0.75; }
+  .go { position: absolute; right: 1.5rem; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); transition: transform 0.2s; }
+  .next-card:hover .go { transform: translateX(3px); }
+  .prev { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; color: var(--text-2); text-decoration: none; font-size: 0.92rem; }
+  .prev:hover { color: var(--accent-text); }
+  @media (max-width: 560px) { .next-card { padding: 1.25rem 1.25rem 4.25rem; } .go { top: auto; bottom: 1.1rem; right: auto; left: 1.25rem; translate: none; } }
 </style>

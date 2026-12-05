@@ -1,41 +1,55 @@
 ---
-// 主题切换：跟随系统 → 亮色 → 暗色，循环。选择存在 localStorage（读写失败时只是不记住）。
+// 深色 / 浅色切换。默认跟随系统；点一下切到另一种并记住。
+// 如果切回来的正好是系统当前的模式，就清掉记录，重新跟随系统。
+import Icon from './Icon.astro';
 ---
-<button class="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
-  <svg class="i-system" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  <svg class="i-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  <svg class="i-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+<button class="theme-toggle icon-btn" type="button" aria-label="切换到深色模式" title="切换到深色模式">
+  <Icon name="moon" size={19} class="i-moon" />
+  <Icon name="sun" size={19} class="i-sun" />
 </button>
 
 <style>
-  .theme-toggle { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--text-2); cursor: pointer; }
-  .theme-toggle:hover { background: var(--surface-2); color: var(--text); }
-  .theme-toggle svg { grid-area: 1 / 1; display: none; }
-  :global(html:not([data-theme])) .theme-toggle .i-system,
-  :global(html[data-theme='light']) .theme-toggle .i-light,
-  :global(html[data-theme='dark']) .theme-toggle .i-dark { display: block; }
+  .theme-toggle :global(svg) { grid-area: 1 / 1; }
+  .theme-toggle :global(.i-sun) { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme='light'])) .theme-toggle :global(.i-sun) { display: block; }
+    :global(html:not([data-theme='light'])) .theme-toggle :global(.i-moon) { display: none; }
+  }
+  :global(html[data-theme='dark']) .theme-toggle :global(.i-sun) { display: block; }
+  :global(html[data-theme='dark']) .theme-toggle :global(.i-moon) { display: none; }
 </style>
 
 <script>
-  const LABEL = { system: '主题：跟随系统', light: '主题：亮色', dark: '主题：暗色' } as const;
-  type Mode = keyof typeof LABEL;
   const root = document.documentElement;
-  const current = (): Mode => (root.dataset.theme === 'light' || root.dataset.theme === 'dark' ? root.dataset.theme : 'system');
-  function apply(mode: Mode) {
-    if (mode === 'system') delete root.dataset.theme;
-    else root.dataset.theme = mode;
-    try {
-      if (mode === 'system') localStorage.removeItem('theme');
-      else localStorage.setItem('theme', mode);
-    } catch {}
+  const media = matchMedia('(prefers-color-scheme: dark)');
+  const system = () => (media.matches ? 'dark' : 'light');
+  const effective = () => (root.dataset.theme === 'light' || root.dataset.theme === 'dark' ? root.dataset.theme : system());
+
+  function label() {
+    const text = effective() === 'dark' ? '切换到浅色模式' : '切换到深色模式';
     document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach((b) => {
-      b.title = LABEL[mode];
-      b.setAttribute('aria-label', LABEL[mode] + '（点击切换）');
+      b.title = text;
+      b.setAttribute('aria-label', text);
     });
   }
-  const next: Record<Mode, Mode> = { system: 'light', light: 'dark', dark: 'system' };
-  document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach((b) =>
-    b.addEventListener('click', () => apply(next[current()])),
-  );
-  apply(current());
+
+  function toggle() {
+    const next = effective() === 'dark' ? 'light' : 'dark';
+    try {
+      if (next === system()) {
+        delete root.dataset.theme;
+        localStorage.removeItem('theme');
+      } else {
+        root.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      }
+    } catch {
+      root.dataset.theme = next;
+    }
+    label();
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach((b) => b.addEventListener('click', toggle));
+  media.addEventListener('change', label);
+  label();
 </script>

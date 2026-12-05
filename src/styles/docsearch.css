@@ -3,13 +3,13 @@
   --docsearch-primary-color: var(--accent);
   --docsearch-text-color: var(--text);
   --docsearch-muted-color: var(--muted);
-  --docsearch-container-background: rgb(15 17 21 / 0.55);
+  --docsearch-container-background: var(--overlay);
   --docsearch-modal-background: var(--bg);
   --docsearch-searchbox-background: var(--surface);
   --docsearch-searchbox-focus-background: var(--surface);
   --docsearch-hit-background: var(--surface);
   --docsearch-hit-color: var(--text);
-  --docsearch-hit-active-color: #fff;
+  --docsearch-hit-active-color: var(--on-accent);
   --docsearch-highlight-color: var(--accent);
   --docsearch-footer-background: var(--surface-2);
   --docsearch-key-gradient: linear-gradient(var(--surface-2), var(--surface));
@@ -17,7 +17,7 @@
   --docsearch-modal-shadow: 0 20px 60px -10px rgb(0 0 0 / 0.35);
   --docsearch-hit-shadow: none;
   --docsearch-footer-shadow: none;
-  --docsearch-searchbox-shadow: inset 0 0 0 2px var(--accent);
+  --docsearch-searchbox-shadow: inset 0 0 0 1.5px var(--accent);
 }
 .DocSearch-Container { font-family: var(--font-sans); }
 /* 旧索引的结果都在同一个分组「Documentation」下（分组在 transformItems 之前就定了），标题没有信息量，隐藏；

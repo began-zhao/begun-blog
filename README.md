@@ -5,7 +5,7 @@
 <h1 align="center">咖飞 · AI 学习笔记</h1>
 
 <p align="center">
-  一条能跟着走完的 AI 学习路线，外加一书架「古法编程」旧文。
+  一条能跟着走完的 AI 学习路线，外加一整本「古法编程」旧文。
   <br>
   <a href="https://began-zhao.github.io/begun-blog/"><b>began-zhao.github.io/begun-blog</b></a>
 </p>
@@ -75,9 +75,12 @@ src/
 │  └─ legacy/              古法编程旧文
 ├─ pages/                  首页、学习路线、古法编程、文章页、RSS
 ├─ layouts/                页面骨架与文章版式
-├─ components/             书架、侧边栏、目录、搜索、评论等组件
+├─ components/             Logo、图标、侧边栏、目录、搜索、评论等组件
 ├─ lib/
 │  ├─ site.ts              站点信息、阶段与专题配置、搜索和评论配置
+│  ├─ icons.ts             全站图标的路径数据
+│  ├─ progress.ts          学习进度（存在浏览器 localStorage）
+│  ├─ enhance.ts           代码复制、标题链接、图片放大等正文交互
 │  └─ markdown/            Markdown 插件：提示框、链接改写、旧文标题处理、锚点兼容
 ├─ data/legacy-sidebar.json  古法编程的侧边栏
 └─ styles/                 全局样式与主题变量
@@ -124,9 +127,12 @@ docs/algolia-crawler.md             Algolia 搜索爬虫配置
 
 ### 样式
 
-- 颜色、字体等设计变量都在 `src/styles/global.css`，亮色和暗色各一套；五个阶段各有颜色 `--stage-*`，古法编程用暖棕 `--legacy`
-- 只用系统字体，不加载网络字体（Google Fonts 在国内不稳定）
-- 首页的「专题」按标签聚合，在 `src/lib/site.ts` 的 `AI_TOPICS` 里配置
+- 风格是「墨与朱」：米白纸色、墨黑文字，只有一个强调色朱砂红。设计变量都在 `src/styles/global.css`，亮色和暗色各一套。不要再给阶段、栏目加各自的颜色，阶段靠编号和图标区分
+- 标题用宋体，正文用黑体，代码用等宽字体；只用系统字体，不加载网络字体（Google Fonts 在国内不稳定）
+- 代码高亮配色是自定义的 Shiki 主题，在 `src/lib/markdown/shiki-themes.ts`
+- 图标统一 24px 网格、1.75 线宽，路径在 `src/lib/icons.ts`，用 `<Icon name="…" />` 引用。Logo 是朱砂印章里的一杯咖啡，组件在 `src/components/Logo.astro`；`public/` 下的 favicon、apple-touch-icon、logo.png 是从 `logo.svg` 导出的，改了 Logo 要重新导出
+- 学习进度只存在浏览器的 `localStorage`（键名 `begun:read`）：AI 文章读到文末自动记为已读，首页的「继续学习」、路线页和文章侧栏的已读标记都从这里算。页面里用 `data-route`、`data-post-id` 等属性声明要更新的元素，说明见 `src/lib/progress.ts`
+- 标签的显示名在 `src/lib/site.ts` 的 `AI_TOPICS` 里配置
 
 ### 开发中的坑
 

@@ -80,8 +80,8 @@ const countIn = (dir: string) => all.filter((e) => e.id.startsWith(dir + '/')).l
   tags={(entry?.data.tag ?? []).map((t) => ({ label: t }))}
   crumbs={crumbs}
   headings={rendered?.headings}
-  tone="legacy"
   sidebarLabel={sidebar ? `${dirTitle(sidebar.key)} · 目录` : undefined}
+  next={next ? { href: url(next), label: '下一篇' } : undefined}
 >
   {sidebar && <LegacySidebar slot="sidebar" items={sidebar.items} current={id} titles={titles} />}
 
@@ -95,7 +95,7 @@ const countIn = (dir: string) => all.filter((e) => e.id.startsWith(dir + '/')).l
             <h2>子目录</h2>
             <ul class="subdirs">
               {subdirs.map((d) => (
-                <li><a href={url(d)}><strong>{dirTitle(d)}</strong><span>{countIn(d)} 篇</span></a></li>
+                <li><a href={url(d)}><strong>{dirTitle(d)}</strong><span class="lead" aria-hidden="true"></span><span class="n">{countIn(d)} 篇</span></a></li>
               ))}
             </ul>
           </>
@@ -105,7 +105,7 @@ const countIn = (dir: string) => all.filter((e) => e.id.startsWith(dir + '/')).l
             <h2>文章</h2>
             <ul class="articles">
               {articles.map((a) => (
-                <li><a href={url(a.id)}>{titles[a.id]}</a>{a.data.date && <time>{formatDate(a.data.date)}</time>}</li>
+                <li><a href={url(a.id)}><span class="t">{titles[a.id]}</span><span class="lead" aria-hidden="true"></span>{a.data.date && <time>{formatDate(a.data.date)}</time>}</a></li>
               ))}
             </ul>
           </>
@@ -114,8 +114,8 @@ const countIn = (dir: string) => all.filter((e) => e.id.startsWith(dir + '/')).l
     )}
     {(prev || next) && (
       <nav class="pager" aria-label="上一篇和下一篇">
-        {prev ? <a class="prev" href={url(prev)}><small>上一篇</small>{titles[prev]}</a> : <span />}
-        {next ? <a class="next" href={url(next)}><small>下一篇</small>{titles[next]}</a> : <span />}
+        {prev ? <a class="prev" href={url(prev)}><small>← 上一篇</small>{titles[prev]}</a> : <span />}
+        {next ? <a class="next" href={url(next)}><small>下一篇 →</small>{titles[next]}</a> : <span />}
       </nav>
     )}
     {commentPath && <Comments path={commentPath} />}
@@ -124,17 +124,18 @@ const countIn = (dir: string) => all.filter((e) => e.id.startsWith(dir + '/')).l
 
 <style>
   .dir { max-width: var(--measure); margin-top: 2.5rem; }
-  .dir h2 { font-size: 1.1rem; margin: 1.5rem 0 0.75rem; }
-  .subdirs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.75rem; }
-  .subdirs a { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); text-decoration: none; }
-  .subdirs a:hover { border-color: var(--accent); }
-  .subdirs span, .articles time { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
-  .articles { padding-left: 1.25rem; }
-  .articles time { margin-left: 0.5rem; }
-  .pager { max-width: var(--measure); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3.5rem; }
-  .pager a { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.9rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: var(--text); font-weight: 600; line-height: 1.45; transition: border-color 0.15s, transform 0.15s; }
-  .pager a:hover { border-color: var(--legacy); transform: translateY(-1px); }
-  .pager small { color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+  .dir h2 { font-family: var(--font-serif); font-size: 1.2rem; margin: 2rem 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--text); }
+  .dir ul { list-style: none; padding: 0; margin: 0; }
+  .dir li a { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; }
+  .dir li a:hover strong, .dir li a:hover .t { color: var(--accent-text); }
+  .dir strong { font-weight: 600; }
+  .dir .lead { flex: 1; border-bottom: 1px dotted var(--border-strong); translate: 0 -0.3em; min-width: 1rem; }
+  .dir .n, .dir time { flex: none; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+  .dir .t { flex: 0 1 auto; }
+  .pager { max-width: var(--measure); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+  .pager a { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: var(--text); font-weight: 600; line-height: 1.5; transition: border-color 0.15s; }
+  .pager a:hover { border-color: var(--text); }
+  .pager small { color: var(--muted); font-size: 0.8rem; font-weight: 400; }
   .pager .next { text-align: right; }
   @media (max-width: 560px) { .pager { grid-template-columns: 1fr; } .pager .next { text-align: left; } }
 </style>

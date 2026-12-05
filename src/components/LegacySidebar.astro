@@ -12,6 +12,13 @@ interface Props {
 const { items, current, titles, depth = 0 } = Astro.props;
 const label = (it: { id?: string; text?: string | null }) => it.text || (it.id != null ? titles[it.id] : '') || it.id;
 ---
+{depth === 0 && (
+  <label class="filter">
+    <span class="sr-only">筛选本栏目文章</span>
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M11 17.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 1 0 0 13zM20 20l-4.2-4.2" /></svg>
+    <input type="search" placeholder="筛选本栏目" autocomplete="off" data-legacy-filter />
+  </label>
+)}
 <ul class:list={['nav', `depth-${depth}`]}>
   {items.map((it) => {
     if (isGroup(it)) {
@@ -42,16 +49,59 @@ const label = (it: { id?: string; text?: string | null }) => it.text || (it.id !
   })}
 </ul>
 
+{depth === 0 && <p class="no-match" data-no-match hidden>没有匹配的文章</p>}
+
 <style>
+  .filter { display: flex; align-items: center; gap: 0.45rem; height: 34px; padding: 0 0.6rem; margin-bottom: 0.75rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--muted); }
+  .filter:focus-within { border-color: var(--border-strong); }
+  .filter input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .filter input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: 0.85rem; }
+  .no-match { color: var(--muted); font-size: 0.85rem; padding: 0.25rem 0.5rem; margin: 0; }
   .nav { list-style: none; margin: 0; padding: 0; }
-  .nav .nav { padding-left: 0.75rem; border-left: 1px solid var(--border); margin-left: 0.25rem; }
+  .nav .nav { padding-left: 0.6rem; border-left: 1px solid var(--border); margin-left: 0.55rem; }
   li { margin: 0; }
-  a, summary span { display: block; padding: 0.2rem 0.5rem; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 0.875rem; line-height: 1.5; }
-  a:hover { color: var(--text); }
-  a[aria-current='page'] { color: var(--tone, var(--accent-text)); background: var(--tone-soft, var(--accent-soft)); font-weight: 600; }
-  summary { cursor: pointer; list-style: none; display: flex; align-items: center; }
+  a, summary span { display: block; padding: 0.28rem 0.5rem; border-radius: 6px; color: var(--text-2); text-decoration: none; font-size: 0.875rem; line-height: 1.5; }
+  a:hover { color: var(--text); background: var(--surface-2); }
+  a[aria-current='page'] { color: var(--accent-text); background: var(--accent-soft); font-weight: 600; }
+  summary { cursor: pointer; list-style: none; display: flex; align-items: center; border-radius: 6px; }
   summary::-webkit-details-marker { display: none; }
-  summary::before { content: '▸'; color: var(--muted); font-size: 0.7rem; width: 0.75rem; transition: transform 0.15s; }
+  summary::before { content: ''; flex: none; width: 0.9rem; height: 0.9rem; margin-left: 0.15rem; background: var(--muted); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform 0.15s; }
   details[open] > summary::before { transform: rotate(90deg); }
-  summary span, summary a { color: var(--text); font-weight: 600; flex: 1; }
+  summary span, summary a { color: var(--text); font-weight: 600; flex: 1; padding-left: 0.3rem; }
+  [hidden] { display: none !important; }
 </style>
+
+<script>
+    // 侧边栏筛选：按标题过滤，命中的分组自动展开；清空后恢复原来的展开状态
+    const input = document.querySelector<HTMLInputElement>('[data-legacy-filter]');
+    const root = input?.closest('.filter')?.nextElementSibling as HTMLElement | null;
+    const empty = document.querySelector<HTMLElement>('[data-no-match]');
+    if (input && root) {
+      const groups = [...root.querySelectorAll<HTMLDetailsElement>('details')];
+      const initial = groups.map((d) => d.open);
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+          root.querySelectorAll<HTMLElement>('li').forEach((li) => (li.hidden = false));
+          groups.forEach((d, i) => (d.open = initial[i]));
+          if (empty) empty.hidden = true;
+          return;
+        }
+        // 从里往外判断：叶子看自己的标题，分组看标题或子项是否命中
+        const lis = [...root.querySelectorAll<HTMLElement>('li')].reverse();
+        for (const li of lis) {
+          const details = li.querySelector(':scope > details') as HTMLDetailsElement | null;
+          if (details) {
+            const selfHit = (details.querySelector(':scope > summary')?.textContent ?? '').toLowerCase().includes(q);
+            const childHit = [...details.querySelectorAll<HTMLElement>(':scope > ul > li')].some((c) => !c.hidden);
+            if (selfHit) details.querySelectorAll<HTMLElement>('li').forEach((c) => (c.hidden = false));
+            li.hidden = !(selfHit || childHit);
+            details.open = selfHit || childHit;
+          } else {
+            li.hidden = !(li.textContent ?? '').toLowerCase().includes(q);
+          }
+        }
+        if (empty) empty.hidden = [...root.querySelectorAll<HTMLElement>(':scope > li')].some((li) => !li.hidden);
+      });
+    }
+</script>

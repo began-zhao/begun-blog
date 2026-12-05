@@ -1,15 +1,19 @@
 ---
-// 文章目录：只取 h2 / h3。滚动时高亮当前小节。
+// 文章目录：只取 h2 / h3。滚动时高亮当前小节，并把当前小节名和阅读百分比
+// 同步到所有带 data-toc-current / data-read-percent 的元素（手机底部工具条用）。
 import type { MarkdownHeading } from 'astro';
 
 interface Props {
   headings: MarkdownHeading[];
+  /** 'sheet'：手机上的目录抽屉，链接更高、更好点 */
+  variant?: 'side' | 'sheet';
 }
-const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+const { headings, variant = 'side' } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 {items.length >= 2 && (
-  <nav class="toc" aria-label="本文目录">
-    <p class="toc-title">本文目录</p>
+  <nav class:list={['toc', variant]} aria-label="本文目录">
+    {variant === 'side' && <p class="toc-title">本文目录 · <span data-read-percent>0%</span></p>}
     <ol>
       {items.map((h) => (
         <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>
@@ -19,30 +23,44 @@ const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3)
 )}
 
 <style>
-  .toc { font-size: 0.84rem; line-height: 1.5; }
-  .toc-title { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
-  ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border); }
+  .toc { font-size: 0.875rem; line-height: 1.5; }
+  .toc-title { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.75rem; }
+  ol { list-style: none; margin: 0; padding: 0; }
   li { margin: 0; }
-  a { display: block; padding: 0.25rem 0 0.25rem 0.85rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
-  .d3 a { padding-left: 1.7rem; font-size: 0.8rem; }
-  a:hover { color: var(--text); }
-  a.active { color: var(--tone, var(--accent-text)); border-left-color: var(--tone, var(--accent)); font-weight: 600; }
+  .side ol { border-left: 1px solid var(--border); }
+  .side a { display: block; padding: 0.3rem 0 0.3rem 0.85rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
+  .side .d3 a { padding-left: 1.7rem; font-size: 0.82rem; }
+  .side a:hover { color: var(--text); }
+  .side a.active { color: var(--text); border-left-color: var(--accent); font-weight: 600; }
+
+  .sheet a { display: flex; align-items: center; min-height: 44px; padding: 0.4rem 0.75rem; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 0.95rem; }
+  .sheet .d3 a { padding-left: 1.75rem; color: var(--text-2); font-size: 0.9rem; }
+  .sheet a.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
 </style>
 
 <script>
-  // 当前小节 = 最后一个已经滚过视口上方 30% 位置的标题
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
-  const targets = links
-    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
-    .filter((el): el is HTMLElement => !!el);
-  if (targets.length) {
+  const navs = [...document.querySelectorAll<HTMLElement>('nav.toc')];
+  const first = navs[0];
+  if (first) {
+    const ids = [...first.querySelectorAll<HTMLAnchorElement>('a')].map((a) => decodeURIComponent(a.hash.slice(1)));
+    const targets = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    const links = navs.map((n) => [...n.querySelectorAll<HTMLAnchorElement>('a')]);
+    const prose = document.querySelector<HTMLElement>('.prose');
     let ticking = false;
     const update = () => {
       ticking = false;
+      // 当前小节 = 最后一个已经滚过视口上方 30% 位置的标题
       const line = innerHeight * 0.3;
       let idx = 0;
       targets.forEach((t, i) => { if (t.getBoundingClientRect().top <= line) idx = i; });
-      links.forEach((a, i) => a.classList.toggle('active', i === idx));
+      links.forEach((ls) => ls.forEach((a, i) => a.classList.toggle('active', i === idx)));
+      const text = targets[idx]?.textContent?.trim() ?? '';
+      document.querySelectorAll('[data-toc-current]').forEach((el) => (el.textContent = text));
+      if (prose) {
+        const r = prose.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(100, Math.round(((innerHeight * 0.5 - r.top) / r.height) * 100)));
+        document.querySelectorAll('[data-read-percent]').forEach((el) => (el.textContent = pct + '%'));
+      }
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     update();

@@ -1,0 +1,27 @@
+---
+// 全站统一的线性图标：24px 网格、1.75px 线宽、圆角端点。颜色跟随 currentColor。
+import { ICONS, type IconName } from '../lib/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  /** 有意义的图标传 label；纯装饰的图标不传，会对读屏隐藏 */
+  label?: string;
+}
+const { name, size = 20, class: cls, label } = Astro.props;
+---
+<svg
+  class={cls}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+><path d={ICONS[name]} /></svg>

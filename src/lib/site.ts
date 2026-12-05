@@ -43,7 +43,7 @@ export const AI_TOPICS = [
   { tag: '原理', label: '模型原理', desc: 'Transformer、注意力与训练' },
 ] as const;
 
-/** 「古法编程」下的一级栏目，顺序即书架顺序 */
+/** 「古法编程」下的一级栏目，顺序即目录里章节的顺序 */
 export const LEGACY_SECTIONS = [
   { id: 'code', label: '代码笔记', desc: 'Java、计算机基础、大数据与工具' },
   { id: 'design', label: '产品设计', desc: '交互、导航与图标设计' },

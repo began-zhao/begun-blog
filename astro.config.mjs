@@ -10,6 +10,8 @@ import remarkAlerts from './src/lib/markdown/remark-alerts.ts';
 import rehypeLegacyHeadings from './src/lib/markdown/rehype-legacy-headings.ts';
 import rehypeExternalImages from './src/lib/markdown/rehype-external-images.ts';
 import rehypeVuepressSlugs from './src/lib/markdown/rehype-vuepress-slugs.ts';
+import { inkLight, inkDark } from './src/lib/markdown/shiki-themes.ts';
+import rehypeHeadingAnchors from './src/lib/markdown/rehype-heading-anchors.ts';
 
 const BASE = '/begun-blog/';
 const LEGACY_DIR = fileURLToPath(new URL('./src/content/legacy', import.meta.url));
@@ -21,6 +23,8 @@ export default defineConfig({
   trailingSlash: 'always',
   // 开发工具栏会挡住截图检查，用不上，关掉
   devToolbar: { enabled: false },
+  // 鼠标移到站内链接上就预取页面，点开更快
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [
     mdx(),
     sitemap({ filter: (page) => !/\/404\/?$/.test(page) }),
@@ -45,10 +49,10 @@ export default defineConfig({
           },
         ],
       ],
-      rehypePlugins: [[rehypeLegacyHeadings, { dir: LEGACY_DIR }], rehypeVuepressSlugs, rehypeExternalImages],
+      rehypePlugins: [[rehypeLegacyHeadings, { dir: LEGACY_DIR }], rehypeVuepressSlugs, rehypeHeadingAnchors, rehypeExternalImages],
     }),
     shikiConfig: {
-      themes: { light: 'github-light', dark: 'github-dark' },
+      themes: { light: inkLight, dark: inkDark },
     },
   },
 });

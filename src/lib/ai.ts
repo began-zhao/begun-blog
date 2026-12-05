@@ -27,3 +27,8 @@ export function allTags(posts: AiPost[]): { tag: string; count: number }[] {
   for (const p of posts) for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
   return [...counts].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
+
+/** 学习路线数据，给前端算进度用（见 lib/progress.ts 的 applyRouteState） */
+export function routeData(posts: AiPost[], url: (p: string) => string) {
+  return posts.map((p) => ({ id: p.id, href: url(`ai/${p.id}`), title: p.data.title, stage: p.data.stage }));
+}
