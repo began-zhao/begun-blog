@@ -43,8 +43,6 @@ pnpm build      # 构建到 dist/
 pnpm preview    # 预览构建结果
 ```
 
-> 只改了 `src/lib/markdown/` 下的插件代码时，本地构建可能复用旧的渲染缓存，用 `pnpm astro build --force` 重新渲染。
-
 ## 写一篇 AI 文章
 
 在 `src/content/ai/<阶段>/` 下新建 `.md` 或 `.mdx` 文件，阶段目录是 `basics`、`llm`、`rag`、`agent`、`engineering` 之一：
@@ -93,6 +91,47 @@ docs/algolia-crawler.md             Algolia 搜索爬虫配置
 - 搜索：[Algolia DocSearch](https://docsearch.algolia.com/)，按需加载
 - 评论：[Waline](https://waline.js.org/)
 - 部署：GitHub Actions 构建，发布到 `gh-pages` 分支（只有 `master` 分支会发布）
+
+## 维护说明
+
+这个博客 2019 年起用 VuePress（theme-hope）搭建，2026-12 迁到 Astro 并改成以 AI 为主。下面这些约定是为了兼容旧站，改动前请先看一眼。
+
+### 不要破坏旧地址
+
+- 古法编程的页面地址就是文件路径：`code/java/xxx.md` → `/code/java/xxx/`，`README.md` 作为目录首页（`src/lib/ids.ts`）。**改文件名或移动文件，旧链接、搜索结果和评论都会对不上**
+- 旧站的 `xxx.html` 地址由 `integrations/legacy-redirects.mjs` 在构建时生成跳转页，跳转时保留 `#锚点`
+- 文件名里的 `&` 等特殊字符会换成 `_`，和 VuePress 的规则一致，比如 `theorem&algorithm&protocol/` 的地址是 `theorem_algorithm_protocol/`
+- 标题锚点沿用 VuePress 2 的生成规则（`src/lib/markdown/rehype-vuepress-slugs.ts`），旧的 `#锚点` 链接大多能直接对上
+
+### 评论
+
+- Waline 服务端在 `https://begun-blog-waline.vercel.app/`，评论按页面路径归属
+- 古法编程沿用旧站的路径格式：文章是 `/code/java/xxx.html`，目录首页是 `/code/java/`；AI 文章是 `/ai/<阶段>/<文件名>/`。改这套规则会让已有评论和页面对不上
+- 自动生成的目录页没有评论区
+
+### 搜索
+
+- Algolia DocSearch，配置在 `src/lib/site.ts`，前端只用 search-only key
+- 网站结构变化后要在 Algolia 后台更新爬虫配置并重新爬取，配置和步骤见 [`docs/algolia-crawler.md`](docs/algolia-crawler.md)
+- 前端会把旧索引里的 `xxx.html#锚点` 改写成新地址（`src/lib/docsearch.ts` 的 `rewriteHitUrl`），所以索引没更新时搜索也能用
+
+### 古法编程旧文
+
+- 旧文里 theme-hope 专属的语法（`::: tip` 容器、`==高亮==`、`<Badge>`）已经一次性转成标准 Markdown 和 GFM 提示块
+- 侧边栏在 `src/data/legacy-sidebar.json`，分组和顺序沿用旧站，可以直接手改；上一篇 / 下一篇按侧边栏顺序。没有 README 的目录会自动生成目录页，标题在 `src/lib/legacy-nav.ts` 的 `DIR_TITLES`
+- 旧文正文开头重复的 H1 会被去掉；把 `#` 当章节标题用的文章，标题会整体降一级（`rehype-legacy-headings.ts`）
+- 外链图片约一半已经失效（主要是第三方 OSS 存储桶改成了私有）。图片加载失败时会自动换成「图片已失效」占位框（`src/layouts/Base.astro`），没有把图片下载到本地。CSDN、新浪等图床的防盗链靠 `referrerpolicy="no-referrer"` 绕过
+
+### 样式
+
+- 颜色、字体等设计变量都在 `src/styles/global.css`，亮色和暗色各一套；五个阶段各有颜色 `--stage-*`，古法编程用暖棕 `--legacy`
+- 只用系统字体，不加载网络字体（Google Fonts 在国内不稳定）
+- 首页的「专题」按标签聚合，在 `src/lib/site.ts` 的 `AI_TOPICS` 里配置
+
+### 开发中的坑
+
+- 只改了 `src/lib/markdown/` 下的插件、没改 `astro.config.mjs` 时，本地构建会复用旧的渲染缓存，要用 `pnpm astro build --force`。CI 每次都是全新环境，不受影响
+- 在 AI 编程助手里运行 `pnpm dev` 时，Astro 会自动转到后台并在 30 秒后超时，可以加环境变量 `ASTRO_DEV_BACKGROUND=0` 在前台运行
 
 ## 关于
 
