@@ -1,72 +1,103 @@
-# 咖飞的学习笔记
-
-<br/>自己有创建了一个 **微信公众号【程序猴咖飞】**，未来将会在公众号上持续性的输出很多原创小知识以及学习资源，欢迎各位关注。
-自己会从常见知识点分享一些文章，很多都是学习过程中的一些笔记，可能理解的不是太全面。文章中的不足之处可以去公众号给出留言意见。
 <p align="center">
-  <a href="https://github.com/began-zhao/studydraw#%E7%9B%AE%E5%BD%95" target="_blank"><img src="https://images.cubox.pro/1662384731017/724833/animal_and_nature%20%281%29.png"></a>
+  <img src="public/logo.svg" width="72" alt="咖飞">
 </p>
 
+<h1 align="center">咖飞 · AI 学习笔记</h1>
+
 <p align="center">
-    <a href="https://github.com/began-zhao/studydraw#%E7%9B%AE%E5%BD%95"><img src="https://img.shields.io/badge/WeChat-%E7%A8%8B%E5%BA%8F%E7%8C%B4%E5%92%96%E9%A3%9E-blue"></a>
-    <a href="https://github.com/began-zhao/studydraw#%E7%9B%AE%E5%BD%95"><img src="https://img.shields.io/badge/csdn-CSDN-orange"></a>
-    <a href="https://github.com/began-zhao/studydraw#%E7%9B%AE%E5%BD%95"><img src="https://img.shields.io/badge/cnblogs-%E5%8D%9A%E5%AE%A2%E5%9B%AD-9cf"></a>
-    <a href="https://github.com/began-zhao/studydraw#%E7%9B%AE%E5%BD%95"><img src="https://img.shields.io/badge/oschina-%E5%BC%80%E6%BA%90%E4%B8%AD%E5%9B%BD-brightgreen"></a>
+  一条能跟着走完的 AI 学习路线，外加一书架「古法编程」旧文。
+  <br>
+  <a href="https://began-zhao.github.io/begun-blog/"><b>began-zhao.github.io/begun-blog</b></a>
 </p>
 
-# 目录
-## 热点知识，面试常备
-- [Java 基础部分](https://begun.top/interview/Java-Basics-FAQ.html)
-- [Java 集合部分](https://begun.top/interview/Collections-FAQ.html)
-- [Java 多线程部分](https://begun.top/interview/JUC-FAQ.html)
-- [JVM 部分](https://begun.top/interview/JVM-FAQ.html)
-- [MYSQL 部分](https://begun.top/interview/MySQL-FAQ.html)
-- [Redis 部分](https://begun.top/interview/Redis-FAQ.html)
-- [计算机网络部分](https://begun.top/interview/Network-FAQ.html)
-- [Kafka 部分](https://begun.top/interview/Kafka-FAQ.html)
-- [Zookeeper 部分](https://begun.top/interview/ZooKeeper-FAQ.html)
-- [RPC 部分](https://begun.top/interview/RPC-FAQ.html)
-- [Mybatis 部分](https://begun.top/interview/MyBatis-FAQ.html)
-- [Spring 部分](https://begun.top/interview/Spring-FAQ.html)
-- [SpringBoot 部分](https://begun.top/interview/SpringBoot-FAQ.html)
-- [设计模式部分](https://begun.top/interview/Design-Pattern-FAQ.html)
-- [Tomcat 部分](https://begun.top/interview/Tomcat-FAQ.html)
-- [ElasticSearch 部分](https://begun.top/interview/Elasticsearch-FAQ.html)
+---
 
+## 这里有什么
 
-## 夯实基础，进阶必备
-### 分布式事务
+### AI 学习路线
 
-### Spring
+写给有编程基础、想把 AI 学明白的开发者。不从公式讲起，而是从「它是什么、怎么用、边界在哪」讲起，按五个阶段组织：
 
-### Mybatis
+| 阶段 | 内容 |
+| --- | --- |
+| 01 基础 | 机器学习、深度学习与神经网络的基本概念 |
+| 02 LLM | 大语言模型怎么工作、怎么用好：Token、上下文、采样与 Prompt |
+| 03 RAG | 检索增强生成：切块、向量检索与重排，让模型用上你的数据 |
+| 04 Agent | 工具调用、规划与记忆，从单次函数调用走到多步自主任务 |
+| 05 工程化 | 评测、部署、成本与可观测性，把 Demo 变成能上线的系统 |
 
-### Redis
-- [Redis 基础知识](https://mp.weixin.qq.com/s?__biz=Mzg3NTcyNzI5Mg==&mid=2247483794&idx=1&sn=4f940a5f194b82ab69aecb2c110fdef2&chksm=cf3c5141f84bd8573646e04b2c6aadbaaa3a5a33863806350a536779604bb6739e795556b185#rd)
-- [Redis 最佳实践指南](https://mp.weixin.qq.com/s?__biz=Mzg3NTcyNzI5Mg==&mid=2247483829&idx=1&sn=b8a529500957a1a135068f87621d43ab&chksm=cf3c5166f84bd87025d0db6cac80da3564f621b6472bf44e21452d30f17012197d7e71d0321a#rd)
-- [Redis 持久化](https://mp.weixin.qq.com/s?__biz=Mzg3NTcyNzI5Mg==&mid=2247483830&idx=1&sn=349c6ca87652a1a16e8692d1277b672d&chksm=cf3c5165f84bd873301b301b9802b5972794f753bb3a1223f55dbf1ec3a060505a53a6841687#rd)
-- [Redis 数据结构-一文拿捏](https://mp.weixin.qq.com/s?__biz=Mzg3NTcyNzI5Mg==&mid=2247483933&idx=2&sn=ae167483e020fa298318cb5e3a60b55c&chksm=cf3c52cef84bdbd81b55b0845e8e90fa9f1ef861793079b042f6bb12ffa6f30db89e4a5382bf#rd)
-- [Redis 高可用介绍](https://mp.weixin.qq.com/s?__biz=Mzg3NTcyNzI5Mg==&mid=2247483933&idx=1&sn=f44c7cb0809ed5eacf52b74c7c4d85bd&chksm=cf3c52cef84bdbd84c6dfa65b23b7e610db279a3ac2385002cec24be3b4a2096c846b21e1592&mpshare=1&scene=23&srcid=0810ZQIJiUriqFY2hzwurRkW&sharer_sharetime=1660125059338&sharer_shareid=b3f4331111741268da7697c5430beb6d#rd)
-- [Redis 高可用实践](https://mp.weixin.qq.com/s?__biz=Mzg3NTcyNzI5Mg==&mid=2247483937&idx=1&sn=f57ffe7267fdff966c96c6db3ba15ee7&chksm=cf3c52f2f84bdbe474c80e409cf0419339ee7ffb174042e2ac45a90ff61797e34b0c5bdc1761#rd)
+文章持续更新中，可以通过 [RSS](https://began-zhao.github.io/begun-blog/rss.xml) 订阅。
 
-### MySQL
-- [MySQL 三万字知识点精华总结](https://mp.weixin.qq.com/s?__biz=Mzg3NTcyNzI5Mg==&mid=2247483961&idx=1&sn=333711d5a8399e8cf3ef6e6f922e4682&chksm=cf3c52eaf84bdbfc6090617f47a8f5766701494535fc2f3ed2b11b41a4feb852c2e8432a278c#rd)
-- [盘点MySQL慢查询的12个原因](https://mp.weixin.qq.com/s?__biz=Mzg3NTcyNzI5Mg==&mid=2247483961&idx=2&sn=7bd5340f06bf19a5781f804ad510e420&chksm=cf3c52eaf84bdbfcd4550645112e9769b0ba49dfa320a8377ece8cfa7531ca69d959545b0404#rd)
-- [MySQL幻读被彻底解决了吗](https://mp.weixin.qq.com/s/sJVUvzX12_lkg0drx8Yk2g)
+### 古法编程
 
-### 调度
-- [分布式任务调度框架](https://mp.weixin.qq.com/s?__biz=Mzg3NTcyNzI5Mg==&mid=2247484054&idx=1&sn=413277b32dea18e11b8e950558fa3cd8)
-- [大数据任务调度工具选型参考](https://mp.weixin.qq.com/s?__biz=Mzg3NTcyNzI5Mg==&mid=2247484085&idx=1&sn=2276e990c186a3821e1d582b389a47bc)
+2019–2023 年写的 300 来篇旧文：Java 后端、数据库与中间件、分布式、计算机基础、Linux 运维、面试题整理和一些随笔。AI 时代之前一行一行手写代码的那些积累，原样保留在这里，旧链接会自动跳转到新地址。
 
-## 设计模式
+## 本地开发
 
-- 创建型
-    - [单例模式](https://mp.weixin.qq.com/s/o19D9p2Udw5_FV4H7VKpVw)
-    - [工厂模式](https://mp.weixin.qq.com/s/fXb_51jO64nF6XKOEtFK2g)
-    - 建造者模式
-    - 模板模式
-- 行为型
-    - [策略模式](https://mp.weixin.qq.com/s?__biz=Mzg3NTcyNzI5Mg==&mid=2247483770&idx=1&sn=19477cdd5d8ca0286015db4896534a38&chksm=cf3c51a9f84bd8bfbe5bbb789b7ecb7c8c47580b3aa2a17b8002da1a7d3ffd4c34a5ebe859c2#rd)
-    - [责任链模式](https://mp.weixin.qq.com/s?__biz=Mzg3NTcyNzI5Mg==&mid=2247483781&idx=1&sn=c774c32c9c47fd245de1f9bdf0a0bddb&chksm=cf3c5156f84bd84019534353cbc57a9790ec1fb2d5f905566a52d6a5e97a57df3dca20dcfdfa#rd)
-- 结构型
-    - 适配器模式
-    - 装饰器模式
+需要 Node.js ≥ 22.23.4 和 pnpm（版本见 `package.json` 的 `packageManager`）。
+
+```bash
+pnpm install
+pnpm dev        # 本地预览：http://localhost:4321/begun-blog/
+pnpm build      # 构建到 dist/
+pnpm preview    # 预览构建结果
+```
+
+> 只改了 `src/lib/markdown/` 下的插件代码时，本地构建可能复用旧的渲染缓存，用 `pnpm astro build --force` 重新渲染。
+
+## 写一篇 AI 文章
+
+在 `src/content/ai/<阶段>/` 下新建 `.md` 或 `.mdx` 文件，阶段目录是 `basics`、`llm`、`rag`、`agent`、`engineering` 之一：
+
+```yaml
+---
+title: 文章标题
+description: 一两句话的摘要，用于列表页和 SEO
+date: 2026-12-05
+updated: 2026-12-10      # 可选
+stage: rag               # basics | llm | rag | agent | engineering
+order: 2                 # 在同一阶段里的顺序，越小越靠前
+tags: [RAG, 实践]        # Prompt / RAG / Agent / 原理 会出现在首页专题里
+draft: true              # 草稿只在本地开发时显示
+---
+```
+
+正文支持 GFM，另外：
+
+- `> [!NOTE]`、`> [!TIP]`、`> [!IMPORTANT]`、`> [!WARNING]`、`> [!CAUTION]` 会渲染成提示框，第一行单独加粗可以作为标题
+- 文章之间用相对路径链接 `.md` 文件即可，构建时会改写成正确的地址
+- 代码块支持亮色 / 暗色双主题高亮
+
+## 项目结构
+
+```text
+src/
+├─ content/
+│  ├─ ai/                  AI 学习路线的文章
+│  └─ legacy/              古法编程旧文
+├─ pages/                  首页、学习路线、古法编程、文章页、RSS
+├─ layouts/                页面骨架与文章版式
+├─ components/             书架、侧边栏、目录、搜索、评论等组件
+├─ lib/
+│  ├─ site.ts              站点信息、阶段与专题配置、搜索和评论配置
+│  └─ markdown/            Markdown 插件：提示框、链接改写、旧文标题处理、锚点兼容
+├─ data/legacy-sidebar.json  古法编程的侧边栏
+└─ styles/                 全局样式与主题变量
+integrations/legacy-redirects.mjs   为旧的 .html 地址生成跳转页
+docs/algolia-crawler.md             Algolia 搜索爬虫配置
+```
+
+## 技术栈
+
+- [Astro](https://astro.build/) 7，内容集合 + remark / rehype 插件
+- 搜索：[Algolia DocSearch](https://docsearch.algolia.com/)，按需加载
+- 评论：[Waline](https://waline.js.org/)
+- 部署：GitHub Actions 构建，发布到 `gh-pages` 分支（只有 `master` 分支会发布）
+
+## 关于
+
+作者咖飞，Java 后端出身，正在把 AI 一点点学明白，也把学的过程写下来。文章有不对的地方，欢迎在文章下方留言或者提 Issue。
+
+欢迎关注微信公众号 **【程序猴咖飞】**，新文章也会同步发在那里。
+
+代码以 [MIT](LICENSE) 协议开源。

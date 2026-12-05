@@ -85,6 +85,18 @@
 - **sitemap**：345 个页面，排除了 404
 - **坑**：只改了 Markdown 插件代码、没改 `astro.config.mjs` 时，本地构建会复用内容层缓存里的旧渲染结果，要用 `pnpm astro build --force`。CI 每次都是全新环境，不受影响
 
+### 第 5 步：AI 入门文章和 README（已完成，待用户审改，2026-12-05）
+
+- 5 篇示例草稿换成了正式文章，`draft: false`，等用户审改：
+  - `basics/ai-ml-dl-llm.md`：AI、机器学习、深度学习、大模型之间的关系
+  - `llm/how-llm-works.md`：Token、逐个预测、上下文窗口、采样、训练阶段、幻觉
+  - `llm/prompt-basics.md`：Prompt 的 10 条实践
+  - `rag/rag-intro.md`：RAG 链路、常见的坑、什么时候不需要 RAG
+  - `agent/agent-intro.md`：工具调用、循环、规划、记忆、什么时候用 Agent、安全
+- 示例代码都写成和厂商无关的伪代码（`llm.chat(...)`），不绑定具体 SDK；采样一节注明了新模型大多不再开放 temperature 等参数
+- 「工程化」阶段暂时没有文章，页面上显示「这一站的文章还在写」
+- README 按新定位重写：两个栏目、本地开发、写文章的 frontmatter、项目结构、技术栈。保留了公众号【程序猴咖飞】（放在「关于」里），去掉了 CSDN 等徽章和 begun.top 链接
+
 ### 失效的外链图片（已决定：只加占位提示）
 
 - 外链图片一共 853 张，大约 420 张拿不到。主要是 JavaGuide 的两个阿里云 OSS 存储桶（367 张），已经改成私有（返回 bucket acl 403）；其余是零散图床的 404 或超时
@@ -95,7 +107,6 @@
 
 ### 其他遗留
 
-- `ai` 集合现在是空的，构建会出一条 warning，第 5 步写文章后自然消失
 - 截图工具：Playwright 1.65.2 和 Chromium headless shell 装在 scratchpad 的 `shot/` 目录；中文字体（思源黑体、思源宋体）装在 `~/.local/share/fonts/noto-cjk`
 
 ## 环境说明
