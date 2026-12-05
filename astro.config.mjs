@@ -9,6 +9,7 @@ import remarkMdLinks from './src/lib/markdown/remark-md-links.ts';
 import remarkAlerts from './src/lib/markdown/remark-alerts.ts';
 import rehypeLegacyHeadings from './src/lib/markdown/rehype-legacy-headings.ts';
 import rehypeExternalImages from './src/lib/markdown/rehype-external-images.ts';
+import rehypeVuepressSlugs from './src/lib/markdown/rehype-vuepress-slugs.ts';
 
 const BASE = '/begun-blog/';
 const LEGACY_DIR = fileURLToPath(new URL('./src/content/legacy', import.meta.url));
@@ -22,7 +23,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [
     mdx(),
-    sitemap(),
+    sitemap({ filter: (page) => !/\/404\/?$/.test(page) }),
     legacyRedirects({ contentDir: LEGACY_DIR }),
   ],
   markdown: {
@@ -44,7 +45,7 @@ export default defineConfig({
           },
         ],
       ],
-      rehypePlugins: [[rehypeLegacyHeadings, { dir: LEGACY_DIR }], rehypeExternalImages],
+      rehypePlugins: [[rehypeLegacyHeadings, { dir: LEGACY_DIR }], rehypeVuepressSlugs, rehypeExternalImages],
     }),
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },

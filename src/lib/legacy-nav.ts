@@ -68,7 +68,7 @@ export const DIR_TITLES: Record<string, string> = {
   'code/java/distributed-system/distributed-process-coordination': '分布式协调',
   'code/java/distributed-system/distributed-process-coordination/zookeeper': 'ZooKeeper',
   'code/java/distributed-system/rpc': 'RPC',
-  'code/java/distributed-system/theorem&algorithm&protocol': '理论 & 算法 & 协议',
+  'code/java/distributed-system/theorem_algorithm_protocol': '理论 & 算法 & 协议',
   'code/java/high-availability': '高可用',
   'code/java/high-performance': '高性能',
   'code/java/high-performance/message-queue': '消息队列',

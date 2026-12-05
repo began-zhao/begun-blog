@@ -8,6 +8,16 @@ export const SITE = {
   repo: 'https://github.com/began-zhao/begun-blog',
 };
 
+/** Algolia DocSearch（search-only key，可以公开） */
+export const DOCSEARCH = {
+  appId: 'JUMI1R306J',
+  apiKey: '74333c15f686403d2037832db7f836bd',
+  indexName: 'begun',
+};
+
+/** Waline 评论服务 */
+export const WALINE_SERVER = 'https://begun-blog-waline.vercel.app/';
+
 /** 拼上 base（/begun-blog/），并保证以 / 结尾（trailingSlash: always） */
 export function url(path = ''): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');

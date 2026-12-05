@@ -1,0 +1,28 @@
+/* DocSearch 配色跟随站点 token（它自带的暗色只认 html[data-theme=dark]，跟随系统时不生效） */
+:root {
+  --docsearch-primary-color: var(--accent);
+  --docsearch-text-color: var(--text);
+  --docsearch-muted-color: var(--muted);
+  --docsearch-container-background: rgb(15 17 21 / 0.55);
+  --docsearch-modal-background: var(--bg);
+  --docsearch-searchbox-background: var(--surface);
+  --docsearch-searchbox-focus-background: var(--surface);
+  --docsearch-hit-background: var(--surface);
+  --docsearch-hit-color: var(--text);
+  --docsearch-hit-active-color: #fff;
+  --docsearch-highlight-color: var(--accent);
+  --docsearch-footer-background: var(--surface-2);
+  --docsearch-key-gradient: linear-gradient(var(--surface-2), var(--surface));
+  --docsearch-key-shadow: inset 0 -1px 0 var(--border-strong), 0 1px 1px rgb(0 0 0 / 0.08);
+  --docsearch-modal-shadow: 0 20px 60px -10px rgb(0 0 0 / 0.35);
+  --docsearch-hit-shadow: none;
+  --docsearch-footer-shadow: none;
+  --docsearch-searchbox-shadow: inset 0 0 0 2px var(--accent);
+}
+.DocSearch-Container { font-family: var(--font-sans); }
+/* 旧索引的结果都在同一个分组「Documentation」下（分组在 transformItems 之前就定了），标题没有信息量，隐藏；
+   每条结果下方的路径已经改成「古法编程 > …」。重新爬取索引后可以去掉这条 */
+.DocSearch-Hit-source { display: none; }
+.DocSearch-Dropdown-Container section:first-child { margin-top: 8px; }
+.DocSearch-Hit { padding-bottom: 6px; }
+.DocSearch-Hit a { border: 1px solid var(--border); }

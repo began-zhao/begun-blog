@@ -1,0 +1,39 @@
+---
+// Waline 评论。滚动到评论区附近才加载（~150KB），不影响正文阅读。
+// path 决定评论归属：古法编程沿用旧站的 /xxx.html，旧评论不会丢；AI 文章用新地址。
+import { WALINE_SERVER } from '../lib/site';
+
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+---
+<section class="comments" aria-labelledby="comments-h">
+  <h2 id="comments-h" class="sr-only">评论</h2>
+  <div class="waline-mount" data-server={WALINE_SERVER} data-path={path}>
+    <p class="loading">评论加载中…</p>
+  </div>
+</section>
+
+<style>
+  .comments { max-width: var(--measure); margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .loading { color: var(--muted); font-size: 0.9rem; }
+</style>
+
+<script>
+  const mount = document.querySelector<HTMLElement>('.waline-mount');
+  if (mount) {
+    const start = () =>
+      import('../lib/waline').then(({ mountWaline }) => mountWaline(mount, mount.dataset.server!, mount.dataset.path!));
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          start();
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+    io.observe(mount);
+  }
+</script>

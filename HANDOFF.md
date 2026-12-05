@@ -70,6 +70,21 @@
 - `src/content/ai/` 下有 5 篇示例草稿（`draft: true`），只在 dev 显示，第 5 步替换
 - 开发服务器：Astro 7 检测到 AI 代理时会自动转后台、而且 30 秒就超时。启动时要加 `ASTRO_DEV_BACKGROUND=0` 前台运行。开发工具栏已关闭
 
+### 第 4 步：搜索、评论、RSS、sitemap（已完成，2026-12-03）
+
+- **搜索**：Algolia DocSearch v5，用的是纯关键词搜索入口 `@docsearch/js/docsearch`（gzip 后约 88KB）。第一次点击搜索按钮、或按 Ctrl/⌘+K、`/` 时才加载（`components/Search.astro`、`lib/docsearch.ts`）
+  - 旧索引还能用：前端把 `xxx.html#锚点` 改写成新地址，旧的分组标题「Documentation」隐藏了
+  - **需要用户操作**：在 Algolia 后台更新爬虫配置并重新爬取，新写的 AI 文章才搜得到。配置和步骤见 `docs/algolia-crawler.md`
+- **地址和锚点与旧站一致**：
+  - 标题 id 改用 VuePress 2 的 slugify 规则（`rehype-vuepress-slugs.ts`）。用 300 条搜索结果核对：332 条锚点能对上，19 条是已经去掉的文章标题锚点（会落在页首），1 条对不上
+  - 文件名里的 `&` 换成 `_`（`ids.ts` 的 `sanitizePath`），和 VuePress 生成地址的规则一样；侧边栏数据里的 id 也同步改了
+  - 跳转页先用脚本跳转并带上 `#锚点`，meta refresh 作为后备
+- **评论**：Waline 客户端 3.16（`components/Comments.astro`、`lib/waline.ts`），滚动到评论区附近才加载，配色跟随站点。评论路径：古法编程沿用旧站的 `/xxx.html`（目录首页是 `/dir/`），AI 文章用 `/ai/<id>/`。自动生成的目录页没有评论
+  - 评论库里一共只有 5 条（都是 2023-12-20 那天的），其中 4 条挂在旧路径 `/code/bigData/common/hadoop/hadoop-base.html` 下，在旧站上就已经对不上了，1 条在首页（新首页没有评论区）
+- **RSS**：`/rss.xml`，只收 AI 文章（不含草稿），顶栏的 head 和页脚都有入口
+- **sitemap**：345 个页面，排除了 404
+- **坑**：只改了 Markdown 插件代码、没改 `astro.config.mjs` 时，本地构建会复用内容层缓存里的旧渲染结果，要用 `pnpm astro build --force`。CI 每次都是全新环境，不受影响
+
 ### 失效的外链图片（已决定：只加占位提示）
 
 - 外链图片一共 853 张，大约 420 张拿不到。主要是 JavaGuide 的两个阿里云 OSS 存储桶（367 张），已经改成私有（返回 bucket acl 403）；其余是零散图床的 404 或超时

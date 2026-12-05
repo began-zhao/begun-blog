@@ -4,6 +4,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Article from '../layouts/Article.astro';
 import LegacySidebar from '../components/LegacySidebar.astro';
+import Comments from '../components/Comments.astro';
 import { url, legacyTitle, formatDate, readingMinutes, LEGACY_SECTIONS } from '../lib/site';
 import { sidebarFor, flattenIds, allDirs, DIR_TITLES } from '../lib/legacy-nav';
 
@@ -50,6 +51,12 @@ const order = sidebar ? flattenIds(sidebar.items).filter((x) => byId.has(x)) : [
 const pos = order.indexOf(id);
 const prev = pos > 0 ? order[pos - 1] : null;
 const next = pos >= 0 && pos < order.length - 1 ? order[pos + 1] : null;
+
+// Waline 评论的 path 沿用旧 VuePress 站点的格式：目录首页是 /dir/，文章是 /dir/xxx.html
+const commentPath = entry ? (isDirIndexEntry(entry.filePath) ? `/${id}/` : `/${id}.html`) : null;
+function isDirIndexEntry(filePath?: string) {
+  return !!filePath && /(^|\/)(readme|index)\.md$/i.test(filePath);
+}
 
 // 目录页（README 或自动生成）列出直接子项：子目录 + 文章
 const isDir = !entry || all.some((e) => e.id.startsWith(id + '/'));
@@ -111,6 +118,7 @@ const countIn = (dir: string) => all.filter((e) => e.id.startsWith(dir + '/')).l
         {next ? <a class="next" href={url(next)}><small>下一篇</small>{titles[next]}</a> : <span />}
       </nav>
     )}
+    {commentPath && <Comments path={commentPath} />}
   </Fragment>
 </Article>
 
@@ -123,9 +131,10 @@ const countIn = (dir: string) => all.filter((e) => e.id.startsWith(dir + '/')).l
   .subdirs span, .articles time { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
   .articles { padding-left: 1.25rem; }
   .articles time { margin-left: 0.5rem; }
-  .pager { max-width: var(--measure); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
-  .pager a { display: flex; flex-direction: column; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); }
-  .pager a:hover { border-color: var(--accent); }
-  .pager small { color: var(--muted); }
+  .pager { max-width: var(--measure); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3.5rem; }
+  .pager a { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.9rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: var(--text); font-weight: 600; line-height: 1.45; transition: border-color 0.15s, transform 0.15s; }
+  .pager a:hover { border-color: var(--legacy); transform: translateY(-1px); }
+  .pager small { color: var(--muted); font-size: 0.78rem; font-weight: 400; }
   .pager .next { text-align: right; }
+  @media (max-width: 560px) { .pager { grid-template-columns: 1fr; } .pager .next { text-align: left; } }
 </style>

@@ -717,13 +717,13 @@
      "text": "网络",
      "children": [
       {
-       "id": "code/java/cs-basics/network/osi&tcp-ip-model"
+       "id": "code/java/cs-basics/network/osi_tcp-ip-model"
       },
       {
-       "id": "code/java/cs-basics/network/http&https"
+       "id": "code/java/cs-basics/network/http_https"
       },
       {
-       "id": "code/java/cs-basics/network/http1.0&http1.1"
+       "id": "code/java/cs-basics/network/http1.0_http1.1"
       },
       {
        "id": "code/java/cs-basics/network/other-network-questions"
@@ -922,7 +922,7 @@
    "text": "常用框架",
    "children": [
     {
-     "text": "Spring&Spring Boot",
+     "text": "Spring & Spring Boot",
      "children": [
       {
        "id": "code/java/system-design/framework/spring/spring-knowledge-and-questions-summary"
@@ -997,7 +997,7 @@
        "id": "code/java/system-design/security/jwt-intro"
       },
       {
-       "id": "code/java/system-design/security/advantages&disadvantages-of-jwt"
+       "id": "code/java/system-design/security/advantages_disadvantages-of-jwt"
       },
       {
        "id": "code/java/system-design/security/sso-intro"
@@ -1033,16 +1033,16 @@
    "text": "分布式",
    "children": [
     {
-     "text": "理论&算法&协议",
+     "text": "理论 & 算法 & 协议",
      "children": [
       {
-       "id": "code/java/distributed-system/theorem&algorithm&protocol/cap&base-theorem"
+       "id": "code/java/distributed-system/theorem_algorithm_protocol/cap_base-theorem"
       },
       {
-       "id": "code/java/distributed-system/theorem&algorithm&protocol/paxos-algorithm"
+       "id": "code/java/distributed-system/theorem_algorithm_protocol/paxos-algorithm"
       },
       {
-       "id": "code/java/distributed-system/theorem&algorithm&protocol/raft-algorithm"
+       "id": "code/java/distributed-system/theorem_algorithm_protocol/raft-algorithm"
       }
      ],
      "collapsible": true
@@ -1144,7 +1144,7 @@
      "id": "code/java/high-availability/limit-request"
     },
     {
-     "id": "code/java/high-availability/fallback&circuit-breaker"
+     "id": "code/java/high-availability/fallback_circuit-breaker"
     },
     {
      "id": "code/java/high-availability/timeout-and-retry"
@@ -1153,7 +1153,7 @@
      "id": "code/java/high-availability/cluster"
     },
     {
-     "id": "code/java/high-availability/disaster-recovery&remote-live"
+     "id": "code/java/high-availability/disaster-recovery_remote-live"
     },
     {
      "id": "code/java/high-availability/performance-test"
@@ -1190,7 +1190,7 @@
      "id": "code/java/database/mysql/mysql-basic"
     },
     {
-     "id": "code/java/distributed-system/theorem&algorithm&protocol/gossip"
+     "id": "code/java/distributed-system/theorem_algorithm_protocol/gossip"
     },
     {
      "id": "code/java/high-quality-technical-articles"
@@ -1211,7 +1211,7 @@
      "id": "code/java/high-quality-technical-articles/personal-experience/8-years-programmer-work-summary"
     },
     {
-     "id": "code/java/high-quality-technical-articles/personal-experience/two-years-of-back-end-develop--experience-in-didi&toutiao"
+     "id": "code/java/high-quality-technical-articles/personal-experience/two-years-of-back-end-develop--experience-in-didi_toutiao"
     },
     {
      "id": "code/java/high-quality-technical-articles/programmer/efficient-book-publishing-and-practice-guide"

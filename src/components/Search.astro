@@ -1,0 +1,52 @@
+---
+// 搜索：Algolia DocSearch。为了不拖慢首屏，DocSearch（~100KB）在第一次点击按钮、
+// 或按 Ctrl/⌘+K、/ 时才加载。
+import { DOCSEARCH } from '../lib/site';
+---
+<button class="search-btn" type="button" aria-label="搜索文章" data-docsearch={JSON.stringify(DOCSEARCH)}>
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <span class="label">搜索</span>
+  <kbd class="kbd">⌘K</kbd>
+</button>
+<div id="docsearch-root" hidden></div>
+
+<style>
+  .search-btn { display: inline-flex; align-items: center; gap: 0.45rem; height: 36px; padding: 0 0.6rem 0 0.7rem; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--muted); font: inherit; font-size: 0.86rem; cursor: pointer; }
+  .search-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .kbd { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.05rem 0.35rem; border: 1px solid var(--border); border-radius: 5px; color: var(--muted); }
+  @media (max-width: 900px) {
+    .search-btn { width: 36px; padding: 0; justify-content: center; border-color: transparent; background: transparent; color: var(--text-2); }
+    .search-btn .label, .search-btn .kbd { display: none; }
+  }
+</style>
+
+<script>
+  type Config = { appId: string; apiKey: string; indexName: string };
+  const btn = document.querySelector<HTMLButtonElement>('.search-btn');
+  const root = document.getElementById('docsearch-root');
+  if (btn && root) {
+    const cfg: Config = JSON.parse(btn.dataset.docsearch!);
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+    const kbd = btn.querySelector('.kbd');
+    if (kbd && !isMac) kbd.textContent = 'Ctrl K';
+
+    let loading: Promise<{ open(): void }> | null = null;
+    const load = () =>
+      (loading ??= import('../lib/docsearch').then(({ createSearch }) => createSearch(root, cfg)));
+    const open = () => load().then((s) => s.open());
+
+    btn.addEventListener('click', open);
+    // 鼠标移上去就开始预加载
+    btn.addEventListener('pointerenter', () => void load(), { once: true });
+    // DocSearch 加载前的快捷键；加载后它会自己处理，这里就不再重复打开
+    addEventListener('keydown', (e) => {
+      if (loading) return;
+      const t = e.target as HTMLElement;
+      const typing = t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+      if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) {
+        e.preventDefault();
+        open();
+      }
+    });
+  }
+</script>

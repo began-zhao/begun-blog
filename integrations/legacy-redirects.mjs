@@ -14,6 +14,10 @@ async function walk(dir) {
   return out;
 }
 
+// 和 src/lib/ids.ts 的 sanitizePath 保持一致（VuePress 会把 & 等字符换成 _）
+// eslint-disable-next-line no-control-regex
+const sanitize = (p) => p.replace(/[\u0000-\u001F"#$&*+,:;<=>?[\]^`{|}\u007F]/g, '_');
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export default function legacyRedirects({ contentDir }) {
@@ -29,7 +33,7 @@ export default function legacyRedirects({ contentDir }) {
         const files = await walk(contentDir);
         let count = 0;
         for (const file of files) {
-          const rel = relative(contentDir, file).split(sep).join('/').replace(/\.md$/, '');
+          const rel = sanitize(relative(contentDir, file).split(sep).join('/').replace(/\.md$/, ''));
           // 目录首页（README.md）新旧地址一样，都是 /dir/，不需要跳转
           if (/(^|\/)(readme|index)$/i.test(rel)) continue;
           const href = encodeURI(base + rel + '/');
@@ -39,6 +43,8 @@ export default function legacyRedirects({ contentDir }) {
             stub,
             `<!doctype html><meta charset="utf-8"><title>页面已迁移</title>` +
               `<link rel="canonical" href="${esc(href)}"><meta name="robots" content="noindex">` +
+              // 先用脚本跳转并带上 #锚点（meta refresh 会丢掉锚点），meta refresh 作为禁用 JS 时的后备
+              `<script>location.replace(${JSON.stringify(href)} + location.hash)</script>` +
               `<meta http-equiv="refresh" content="0; url=${esc(href)}">` +
               `<p>页面已迁移到 <a href="${esc(href)}">${esc(href)}</a></p>`,
           );

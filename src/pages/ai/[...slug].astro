@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
+import Comments from '../../components/Comments.astro';
 import { url, AI_STAGE_META, readingMinutes } from '../../lib/site';
 import { getAiPosts, type AiPost } from '../../lib/ai';
 
@@ -38,7 +39,8 @@ const crumbs = [
 >
   {entry.data.draft && <p class="draft-note">草稿：只在本地开发时显示，正式构建不会发布。</p>}
   <Content />
-  <nav slot="after" class="pager" aria-label="学习路线上的上一篇和下一篇">
+  <Fragment slot="after">
+  <nav class="pager" aria-label="学习路线上的上一篇和下一篇">
     {prev ? (
       <a class="prev" href={url(`ai/${prev.id}`)}>
         <small>上一篇 · {AI_STAGE_META[prev.data.stage].label}</small>
@@ -52,6 +54,8 @@ const crumbs = [
       </a>
     ) : <span />}
   </nav>
+  <Comments path={`/ai/${entry.id}/`} />
+  </Fragment>
 </Article>
 
 <style>
