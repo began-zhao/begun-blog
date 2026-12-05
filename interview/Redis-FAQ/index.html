@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Redis 部分 | 咖飞</title><meta name="description" content="从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。"><link rel="icon" href="/begun-blog/favicon.ico" sizes="any"><link rel="icon" href="/begun-blog/logo.svg" type="image/svg+xml"><link rel="canonical" href="https://began-zhao.github.io/begun-blog/interview/Redis-FAQ/"><link rel="alternate" type="application/rss+xml" title="咖飞 · AI 学习笔记" href="/begun-blog/rss.xml"><link rel="sitemap" href="/begun-blog/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:title" content="Redis 部分 | 咖飞"><meta property="og:description" content="从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。"><meta property="og:site_name" content="咖飞"><meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"><script>
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Redis 部分 | 咖飞</title><meta name="description" content="从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。"><link rel="icon" href="/begun-blog/favicon.ico" sizes="any"><link rel="icon" href="/begun-blog/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/begun-blog/apple-touch-icon.png"><link rel="canonical" href="https://began-zhao.github.io/begun-blog/interview/Redis-FAQ/"><link rel="alternate" type="application/rss+xml" title="咖飞 · AI 学习笔记" href="/begun-blog/rss.xml"><link rel="sitemap" href="/begun-blog/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:title" content="Redis 部分 | 咖飞"><meta property="og:description" content="从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。"><meta property="og:site_name" content="咖飞"><meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)"><script>
       // 在首次绘制前应用用户选过的主题，避免闪烁
       try {
         var t = localStorage.getItem('theme');
@@ -25,9 +25,8 @@
         },
         true,
       );
-    </script><link rel="stylesheet" href="/begun-blog/_astro/docsearch.DWVR9b0N.css"><link rel="stylesheet" href="/begun-blog/_astro/waline.BSmUtMVu.css"><link rel="stylesheet" href="/begun-blog/_astro/Base.HOjzxl6W.css"><link rel="stylesheet" href="/begun-blog/_astro/Comments.Ur1wMyTn.css"><style>.nav[data-astro-cid-73gpui7u]{margin:0;padding:0;list-style:none}.nav[data-astro-cid-73gpui7u] .nav[data-astro-cid-73gpui7u]{border-left:1px solid var(--border);margin-left:.25rem;padding-left:.75rem}li[data-astro-cid-73gpui7u]{margin:0}a[data-astro-cid-73gpui7u],summary[data-astro-cid-73gpui7u] span[data-astro-cid-73gpui7u]{color:var(--muted);border-radius:6px;padding:.2rem .5rem;font-size:.875rem;line-height:1.5;text-decoration:none;display:block}a[data-astro-cid-73gpui7u]:hover{color:var(--text)}a[data-astro-cid-73gpui7u][aria-current=page]{color:var(--tone,var(--accent-text));background:var(--tone-soft,var(--accent-soft));font-weight:600}summary[data-astro-cid-73gpui7u]{cursor:pointer;align-items:center;list-style:none;display:flex}summary[data-astro-cid-73gpui7u]::-webkit-details-marker{display:none}summary[data-astro-cid-73gpui7u]:before{content:"▸";color:var(--muted);width:.75rem;font-size:.7rem;transition:transform .15s}details[data-astro-cid-73gpui7u][open]>summary[data-astro-cid-73gpui7u]:before{transform:rotate(90deg)}summary[data-astro-cid-73gpui7u] span[data-astro-cid-73gpui7u],summary[data-astro-cid-73gpui7u] a[data-astro-cid-73gpui7u]{color:var(--text);flex:1;font-weight:600}.dir[data-astro-cid-n67f4zmd]{max-width:var(--measure);margin-top:2.5rem}.dir[data-astro-cid-n67f4zmd] h2[data-astro-cid-n67f4zmd]{margin:1.5rem 0 .75rem;font-size:1.1rem}.subdirs[data-astro-cid-n67f4zmd]{grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.75rem;padding:0;list-style:none;display:grid}.subdirs[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;justify-content:space-between;gap:.5rem;padding:.75rem 1rem;text-decoration:none;display:flex}.subdirs[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]:hover{border-color:var(--accent)}.subdirs[data-astro-cid-n67f4zmd] span[data-astro-cid-n67f4zmd],.articles[data-astro-cid-n67f4zmd] time[data-astro-cid-n67f4zmd]{color:var(--muted);white-space:nowrap;font-size:.8rem}.articles[data-astro-cid-n67f4zmd]{padding-left:1.25rem}.articles[data-astro-cid-n67f4zmd] time[data-astro-cid-n67f4zmd]{margin-left:.5rem}.pager[data-astro-cid-n67f4zmd]{max-width:var(--measure);grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem;display:grid}.pager[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);flex-direction:column;gap:.2rem;padding:.9rem 1.1rem;font-weight:600;line-height:1.45;text-decoration:none;transition:border-color .15s,transform .15s;display:flex}.pager[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]:hover{border-color:var(--legacy);transform:translateY(-1px)}.pager[data-astro-cid-n67f4zmd] small[data-astro-cid-n67f4zmd]{color:var(--muted);font-size:.78rem;font-weight:400}.pager[data-astro-cid-n67f4zmd] .next[data-astro-cid-n67f4zmd]{text-align:right}@media (width<=560px){.pager[data-astro-cid-n67f4zmd]{grid-template-columns:1fr}.pager[data-astro-cid-n67f4zmd] .next[data-astro-cid-n67f4zmd]{text-align:left}}
-</style></head><body data-astro-cid-hkbrpulz><a class="skip" href="#main" data-astro-cid-hkbrpulz>跳到正文</a><header class="site-header" data-astro-cid-hkbrpulz><div class="container bar wide" data-astro-cid-hkbrpulz><a class="brand" href="/begun-blog/" aria-label="咖飞 首页" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="28" height="28" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><nav class="nav" aria-label="主导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" aria-current="page" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a></nav><div class="tools" data-astro-cid-hkbrpulz><button class="search-btn" type="button" aria-label="搜索文章" data-docsearch="{&quot;appId&quot;:&quot;JUMI1R306J&quot;,&quot;apiKey&quot;:&quot;74333c15f686403d2037832db7f836bd&quot;,&quot;indexName&quot;:&quot;begun&quot;}" data-astro-cid-ac66eqjo><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-astro-cid-ac66eqjo><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-ac66eqjo></circle><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-ac66eqjo></path></svg><span class="label" data-astro-cid-ac66eqjo>搜索</span><kbd class="kbd" data-astro-cid-ac66eqjo>⌘K</kbd></button><div id="docsearch-root" hidden data-astro-cid-ac66eqjo></div><script type="module" src="/begun-blog/_astro/Search.astro_astro_type_script_index_0_lang.UlRx0dqn.js"></script><a class="icon-btn" href="https://github.com/began-zhao/begun-blog" aria-label="GitHub 仓库" title="GitHub" data-astro-cid-hkbrpulz><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-hkbrpulz><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" data-astro-cid-hkbrpulz></path></svg></a><button class="theme-toggle" type="button" aria-label="切换主题" title="切换主题" data-astro-cid-l6lhmie6><svg class="i-system" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></rect><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-l6lhmie6></path></svg></button><script type="module">var e={system:`主题：跟随系统`,light:`主题：亮色`,dark:`主题：暗色`},t=document.documentElement,n=()=>t.dataset.theme===`light`||t.dataset.theme===`dark`?t.dataset.theme:`system`;function r(n){n===`system`?delete t.dataset.theme:t.dataset.theme=n;try{n===`system`?localStorage.removeItem(`theme`):localStorage.setItem(`theme`,n)}catch{}document.querySelectorAll(`.theme-toggle`).forEach(t=>{t.title=e[n],t.setAttribute(`aria-label`,e[n]+`（点击切换）`)})}var i={system:`light`,light:`dark`,dark:`system`};document.querySelectorAll(`.theme-toggle`).forEach(e=>e.addEventListener(`click`,()=>r(i[n()]))),r(n());</script></div></div></header><main id="main" data-astro-cid-hkbrpulz><div class="container wide" data-astro-cid-hkbrpulz><div class="layout tone-legacy has-sidebar has-toc" data-astro-cid-bnohfldf><aside class="sidebar" data-astro-cid-bnohfldf><details class="sidebar-box" open data-astro-cid-bnohfldf><summary data-astro-cid-bnohfldf>直击面试 · 目录</summary><div class="sidebar-scroll" data-astro-cid-bnohfldf><ul class="nav depth-0" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/" data-astro-cid-73gpui7u>烤面筋</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Java-Basics-FAQ/" data-astro-cid-73gpui7u>Java 基础部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Collections-FAQ/" data-astro-cid-73gpui7u>Java 集合部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/JUC-FAQ/" data-astro-cid-73gpui7u>Java 多线程部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/JVM-FAQ/" data-astro-cid-73gpui7u>JVM 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/MySQL-FAQ/" data-astro-cid-73gpui7u>MYSQL 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Redis-FAQ/" aria-current="page" data-astro-cid-73gpui7u>Redis 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Network-FAQ/" data-astro-cid-73gpui7u>计算机网络部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Kafka-FAQ/" data-astro-cid-73gpui7u>Kafka 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/ZooKeeper-FAQ/" data-astro-cid-73gpui7u>Zookeeper 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/RPC-FAQ/" data-astro-cid-73gpui7u>RPC 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/MyBatis-FAQ/" data-astro-cid-73gpui7u>Mybatis 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Spring-FAQ/" data-astro-cid-73gpui7u>Spring 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/SpringBoot-FAQ/" data-astro-cid-73gpui7u>SpringBoot 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Design-Pattern-FAQ/" data-astro-cid-73gpui7u>设计模式部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Tomcat-FAQ/" data-astro-cid-73gpui7u>Tomcat 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Elasticsearch-FAQ/" data-astro-cid-73gpui7u>ElasticSearch 部分</a></li><li class="group" data-astro-cid-73gpui7u><details data-astro-cid-73gpui7u><summary data-astro-cid-73gpui7u><span data-astro-cid-73gpui7u>更多文章</span></summary><ul class="nav depth-1" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/GC-FAQ/" data-astro-cid-73gpui7u>GC 垃圾回收</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Java-Develop-FAQ/" data-astro-cid-73gpui7u>Java 应用开发中的注入攻击</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/networks-interview/" data-astro-cid-73gpui7u>计算机网络面试突击</a></li></ul></details></li></ul></div></details></aside><article class="main" data-astro-cid-bnohfldf><header class="head" data-astro-cid-bnohfldf><nav class="crumbs" aria-label="位置" data-astro-cid-bnohfldf><a href="/begun-blog/gufa/" data-astro-cid-bnohfldf>古法编程</a><span class="sep" aria-hidden="true" data-astro-cid-bnohfldf>/</span><a href="/begun-blog/interview/" data-astro-cid-bnohfldf>直击面试</a></nav><h1 data-astro-cid-bnohfldf>Redis 部分</h1><p class="meta" data-astro-cid-bnohfldf><time datetime="2020-11-23T00:00:00.000Z" data-astro-cid-bnohfldf>2020-11-23</time><span data-astro-cid-bnohfldf>约 74 分钟读完</span></p></header><div class="prose" data-astro-cid-bnohfldf><h2 id="一、redis-基础问题">一、Redis 基础问题</h2>
-<h3 id="redis是什么">Redis是什么</h3>
+    </script><link rel="stylesheet" href="/begun-blog/_astro/docsearch.Tm4-rJDS.css"><link rel="stylesheet" href="/begun-blog/_astro/waline.BSmUtMVu.css"><link rel="stylesheet" href="/begun-blog/_astro/Base.B72g7C_T.css"><link rel="stylesheet" href="/begun-blog/_astro/Comments.BEEp2CGk.css"><link rel="stylesheet" href="/begun-blog/_astro/_..1jaQzHdJ.css"><script type="module" src="/begun-blog/_astro/page.B3sWyS9n.js"></script></head><body class="has-dock" data-astro-cid-hkbrpulz><a class="skip" href="#main" data-astro-cid-hkbrpulz>跳到正文</a><header class="site-header" data-astro-cid-hkbrpulz><div class="container bar wide" data-astro-cid-hkbrpulz><a class="brand" href="/begun-blog/" aria-label="咖飞 首页" data-astro-cid-hkbrpulz><svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"></rect><path d="M8.5 14.5h13v4.5a5.5 5.5 0 0 1-5.5 5.5h-2a5.5 5.5 0 0 1-5.5-5.5zM21.5 16h1.2a2.6 2.6 0 0 1 0 5.2h-1.6M13 11.5c0-1.6 1.6-1.6 1.6-3.4M17.4 11.5c0-1.6 1.6-1.6 1.6-3.4" fill="none" stroke="var(--on-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="19" cy="7.4" r="1.4" fill="var(--on-accent)"></circle></svg><span data-astro-cid-hkbrpulz>咖飞</span></a><nav class="nav" aria-label="主导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>学习路线</a><a href="/begun-blog/gufa/" aria-current="page" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a></nav><div class="tools" data-astro-cid-hkbrpulz><button class="search-btn" type="button" aria-label="搜索文章" data-docsearch="{&quot;appId&quot;:&quot;JUMI1R306J&quot;,&quot;apiKey&quot;:&quot;74333c15f686403d2037832db7f836bd&quot;,&quot;indexName&quot;:&quot;begun&quot;}" data-astro-cid-ac66eqjo><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 1 0 0 13zM20 20l-4.2-4.2"></path></svg><span class="label" data-astro-cid-ac66eqjo>搜索文章、概念…</span><kbd class="kbd" data-astro-cid-ac66eqjo>⌘K</kbd></button><div id="docsearch-root" hidden data-astro-cid-ac66eqjo></div><script type="module" src="/begun-blog/_astro/Search.astro_astro_type_script_index_0_lang.D0jh2onw.js"></script><a class="icon-btn github" href="https://github.com/began-zhao/begun-blog" aria-label="GitHub 仓库" title="GitHub 仓库" data-astro-cid-hkbrpulz><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" data-astro-cid-hkbrpulz><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" data-astro-cid-hkbrpulz></path></svg></a><button class="theme-toggle icon-btn" type="button" aria-label="切换到深色模式" title="切换到深色模式" data-astro-cid-l6lhmie6><svg class="i-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg><svg class="i-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16a4 4 0 1 0 0-8a4 4 0 1 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button><script type="module">var e=document.documentElement,t=matchMedia(`(prefers-color-scheme: dark)`),n=()=>t.matches?`dark`:`light`,r=()=>e.dataset.theme===`light`||e.dataset.theme===`dark`?e.dataset.theme:n();function i(){let e=r()===`dark`?`切换到浅色模式`:`切换到深色模式`;document.querySelectorAll(`.theme-toggle`).forEach(t=>{t.title=e,t.setAttribute(`aria-label`,e)})}function a(){let t=r()===`dark`?`light`:`dark`;try{t===n()?(delete e.dataset.theme,localStorage.removeItem(`theme`)):(e.dataset.theme=t,localStorage.setItem(`theme`,t))}catch{e.dataset.theme=t}i()}document.querySelectorAll(`.theme-toggle`).forEach(e=>e.addEventListener(`click`,a)),t.addEventListener(`change`,i),i();</script></div></div></header><main id="main" data-astro-cid-hkbrpulz><div class="container wide" data-astro-cid-hkbrpulz><div class="read-progress" aria-hidden="true" data-astro-cid-bnohfldf><span data-astro-cid-bnohfldf></span></div><div class="layout has-sidebar has-toc" data-astro-cid-bnohfldf><aside class="sidebar" data-astro-cid-bnohfldf><details class="sidebar-box" open data-astro-cid-bnohfldf><summary data-astro-cid-bnohfldf>直击面试 · 目录</summary><div class="sidebar-scroll" data-astro-cid-bnohfldf><label class="filter" data-astro-cid-73gpui7u><span class="sr-only" data-astro-cid-73gpui7u>筛选本栏目文章</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" data-astro-cid-73gpui7u><path d="M11 17.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 1 0 0 13zM20 20l-4.2-4.2" data-astro-cid-73gpui7u></path></svg><input type="search" placeholder="筛选本栏目" autocomplete="off" data-legacy-filter data-astro-cid-73gpui7u></label><ul class="nav depth-0" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/" data-astro-cid-73gpui7u>烤面筋</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Java-Basics-FAQ/" data-astro-cid-73gpui7u>Java 基础部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Collections-FAQ/" data-astro-cid-73gpui7u>Java 集合部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/JUC-FAQ/" data-astro-cid-73gpui7u>Java 多线程部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/JVM-FAQ/" data-astro-cid-73gpui7u>JVM 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/MySQL-FAQ/" data-astro-cid-73gpui7u>MYSQL 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Redis-FAQ/" aria-current="page" data-astro-cid-73gpui7u>Redis 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Network-FAQ/" data-astro-cid-73gpui7u>计算机网络部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Kafka-FAQ/" data-astro-cid-73gpui7u>Kafka 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/ZooKeeper-FAQ/" data-astro-cid-73gpui7u>Zookeeper 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/RPC-FAQ/" data-astro-cid-73gpui7u>RPC 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/MyBatis-FAQ/" data-astro-cid-73gpui7u>Mybatis 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Spring-FAQ/" data-astro-cid-73gpui7u>Spring 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/SpringBoot-FAQ/" data-astro-cid-73gpui7u>SpringBoot 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Design-Pattern-FAQ/" data-astro-cid-73gpui7u>设计模式部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Tomcat-FAQ/" data-astro-cid-73gpui7u>Tomcat 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Elasticsearch-FAQ/" data-astro-cid-73gpui7u>ElasticSearch 部分</a></li><li class="group" data-astro-cid-73gpui7u><details data-astro-cid-73gpui7u><summary data-astro-cid-73gpui7u><span data-astro-cid-73gpui7u>更多文章</span></summary><ul class="nav depth-1" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/GC-FAQ/" data-astro-cid-73gpui7u>GC 垃圾回收</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Java-Develop-FAQ/" data-astro-cid-73gpui7u>Java 应用开发中的注入攻击</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/networks-interview/" data-astro-cid-73gpui7u>计算机网络面试突击</a></li></ul><script type="module">var e=document.querySelector(`[data-legacy-filter]`),t=e?.closest(`.filter`)?.nextElementSibling,n=document.querySelector(`[data-no-match]`);if(e&&t){let r=[...t.querySelectorAll(`details`)],i=r.map(e=>e.open);e.addEventListener(`input`,()=>{let a=e.value.trim().toLowerCase();if(!a){t.querySelectorAll(`li`).forEach(e=>e.hidden=!1),r.forEach((e,t)=>e.open=i[t]),n&&(n.hidden=!0);return}let o=[...t.querySelectorAll(`li`)].reverse();for(let e of o){let t=e.querySelector(`:scope > details`);if(t){let n=(t.querySelector(`:scope > summary`)?.textContent??``).toLowerCase().includes(a),r=[...t.querySelectorAll(`:scope > ul > li`)].some(e=>!e.hidden);n&&t.querySelectorAll(`li`).forEach(e=>e.hidden=!1),e.hidden=!(n||r),t.open=n||r}else e.hidden=!(e.textContent??``).toLowerCase().includes(a)}n&&(n.hidden=[...t.querySelectorAll(`:scope > li`)].some(e=>!e.hidden))})}</script></details></li></ul><p class="no-match" data-no-match hidden data-astro-cid-73gpui7u>没有匹配的文章</p></div></details></aside><article class="main" data-astro-cid-bnohfldf><header class="head" data-astro-cid-bnohfldf><nav class="crumbs" aria-label="位置" data-astro-cid-bnohfldf><a href="/begun-blog/gufa/" data-astro-cid-bnohfldf>古法编程</a><span class="sep" aria-hidden="true" data-astro-cid-bnohfldf>/</span><a href="/begun-blog/interview/" data-astro-cid-bnohfldf>直击面试</a></nav><h1 data-astro-cid-bnohfldf>Redis 部分</h1><p class="meta" data-astro-cid-bnohfldf><time datetime="2020-11-23T00:00:00.000Z" data-astro-cid-bnohfldf>2020-11-23</time><span data-astro-cid-bnohfldf>约 74 分钟</span></p></header><div class="prose" data-astro-cid-bnohfldf><h2 id="一、redis-基础问题">一、Redis 基础问题<a class="heading-anchor" href="#一、redis-基础问题" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<h3 id="redis是什么">Redis是什么<a class="heading-anchor" href="#redis是什么" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis：<strong>REmote DIctionary Server</strong>(远程字典服务器)。</p>
 <p>Redis 是一个全开源免费（BSD许可）的，内存中的数据结构存储系统，它可以用作<strong>数据库、缓存和消息中间件</strong>，</p>
 <p>和 Memcached 类似，它支持存储的 value 类型相对更多，包括<strong>string(字符串)、list(链表)、set(集合)、zset(sorted set --有序集合)和hash（哈希类型）、bitmap、hyperloglog、GeoHash、streams</strong>。这些数据类型都支持push/pop、add/remove及取交集并集和差集及更丰富的操作，而且这些操作都是原子性的。</p>
@@ -40,7 +39,7 @@
 <li>操作都是<strong>原子性</strong>：所有 Redis 操作是原子的，这保证了如果两个客户端同时访问的Redis服务器将获得更新后的值</li>
 <li>Redis 可以将数据复制到任意数量的从服务器（主从复制，哨兵，高可用）</li>
 </ul>
-<h3 id="为什么要用缓存-为什么使用-redis">为什么要用缓存？为什么使用 Redis？</h3>
+<h3 id="为什么要用缓存-为什么使用-redis">为什么要用缓存？为什么使用 Redis？<a class="heading-anchor" href="#为什么要用缓存-为什么使用-redis" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><strong>提一下现在 Web 应用的现状</strong></p>
 <p>在日常的 Web 应用对数据库的访问中，<strong>读操作的次数远超写操作</strong>，比例大概在 <strong>1:9</strong> 到 <strong>3:7</strong>，所以需要读的可能性是比写的可能大得多的。当我们使用 SQL 语句去数据库进行读写操作时，数据库就会 <strong>去磁盘把对应的数据索引取回来</strong>，这是一个相对较慢的过程。</p>
 <p><strong>使用 Redis or 使用缓存带来的优势</strong></p>
@@ -54,7 +53,7 @@
 <li><strong>业务数据大小如何？</strong> 如果要存储几百兆字节的文件，会给缓存带来很大的压力，这样也没有必要；</li>
 </ul>
 <p>在考虑了这些问题之后，如果觉得有必要使用缓存，那么就使用它！</p>
-<h3 id="用缓存-肯定是因为他快-那-redis-为什么这么快">用缓存，肯定是因为他快，那 Redis 为什么这么快</h3>
+<h3 id="用缓存-肯定是因为他快-那-redis-为什么这么快">用缓存，肯定是因为他快，那 Redis 为什么这么快<a class="heading-anchor" href="#用缓存-肯定是因为他快-那-redis-为什么这么快" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <ul>
 <li>
 <p><strong>纯内存操作</strong>：读取不需要进行磁盘 I/O，所以比传统数据库要快上不少；<em>(但不要有误区说磁盘就一定慢，例如 Kafka 就是使用磁盘顺序读取但仍然较快)</em></p>
@@ -93,7 +92,7 @@
 <ul>
 <li>Redis直接自己构建了VM 机制 ，避免调用系统函数的时候，浪费时间去移动和请求</li>
 </ul>
-<h3 id="redis-属于单线程还是多线程">Redis 属于单线程还是多线程？</h3>
+<h3 id="redis-属于单线程还是多线程">Redis 属于单线程还是多线程？<a class="heading-anchor" href="#redis-属于单线程还是多线程" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <blockquote>
 <p>这道题其实就在考察 Redis 的线程模型（这几乎是 Redis 必问的问题之一）。</p>
 </blockquote>
@@ -116,10 +115,10 @@
 <blockquote>
 <p>很多同学对单线程有些疑问，简单的解释一下 redis 单线程的意思，redis 服务端虽说是单线程，但是可以同时 持有很多connection，每个connection 都可以同时发请求，只不过在 redis 服务端，一个一个的处理每个connection 发过来的request， 通俗点说就是，很多请求都能发过来，（其实是存在每个connection socket 内核缓冲区），一个一个处理。</p>
 </blockquote>
-<h3 id="为什么早期版本的-redis-选择单线程">为什么早期版本的 Redis 选择单线程？</h3>
+<h3 id="为什么早期版本的-redis-选择单线程">为什么早期版本的 Redis 选择单线程？<a class="heading-anchor" href="#为什么早期版本的-redis-选择单线程" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>我们首先要明白，上边的种种分析，都是为了营造一个 Redis 很快的氛围！官方FAQ表示，因为Redis是基于内存的操作，CPU不是Redis的瓶颈，Redis的瓶颈最有可能是机器内存的大小或者网络带宽。既然单线程容易实现，而且CPU不会成为瓶颈，那就顺理成章地采用单线程的方案了（毕竟采用多线程会有很多麻烦！）。</p>
 <p>看到这里，你可能会气哭！本以为会有什么重大的技术要点才使得Redis使用单线程就可以这么快，没想到就是一句官方看似糊弄我们的回答！但是，我们已经可以很清楚的解释了为什么Redis这么快，并且正是由于在单线程模式的情况下已经很快了，就没有必要在使用多线程了！</p>
-<h4 id="简单总结一下">简单总结一下</h4>
+<h4 id="简单总结一下">简单总结一下<a class="heading-anchor" href="#简单总结一下" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <ol>
 <li>使用单线程模型能带来更好的可维护性，方便开发和调试；</li>
 <li>使用单线程模型也能并发的处理客户端的请求；</li>
@@ -128,14 +127,14 @@
 <p>这里我们一直在强调的单线程，只是在处理我们的网络请求的时候只有一个线程来处理，一个正式的 Redis Server 运行的时候肯定是不止一个线程的，这里需要大家明确的注意一下！例如 Redis 进行持久化的时候会以子进程或者子线程的方式执行；</p>
 <p>Redis 选择使用单线程模型处理客户端的请求主要还是因为 CPU 不是 Redis 服务器的瓶颈，所以使用多线程模型带来的性能提升并不能抵消它带来的开发成本和维护成本，系统的性能瓶颈也主要在网络 I/O 操作上；而 Redis 引入多线程操作也是出于性能上的考虑，对于一些大键值对的删除操作，通过多线程非阻塞地释放内存空间也能减少对 Redis 主线程阻塞的时间，提高执行的效率。</p>
 <p>推荐阅读：<a href="https://draveness.me/whys-the-design-redis-single-thread/">https://draveness.me/whys-the-design-redis-single-thread/</a></p>
-<h3 id="redis-和-memcached-的区别">Redis 和 Memcached 的区别</h3>
+<h3 id="redis-和-memcached-的区别">Redis 和 Memcached 的区别<a class="heading-anchor" href="#redis-和-memcached-的区别" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <ol>
 <li>存储方式上：memcache 会把数据全部存在内存之中，断电后会挂掉，数据不能超过内存大小。redis 有部分数据存在硬盘上，这样能保证数据的持久性。</li>
 <li>数据支持类型上：memcache 对数据类型的支持简单，只支持简单的 key-value，而 redis 支持五种数据类型。</li>
 <li>使用底层模型不同：它们之间底层实现方式以及与客户端之间通信的应用协议不一样。redis 直接自己构建了 VM 机制，因为一般的系统调用系统函数的话，会浪费一定的时间去移动和请求。</li>
 <li>value 的大小：redis 可以达到 512M，而 memcache 只有 1M。</li>
 </ol>
-<h3 id="最后总结下-redis-优缺点">最后总结下 Redis 优缺点</h3>
+<h3 id="最后总结下-redis-优缺点">最后总结下 Redis 优缺点<a class="heading-anchor" href="#最后总结下-redis-优缺点" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>优点</p>
 <ul>
 <li><strong>读写性能优异</strong>， Redis能读的速度是 <code>110000</code> 次/s，写的速度是 <code>81000</code> 次/s。</li>
@@ -151,12 +150,12 @@
 <li>主机宕机，宕机前有部分数据未能及时同步到从机，切换 IP 后还会引入数据不一致的问题，降低了 <strong>系统的可用性</strong>。</li>
 <li><strong>Redis 较难支持在线扩容</strong>，在集群容量达到上限时在线扩容会变得很复杂。为避免这一问题，运维人员在系统上线时必须确保有足够的空间，这对资源造成了很大的浪费。</li>
 </ul>
-<h3 id="key-最大是多少-单个实例最多支持多少个key">key 最大是多少 ，单个实例最多支持多少个key</h3>
+<h3 id="key-最大是多少-单个实例最多支持多少个key">key 最大是多少 ，单个实例最多支持多少个key<a class="heading-anchor" href="#key-最大是多少-单个实例最多支持多少个key" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>一个 key 或是 value 大小最大是 512M</p>
 <p>一个单实例的redis最多能支持 $2^{32}$ 个键，差不多就是 2.5 亿个，每个 key 中的值也是可以存 $2^{32}$  行数据，所以服务器的内存才是我们所担心的。</p>
 <hr>
-<h2 id="二、redis-数据结构问题">二、Redis 数据结构问题</h2>
-<h3 id="redis-都支持哪些数据类型">Redis 都支持哪些数据类型</h3>
+<h2 id="二、redis-数据结构问题">二、Redis 数据结构问题<a class="heading-anchor" href="#二、redis-数据结构问题" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<h3 id="redis-都支持哪些数据类型">Redis 都支持哪些数据类型<a class="heading-anchor" href="#redis-都支持哪些数据类型" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>首先在 Redis 内部会使用一个 <strong>RedisObject</strong> 对象来表示所有的 <code>key</code> 和 <code>value</code>：</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wmyskxz/img/img/%E5%A6%88%E5%A6%88%E5%86%8D%E4%B9%9F%E4%B8%8D%E6%8B%85%E5%BF%83%E6%88%91%E9%9D%A2%E8%AF%95%E8%A2%ABRedis%E9%97%AE%E5%BE%97%E8%84%B8%E9%83%BD%E7%BB%BF%E4%BA%86/7896890-16511ec4f7f30569.png" alt="" referrerpolicy="no-referrer"></p>
 <p>Redis 提供了五种基本数据类型，String、Hash、List、Set、Zset(sorted set：有序集合)</p>
@@ -181,13 +180,13 @@
 <p>Redis底层的数据结构包括：<strong>简单动态数组SDS、链表、字典、跳跃链表、整数集合、压缩列表、对象。</strong></p>
 <p>Redis 为了平衡空间和时间效率，针对 value 的具体类型在底层会采用不同的数据结构来实现，其中哈希表和压缩列表是复用比较多的数据结构，如下图展示了对外数据类型和底层数据结构之间的映射关系：</p>
 <p><img src="https://tva1.sinaimg.cn/large/007S8ZIlly1ge0k8do3s3j30im0el7aa.jpg" alt="" referrerpolicy="no-referrer"></p>
-<h3 id="那你能说说这些数据类型的使用指令吗">那你能说说这些数据类型的使用指令吗？</h3>
+<h3 id="那你能说说这些数据类型的使用指令吗">那你能说说这些数据类型的使用指令吗？<a class="heading-anchor" href="#那你能说说这些数据类型的使用指令吗" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>String：就是基本的 SET、GET、MSET、MGET、INCR、DECR</p>
 <p>List：LPUSH、RPUSH、LRANGE、LINDEX</p>
 <p>Hash：HSET、HMSET、HSETNX、HKEYS、HVALS</p>
 <p>Set：SADD、SCARD、SDIFF、SREM</p>
 <p>SortSet：ZADD、ZCARD、ZCOUNT、ZRANGE</p>
-<h3 id="string-是如何实现的">String 是如何实现的</h3>
+<h3 id="string-是如何实现的">String 是如何实现的<a class="heading-anchor" href="#string-是如何实现的" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis 是用 C 语言开发完成的，但在 Redis 字符串中，并没有使用 C 语言中的字符串，而是用一种称为 <strong>SDS</strong>（Simple Dynamic String）的结构体来保存字符串。</p>
 <p><img src="https://tva1.sinaimg.cn/large/007S8ZIlly1gjno8bake1j30rk06dwei.jpg" alt="" referrerpolicy="no-referrer"></p>
 <p><img src="https://tva1.sinaimg.cn/large/007S8ZIlly1gjno8fzv2ej30d207r3yr.jpg" alt="img" referrerpolicy="no-referrer"></p>
@@ -195,7 +194,7 @@
 <p>String 类型是二进制安全的。意思是 Redis 的 String 可以包含任何数据。比如 jpg 图片或者序列化的对象 。</p>
 <p>Redis 的字符串是动态字符串，是可以修改的字符串，<strong>内部结构实现上类似于 Java 的 ArrayList</strong>，采用预分配冗余空间的方式来减少内存的频繁分配，内部为当前字符串实际分配的空间 capacity 一般要高于实际字符串长度 len。当字符串长度小于 1M 时，扩容都是加倍现有的空间，如果超过 1M，扩容时一次只会多扩 1M 的空间。需要注意的是<strong>字符串最大长度为 512M</strong></p>
 <p><img src="http://ww1.sinaimg.cn/large/9b9f09a9ly1g9ypoobef5j20fw04pq2p.jpg" alt="" referrerpolicy="no-referrer"></p>
-<h3 id="redis-的-sds-和-c-中字符串相比有什么优势">Redis 的 SDS 和 C 中字符串相比有什么优势？</h3>
+<h3 id="redis-的-sds-和-c-中字符串相比有什么优势">Redis 的 SDS 和 C 中字符串相比有什么优势？<a class="heading-anchor" href="#redis-的-sds-和-c-中字符串相比有什么优势" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>C 语言使用了一个长度为 <code>N+1</code> 的字符数组来表示长度为 <code>N</code> 的字符串，并且字符数组最后一个元素总是 <code>\0</code>，这种简单的字符串表示方式 <strong>不符合 Redis 对字符串在安全性、效率以及功能方面的要求</strong>。</p>
 <p>再来说 C 语言字符串的问题</p>
 <p>这样简单的数据结构可能会造成以下一些问题：</p>
@@ -212,7 +211,7 @@
 <li><strong>有效降低内存分配次数</strong>：C 字符串在涉及增加或者清除操作时会改变底层数组的大小造成重新分配，SDS 使用了 <strong>空间预分配</strong> 和 <strong>惰性空间释放</strong> 机制，简单理解就是每次在扩展时是成倍的多分配的，在缩容是也是先留着并不正式归还给 OS；</li>
 <li><strong>二进制安全</strong>：C 语言字符串只能保存 <code>ascii</code> 码，对于图片、音频等信息无法保存，SDS 是二进制安全的，写入什么读取就是什么，不做任何过滤和限制；</li>
 </ol>
-<h3 id="redis的字符串实现-如何保证二进制安全">Redis的字符串实现，如何保证二进制安全</h3>
+<h3 id="redis的字符串实现-如何保证二进制安全">Redis的字符串实现，如何保证二进制安全<a class="heading-anchor" href="#redis的字符串实现-如何保证二进制安全" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>二进制安全的定义</p>
 <ol>
 <li>非二进制安全：c 中的 strlen 函数，因为它依赖于特殊的字符 ’\0’ 来判断字符串是否结束，所以对于字符串 str = "1234\0123" 来说，strlen(str)=4。</li>
@@ -220,11 +219,11 @@
 </ol>
 <p>二进制安全是一种主要用于字符串操作函数相关的计算机编程术语。其描述的是：<strong>将输入作为原始的、无任何特殊格式意义的数据流。对于每个字符都公平对待，不特殊处理某一个字符</strong>。</p>
 <blockquote>
-<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">struct</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> sdshdr{</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        int</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> len;</span><span style="color:#6A737D;--shiki-dark:#6A737D">//buf数组中已经使用的字节的数量，也就是SDS字符串长度</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        int</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  free;</span><span style="color:#6A737D;--shiki-dark:#6A737D">//buf数组中未使用的字节的数量</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        char</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> buf</span><span style="color:#D73A49;--shiki-dark:#F97583">[]</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span><span style="color:#6A737D;--shiki-dark:#6A737D">//字节数组，字符串就保存在这里面</span></span>
-<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+<pre class="astro-code astro-code-themes ink-light ink-dark" style="background-color:#f6f4ef;--shiki-dark-bg:#1b1918;color:#2b2926;--shiki-dark:#e4dfd8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">struct</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> sdshdr</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">{</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">        int</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> len</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">//buf数组中已经使用的字节的数量，也就是SDS字符串长度</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">        int</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">  free</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">//buf数组中未使用的字节的数量</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">        char</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> buf</span><span style="color:#B3321B;--shiki-dark:#F08A6F">[]</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">//字节数组，字符串就保存在这里面</span></span>
+<span class="line"><span style="color:#5C5852;--shiki-dark:#B0AAA1">};</span></span></code></pre>
 <p>redis 通过定义上述结构体的方式，扩展了C语言底层字符串的缺点，字符串长度的获取时间复杂度从原来的 $O(N)$ 变成了 $O(1)$，另一方面也可以通过free的动态改变来减少内存的分配。需要强调一点的是buf数组不是存储的字符，而是二进制数组，因为C语言字符串中间是不能出现空字符的，而二进制数据中间很有可能会有空字符，所以C语言是二进制不安全的，而redis又是二进制安全。为了存储多种类型的数据，redis就直接把所有数据当作二进制来存储，这样就可以存储媒体文件和字符串，所以SDS虽然叫简单动态字符串，但是它可不只是用来保存字符串。SDS在Redis中是实现字符串对象的工具。当你对该字符串取值时是通过len属性判断实际内容的长度，然后取的值。拼接字符串时是追加到free空间中的。</p>
 <p><strong>简单总结：</strong> 二进制安全的意思就是，只关心二进制化的字符串，不关心具体格式，只会严格的按照二进制的数据存取，不会妄图以某种特殊格式解析数据。</p>
 <p>Redis的简单动态字符串SDS对比C语言的字符串char*，有以下特性：</p>
@@ -234,7 +233,7 @@
 </ul>
 <p>SDS通过判断当前字符串空余的长度与需要追加的字符串长度，如果空余长度大于等于需要追加的字符串长度，那么直接追加即可，这样就减少了重新分配内存操作；否则，先用sdsMakeRoomFor函数对SDS进行扩展，按照一定的机制来决定扩展的内存大小，然后再执行追加操作，扩展后多余的空间不释放，方便下次再次追加字符串，这样做的代价就是浪费了一些内存，但是在Redis字符串追加操作很频繁的情况下，这种机制能很高效的完成追加字符串的操作。</p>
 </blockquote>
-<h3 id="说说-list">说说 List</h3>
+<h3 id="说说-list">说说 List<a class="heading-anchor" href="#说说-list" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis 列表是简单的字符串列表，按照插入顺序排序。你可以添加一个元素到列表的头部（左边）或者尾部（右边）。</p>
 <p><strong>Redis 的列表相当于 Java 语言里面的 LinkedList，注意它是链表而不是数组</strong>。这意味着 list 的插入和删除操作非常快，时间复杂度为 O(1)，但是索引定位很慢，时间复杂度为 O(n)。</p>
 <p><strong>Redis 的列表结构常用来做异步队列使用</strong>。将需要延后处理的任务结构体序列化成字符串塞进 Redis 的列表，另一个线程从这个列表中轮询数据进行处理。</p>
@@ -251,7 +250,7 @@
 <li>ziplist 包含的节点超过 server.list_max_ziplist_entries （默认值为 512 ）。</li>
 </ul>
 <p>注意：这两个条件是可以修改的，在 redis.conf 中：</p>
-<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>list-max-ziplist-value 64 </span></span>
+<pre class="astro-code astro-code-themes ink-light ink-dark" style="background-color:#f6f4ef;--shiki-dark-bg:#1b1918;color:#2b2926;--shiki-dark:#e4dfd8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>list-max-ziplist-value 64 </span></span>
 <span class="line"><span>list-max-ziplist-entries 512 </span></span></code></pre>
 <h5 id="双向链表linkedlist"><strong>双向链表linkedlist</strong></h5>
 <p>当链表entry数据超过512、或单个value 长度超过64，底层就会转化成linkedlist编码；
@@ -261,7 +260,7 @@ linkedlist比较简单，我们重点来分析ziplist。</p>
 <h5 id="压缩列表ziplist">压缩列表ziplist</h5>
 <p>压缩列表 ziplist 是为 Redis 节约内存而开发的。</p>
 <p>Redis官方对于ziplist的定义是（出自ziplist.c的文件头部注释）：</p>
-<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/* The ziplist is a specially encoded dually linked list that is designed</span></span>
+<pre class="astro-code astro-code-themes ink-light ink-dark" style="background-color:#f6f4ef;--shiki-dark-bg:#1b1918;color:#2b2926;--shiki-dark:#e4dfd8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>/* The ziplist is a specially encoded dually linked list that is designed</span></span>
 <span class="line"><span> * to be very memory efficient. It stores both strings and integer values,</span></span>
 <span class="line"><span> * where integers are encoded as actual integers instead of a series of</span></span>
 <span class="line"><span> * characters. It allows push and pop operations on either side of the list</span></span>
@@ -282,16 +281,16 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 每一个quicklistNode 包含 一个ziplist，*zp 压缩链表里存储键值。
 所以quicklist是对ziplist进行一次封装，使用小块的ziplist来既保证了少使用内存，也保证了性能。</p>
 </blockquote>
-<h3 id="字典hash是如何实现的-rehash-了解吗">字典Hash是如何实现的？Rehash 了解吗？</h3>
+<h3 id="字典hash是如何实现的-rehash-了解吗">字典Hash是如何实现的？Rehash 了解吗？<a class="heading-anchor" href="#字典hash是如何实现的-rehash-了解吗" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><strong>Redis</strong> 中的字典相当于 Java 中的 <strong>HashMap</strong>，内部实现也差不多类似，都是通过 <strong>“数组 + 链表”</strong> 的 <strong>链地址法</strong> 来解决部分哈希冲突，同时这样的结构也吸收了两种不同数据结构的优点。</p>
 <p>字典结构内部包含 <strong>两个 hashtable</strong>，通常情况下只有一个 <code>hashtable</code> 有值，但是在字典扩容缩容时，需要分配新的 <code>hashtable</code>，然后进行 <strong>渐进式搬迁</strong> <em>(rehash)</em>，这时候两个 <code>hashtable</code> 分别存储旧的和新的 <code>hashtable</code>，待搬迁结束后，旧的将被删除，新的 <code>hashtable</code> 取而代之。</p>
 <p><strong>扩缩容的条件</strong></p>
 <p>正常情况下，当 hash 表中 <strong>元素的个数等于第一维数组（第一个hashtable）的长度时</strong>，就会开始扩容，扩容的新数组是 <strong>原数组大小的 2 倍</strong>。不过如果 Redis 正在做 <code>bgsave(持久化命令)</code>，为了减少内存过多分离，Redis 尽量不去扩容，但是如果 hash 表非常满了，<strong>达到了第一维数组长度的 5 倍了</strong>，这个时候就会 <strong>强制扩容</strong>。</p>
 <p>当 hash 表因为元素逐渐被删除变得越来越稀疏时，Redis 会对 hash 表进行缩容来减少 hash 表的第一维数组空间占用。所用的条件是 <strong>元素个数低于数组长度的 10%</strong>，缩容不会考虑 Redis 是否在做 <code>bgsave</code></p>
-<h3 id="说说-zset-吧">说说 Zset 吧</h3>
+<h3 id="说说-zset-吧">说说 Zset 吧<a class="heading-anchor" href="#说说-zset-吧" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><strong>它类似于 Java 的 SortedSet 和 HashMap 的结合体</strong>，一方面它是一个 set，保证了内部 value 的唯一性，另一方面它可以给每个 value 赋予一个 score，代表这个 value 的排序权重。它的内部实现用的是一种叫做「跳跃列表」的数据结构。</p>
 <p>Redis 正是通过 score 来为集合中的成员进行从小到大的排序。Zset 的成员是唯一的，但 score 却可以重复。</p>
-<h3 id="跳跃表是如何实现的-原理">跳跃表是如何实现的？原理？</h3>
+<h3 id="跳跃表是如何实现的-原理">跳跃表是如何实现的？原理？<a class="heading-anchor" href="#跳跃表是如何实现的-原理" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><img src="https://redisbook.readthedocs.io/en/latest/_images/skiplist.png" alt="" referrerpolicy="no-referrer"></p>
 <p>从图中可以看到， 跳跃表主要由以下部分构成：</p>
 <ul>
@@ -300,14 +299,14 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>层：保存着指向其他元素的指针。高层的指针越过的元素数量大于等于低层的指针，为了提高查找的效率，程序总是从高层先开始访问，然后随着元素值范围的缩小，慢慢降低层次。</li>
 <li>表尾：全部由 <code>NULL</code> 组成，表示跳跃表的末尾。</li>
 </ul>
-<h3 id="除了5种基本数据类型-还知道其他数据结构不">除了5种基本数据类型，还知道其他数据结构不</h3>
-<h4 id="bitmaps-位图">Bitmaps（位图）</h4>
+<h3 id="除了5种基本数据类型-还知道其他数据结构不">除了5种基本数据类型，还知道其他数据结构不<a class="heading-anchor" href="#除了5种基本数据类型-还知道其他数据结构不" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
+<h4 id="bitmaps-位图">Bitmaps（位图）<a class="heading-anchor" href="#bitmaps-位图" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>位图不是实际的数据类型，而是在 String 类型上定义的一组面向位的操作。可以看作是 byte 数组。我们可以使用普通的 get/set 直接获取和设置整个位图的内容，也可以使用位图操作 getbit/setbit 等将 byte 数组看成「位数组」来处理。</p>
 <p>一般用于：各种实时分析；存储与对象 ID 相关的布尔信息</p>
-<h4 id="hyperloglog">HyperLogLog</h4>
+<h4 id="hyperloglog">HyperLogLog<a class="heading-anchor" href="#hyperloglog" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>HyperLogLog是一种概率数据结构，用于对唯一事物进行计数（从技术上讲，这是指估计集合的基数）</p>
 <p><a href="https://www.wmyskxz.com/2020/03/02/reids-4-shen-qi-de-hyperloglog-jie-jue-tong-ji-wen-ti/">https://www.wmyskxz.com/2020/03/02/reids-4-shen-qi-de-hyperloglog-jie-jue-tong-ji-wen-ti/</a></p>
-<h3 id="这些都会-那你能说说-redis-使用场景不-你们项目中是怎么用的">这些都会，那你能说说 Redis 使用场景不，你们项目中是怎么用的</h3>
+<h3 id="这些都会-那你能说说-redis-使用场景不-你们项目中是怎么用的">这些都会，那你能说说 Redis 使用场景不，你们项目中是怎么用的<a class="heading-anchor" href="#这些都会-那你能说说-redis-使用场景不-你们项目中是怎么用的" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>在 Redis 中，常用的 5 种数据结构和应用场景如下：</p>
 <ul>
 <li>
@@ -362,8 +361,8 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 </ul>
 <p>集群模式下，在应用不多的情况下一般使用容器自带的session复制功能就能满足，当应用增多相对复杂的系统中，一般都会搭建以Redis等内存数据库为中心的session服务，session不再由容器管理，而是由session服务及内存数据库管理。</p>
 <hr>
-<h2 id="三、redis持久化问题">三、Redis持久化问题</h2>
-<h3 id="你对-redis-的持久化机制了解吗-能讲一下吗">你对 Redis 的持久化机制了解吗？能讲一下吗？</h3>
+<h2 id="三、redis持久化问题">三、Redis持久化问题<a class="heading-anchor" href="#三、redis持久化问题" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<h3 id="你对-redis-的持久化机制了解吗-能讲一下吗">你对 Redis 的持久化机制了解吗？能讲一下吗？<a class="heading-anchor" href="#你对-redis-的持久化机制了解吗-能讲一下吗" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <blockquote>
 <p>或者不会这么直白的问，而是问 Redis 是如何实现数据不丢失的?</p>
 </blockquote>
@@ -371,7 +370,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <blockquote>
 <p>回答思路：先说明 Redis 有几种持久化的方式，然后分析 AOF 和 RDB 的原理以及存在的问题，最后分析一下 Redis 4.0 版本之后的持久化机制。</p>
 </blockquote>
-<h3 id="解释一下持久化发生了什么">解释一下持久化发生了什么</h3>
+<h3 id="解释一下持久化发生了什么">解释一下持久化发生了什么<a class="heading-anchor" href="#解释一下持久化发生了什么" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>我们来稍微考虑一下 <strong>Redis</strong> 作为一个 <strong>“内存数据库”</strong> 要做的关于持久化的事情。通常来说，从客户端发起请求开始，到服务器真实地写入磁盘，需要发生如下几件事情：</p>
 <p><img src="https://tva1.sinaimg.cn/large/e6c9d24ely1h399cx05ogj21rn0u0q67.jpg" alt="" referrerpolicy="no-referrer"></p>
 <p><strong>详细版</strong> 的文字描述大概就是下面这样：</p>
@@ -382,13 +381,13 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>操作系统将 <strong>写缓冲区</strong> 传输到 <strong>磁盘控制器</strong> <em>(数据在磁盘缓存中)</em></li>
 <li>操作系统的磁盘控制器将数据 <strong>写入实际的物理媒介</strong> 中 <em>(数据在磁盘中)</em></li>
 </ol>
-<h3 id="redis-持久化的方式有哪写">Redis 持久化的方式有哪写</h3>
+<h3 id="redis-持久化的方式有哪写">Redis 持久化的方式有哪写<a class="heading-anchor" href="#redis-持久化的方式有哪写" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis有两种持久化的方式：快照（RDB文件）和追加式文件（AOF文件)</p>
 <blockquote>
 <p>RDB：在不同的时间点将 redis 的数据生成的快照同步到磁盘等介质上，内存到硬盘的快照，定期更新。缺点:耗时，耗性能(fork+io 操作)，易丢失数据。</p>
 <p>AOF：将redis所执行过的所有指令都记录下来，在下次redis重启时，只需要执行指令就可以了，写日志。缺点:体积大，恢复速度慢。</p>
 </blockquote>
-<h4 id="rdb-redis-database">RDB（Redis DataBase）</h4>
+<h4 id="rdb-redis-database">RDB（Redis DataBase）<a class="heading-anchor" href="#rdb-redis-database" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p><strong>在指定的时间间隔内将内存中的数据集快照写入磁盘</strong>，也就是行话讲的 Snapshot 快照，它恢复时是将快照文件直接读到内存里。</p>
 <p>Redis会单独创建（fork）一个子进程来进行持久化，会先将数据写入到一个临时文件中，待持久化过程都结束了，再用这个临时文件替换上次持久化好的文件。整个过程中，主进程是不进行任何 IO 操作的，这就确保了极高的性能，如果需要进行大规模数据的恢复，且对于数据恢复的完整性不是非常敏感，那 RDB 方式要比 AOF 方式更加的高效。RDB的缺点是最后一次持久化后的数据可能丢失。</p>
 <blockquote>
@@ -400,19 +399,19 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p>你可以对 Redis 进行设置， 让它在“ N 秒内数据集至少有 M 个改动”这一条件被满足时， 自动保存一次数据集。</p>
 <p>你也可以通过调用 <a href="http://redisdoc.com/server/save.html#save">SAVE</a> 或者 <a href="http://redisdoc.com/server/bgsave.html#bgsave">BGSAVE</a> ， 手动让 Redis 进行数据集保存操作。</p>
 <p>比如说， 以下设置会让 Redis 在满足“ 60 秒内有至少有 1000 个键被改动”这一条件时， 自动保存一次数据集：</p>
-<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">save</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 60</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1000</span></span></code></pre>
-<h3 id="rdb-做快照时会阻塞线程吗">RDB 做快照时会阻塞线程吗？</h3>
+<pre class="astro-code astro-code-themes ink-light ink-dark" style="background-color:#f6f4ef;--shiki-dark-bg:#1b1918;color:#2b2926;--shiki-dark:#e4dfd8; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#1F4E79;--shiki-dark:#8FB8DE">save</span><span style="color:#8A5A00;--shiki-dark:#E0B36A"> 60</span><span style="color:#8A5A00;--shiki-dark:#E0B36A"> 1000</span></span></code></pre>
+<h3 id="rdb-做快照时会阻塞线程吗">RDB 做快照时会阻塞线程吗？<a class="heading-anchor" href="#rdb-做快照时会阻塞线程吗" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>因为 Redis 的单线程模型决定了它所有操作都要尽量避免阻塞主线程，所以对于 RDB 快照也不例外，这关系到是否会降低 Redis 的性能。</p>
 <p>为了解决这个问题，Redis 提供了两个命令来生成 RDB 快照文件，分别是 save 和 bgsave。save 命令在主线程中执行，会导致阻塞。而 bgsave 命令则会创建一个子进程，用于写入 RDB 文件的操作，避免了对主线程的阻塞，这也是 Redis RDB 的默认配置。</p>
-<h3 id="rdb-做快照的时候数据能修改吗">RDB 做快照的时候数据能修改吗？</h3>
+<h3 id="rdb-做快照的时候数据能修改吗">RDB 做快照的时候数据能修改吗？<a class="heading-anchor" href="#rdb-做快照的时候数据能修改吗" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>它利用了 bgsave 的子进程，具体操作如下：</p>
 <p>如果主线程执行读操作，则主线程和 bgsave 子进程互相不影响；</p>
 <p>如果主线程执行写操作，则被修改的数据会复制一份副本，然后 bgsave 子进程会把该副本数据写入 RDB 文件，在这个过程中，主线程仍然可以直接修改原来的数据。</p>
 <p><img src="https://tva1.sinaimg.cn/large/008i3skNly1gv8w2ru8pjj60my08njrv02.jpg" alt="" referrerpolicy="no-referrer"></p>
-<h4 id="aof-append-only-file">AOF（Append Only File）</h4>
+<h4 id="aof-append-only-file">AOF（Append Only File）<a class="heading-anchor" href="#aof-append-only-file" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>以日志的形式来记录每个写操作，将 Redis 执行过的所有写指令记录下来(读操作不记录)，只许追加文件但不可以改写文件，redis 启动之初会读取该文件重新构建数据，也就是「重放」。换言之，redis 重启的话就根据日志文件的内容将写指令从前到后执行一次以完成数据的恢复工作。</p>
 <p>AOF 默认保存的是 **appendonly.aof ** 文件</p>
-<h3 id="aof-日志是如何实现的">AOF 日志是如何实现的？</h3>
+<h3 id="aof-日志是如何实现的">AOF 日志是如何实现的？<a class="heading-anchor" href="#aof-日志是如何实现的" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>通常情况下，关系型数据库（如 MySQL）的日志都是“写前日志”（Write Ahead Log, WAL），也就是说，在实际写数据之前，先把修改的数据记到日志文件中，以便当出现故障时进行恢复，比如 MySQL 的 redo log（重做日志），记录的就是修改后的数据。</p>
 <p>而 AOF 里记录的是 Redis 收到的每一条命令，这些命令是以文本形式保存的，不同的是，Redis 的 AOF 日志的记录顺序与传统关系型数据库正好相反，它是写后日志，“写后”是指 Redis 要先执行命令，把数据写入内存，然后再记录日志到文件。</p>
 <p><img src="https://tva1.sinaimg.cn/large/008i3skNly1gv8w2zoad0j60cj063wem02.jpg" alt="" referrerpolicy="no-referrer"></p>
@@ -437,7 +436,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p>可能阻塞其他操作： 虽然 AOF 是写后日志，避免阻塞当前命令的执行，但因为 AOF 日志也是在主线程中执行，所以当 Redis 把日志文件写入磁盘的时候，还是会阻塞后续的操作无法执行。</p>
 </li>
 </ul>
-<h3 id="rdb-和-aof-各自有什么优缺点">RDB 和 AOF 各自有什么优缺点？</h3>
+<h3 id="rdb-和-aof-各自有什么优缺点">RDB 和 AOF 各自有什么优缺点？<a class="heading-anchor" href="#rdb-和-aof-各自有什么优缺点" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><strong>RDB | 优点</strong></p>
 <ol>
 <li>只有一个文件 <code>dump.rdb</code>，<strong>方便持久化</strong>。</li>
@@ -460,14 +459,14 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>AOF 文件比 RDB <strong>文件大</strong>，且 <strong>恢复速度慢</strong>。</li>
 <li><strong>数据集大</strong> 的时候，比 rdb <strong>启动效率低</strong>。</li>
 </ol>
-<h3 id="aof-如果文件越来愈大-怎么办">aof 如果文件越来愈大 怎么办？</h3>
+<h3 id="aof-如果文件越来愈大-怎么办">aof 如果文件越来愈大 怎么办？<a class="heading-anchor" href="#aof-如果文件越来愈大-怎么办" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><strong>rewrite（AOF 重写）</strong></p>
 <ul>
 <li>是什么：AOF采用文件追加方式，文件会越来越大为避免出现此种情况，新增了重写机制，当 AOF 文件的大小超过所设定的阈值时，Redis就会启动 AOF 文件的内容压缩，只保留可以恢复数据的最小指令集，可以使用命令<code>bgrewriteaof</code>，这个操作相当于对AOF文件“瘦身”。</li>
 <li>重写原理：AOF 文件持续增长而过大时，会 fork 出一条新进程来将文件重写(也是先写临时文件最后再rename)，遍历新进程的内存中数据，每条记录有一条的 Set 语句。重写 aof 文件的操作，并没有读取旧的aof文件，而是将整个内存中的数据库内容用命令的方式重写了一个新的 aof 文件，这点和快照有点类似</li>
 <li>触发机制：Redis 会记录上次重写时的 AOF 大小，默认配置是当 AOF 文件大小是上次 rewrite 后大小的一倍且文件大于64M 时触发</li>
 </ul>
-<h3 id="fork耗时问题定位">fork耗时问题定位</h3>
+<h3 id="fork耗时问题定位">fork耗时问题定位<a class="heading-anchor" href="#fork耗时问题定位" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><strong>Fork操作</strong></p>
 <p>当Redis做RDB或AOF重写时，一个必不可少的操作就是执行fork操作创建子进程，对于大多数操作系统来说fork是个重量级操作</p>
 <p>虽然fork创建的子进程不需要拷贝父进程的物理内存空间，但是会复制父进程的空间内存页表。例如对于10GB的Redis进程，需要复制大约20MB的内存页表，因此fork 操作耗时跟进程总内存量息息相关，如果使用虚拟化技术，特别是Xen虚拟 机，fork操作会更耗时</p>
@@ -490,7 +489,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>合理配置 Linux 内存分配策略, 避免物理内存不足导致 fork 失败, 具体细节见12.1节 “Linux 配置优化”</li>
 <li>降低 fork 操作的频率, 如适度放宽 AOF 自动触发时机, 避免不必要的全量复制等</li>
 </ul>
-<h3 id="两种持久化方式如何选择">两种持久化方式如何选择？</h3>
+<h3 id="两种持久化方式如何选择">两种持久化方式如何选择？<a class="heading-anchor" href="#两种持久化方式如何选择" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <ul>
 <li>RDB 持久化方式能够在指定的时间间隔能对你的数据进行快照存储</li>
 <li>AOF 持久化方式记录每次对服务器写的操作,当服务器重启的时候会重新执行这些命令来恢复原始的数据，AOF命令以 redis 协议追加保存每次写的操作到文件末尾。Redis还能对AOF文件进行后台重写（<strong>bgrewriteaof</strong>）,使得 AOF 文件的体积不至于过大</li>
@@ -504,15 +503,15 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 </ul>
 <p>Redis4.0 之后有了混合持久化的功能，将 bgsave 的全量 和 aof 的增量做了融合处理，这样既保证了恢复的效率又兼顾了数据的安全性。bgsave 的 原理，fork 和 cow, fork 是指 redis 通过创建子进程来进行 bgsave 操作，cow 指的是 copy on write，子进程创建后，父子进程共享数据段，父进程继续提供读写服务，写脏的页面数据 会逐渐和子进程分离开来。</p>
 <hr>
-<h2 id="四、redis事务问题">四、Redis事务问题</h2>
-<h3 id="redis事务的概念">Redis事务的概念？</h3>
+<h2 id="四、redis事务问题">四、Redis事务问题<a class="heading-anchor" href="#四、redis事务问题" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<h3 id="redis事务的概念">Redis事务的概念？<a class="heading-anchor" href="#redis事务的概念" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis 事务的本质是通过MULTI、EXEC、WATCH等一组命令的集合。事务支持一次执行多个命令，一个事务中所有命令都会被序列化。在事务执行过程，会按照顺序串行化执行队列中的命令，其他客户端提交的命令请求不会插入到事务执行命令序列中。</p>
 <p>总结说：redis事务就是一次性、顺序性、排他性的执行一个队列中的一系列命令。</p>
 <p><a href="http://redisdoc.com/transaction/multi.html#multi">MULTI</a> 命令用于开启一个事务，它总是返回 OK 。</p>
 <p><a href="http://redisdoc.com/transaction/multi.html#multi">MULTI</a> 执行之后， 客户端可以继续向服务器发送任意多条命令， 这些命令不会立即被执行， 而是被放到一个队列中， 当 <a href="http://redisdoc.com/transaction/exec.html#exec">EXEC</a> 命令被调用时， 所有队列中的命令才会被执行。</p>
 <p>另一方面， 通过调用 <a href="http://redisdoc.com/transaction/discard.html#discard">DISCARD</a> ， 客户端可以清空事务队列， 并放弃执行事务。</p>
 <p><a href="http://redisdoc.com/transaction/watch.html#watch">WATCH</a> 使得 <a href="http://redisdoc.com/transaction/exec.html#exec">EXEC</a> 命令需要有条件地执行： 事务只能在所有被监视键都没有被修改的前提下执行， 如果这个前提不能满足的话，事务就不会被执行。</p>
-<h3 id="redis事务的三个阶段、三特性">Redis事务的三个阶段、三特性</h3>
+<h3 id="redis事务的三个阶段、三特性">Redis事务的三个阶段、三特性<a class="heading-anchor" href="#redis事务的三个阶段、三特性" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><strong>三阶段</strong></p>
 <ol>
 <li>
@@ -537,37 +536,37 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p>不保证原子性：redis同一个事务中如果有一条命令执行失败，其后的命令仍然会被执行，没有回滚</p>
 </li>
 </ol>
-<h3 id="redis事务支持隔离性吗">Redis事务支持隔离性吗？</h3>
+<h3 id="redis事务支持隔离性吗">Redis事务支持隔离性吗？<a class="heading-anchor" href="#redis事务支持隔离性吗" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis 是单进程程序，并且它保证在执行事务时，不会对事务进行中断，事务可以运行直到执行完所有事务队列中的命令为止。因此，<strong>Redis 的事务是总是带有隔离性的</strong>。</p>
-<h3 id="redis事务保证原子性吗-支持回滚吗">Redis事务保证原子性吗，支持回滚吗？</h3>
+<h3 id="redis事务保证原子性吗-支持回滚吗">Redis事务保证原子性吗，支持回滚吗？<a class="heading-anchor" href="#redis事务保证原子性吗-支持回滚吗" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis中，单条命令是原子性执行的，但<strong>事务不保证原子性，且没有回滚</strong>。事务中任意命令执行失败，其余的命令仍会被执行。</p>
 <ol>
 <li><strong>如果在一个事务中的命令出现错误，那么所有的命令都不会执行</strong>；</li>
 <li><strong>如果在一个事务中出现运行错误，那么正确的命令会被执行</strong>。</li>
 </ol>
 <hr>
-<h2 id="五、redis-集群问题">五、Redis 集群问题</h2>
+<h2 id="五、redis-集群问题">五、Redis 集群问题<a class="heading-anchor" href="#五、redis-集群问题" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
 <blockquote>
 <p>redis单节点存在单点故障问题，为了解决单点问题，一般都需要对redis配置从节点，然后使用哨兵来监听主节点的存活状态，如果主节点挂掉，从节点能继续提供缓存功能</p>
 </blockquote>
-<h3 id="主从同步了解吗">主从同步了解吗？</h3>
+<h3 id="主从同步了解吗">主从同步了解吗？<a class="heading-anchor" href="#主从同步了解吗" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><img src="https://tva1.sinaimg.cn/large/e6c9d24ely1h39958n10aj225s0oggnk.jpg" alt="img" referrerpolicy="no-referrer"></p>
 <p><strong>主从复制</strong>，是指将一台 Redis 服务器的数据，复制到其他的 Redis 服务器。前者称为 <strong>主节点(master)</strong>，后者称为 <strong>从节点(slave)</strong>。且数据的复制是 <strong>单向</strong> 的，只能由主节点到从节点。Redis 主从复制支持 <strong>主从同步</strong> 和 <strong>从从同步</strong> 两种，后者是 Redis 后续版本新增的功能，以减轻主节点的同步负担。</p>
-<h4 id="主从复制主要的作用">主从复制主要的作用</h4>
+<h4 id="主从复制主要的作用">主从复制主要的作用<a class="heading-anchor" href="#主从复制主要的作用" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <ul>
 <li><strong>数据冗余：</strong> 主从复制实现了数据的热备份，是持久化之外的一种数据冗余方式。</li>
 <li><strong>故障恢复：</strong> 当主节点出现问题时，可以由从节点提供服务，实现快速的故障恢复 <em>(实际上是一种服务的冗余)</em>。</li>
 <li><strong>负载均衡：</strong> 在主从复制的基础上，配合读写分离，可以由主节点提供写服务，由从节点提供读服务 <em>（即写 Redis 数据时应用连接主节点，读 Redis 数据时应用连接从节点）</em>，分担服务器负载。尤其是在写少读多的场景下，通过多个从节点分担读负载，可以大大提高 Redis 服务器的并发量。</li>
 <li><strong>高可用基石：</strong> 除了上述作用以外，主从复制还是哨兵和集群能够实施的 <strong>基础</strong>，因此说主从复制是 Redis 高可用的基础。</li>
 </ul>
-<h4 id="实现原理">实现原理</h4>
+<h4 id="实现原理">实现原理<a class="heading-anchor" href="#实现原理" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p><img src="https://tva1.sinaimg.cn/large/e6c9d24ely1h3995cjdrjj21o00u0td4.jpg" alt="" referrerpolicy="no-referrer"></p>
 <p>为了节省篇幅，我把主要的步骤都 <strong>浓缩</strong> 在了上图中，其实也可以 <strong>简化成三个阶段：准备阶段-数据同步阶段-命令传播阶段</strong>。</p>
 <blockquote>
 <p>redis2.8 之前使用<code>sync[runId][offset]</code>同步命令，redis2.8 之后使用<code>psync[runId][offset]</code>命令。两者不同在于，sync 命令仅支持全量复制过程，psync 支持全量和部分复制</p>
 </blockquote>
 <p>主从复制实现：主节点将自己内存中的数据做一份快照，将快照发给从节点，从节点将数据恢复到内存中。之后再每次增加新数据的时候，主节点以类似于 mysql 的二进制日志方式将语句发送给从节点，从节点拿到主节点发送过来的语句进行重放。</p>
-<h3 id="那主从复制会存在哪些问题呢">那主从复制会存在哪些问题呢？</h3>
+<h3 id="那主从复制会存在哪些问题呢">那主从复制会存在哪些问题呢？<a class="heading-anchor" href="#那主从复制会存在哪些问题呢" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <ol>
 <li>一旦主节点宕机，从节点晋升为主节点，同时需要修改应用方的主节点地址，还需要命令所有从节点去复制新的主节点，整个过程需要人工干预</li>
 <li>主节点的写能力受到单机的限制</li>
@@ -575,7 +574,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>原生复制的弊端在早期的版本中也会比较突出，比如：redis 复制中断后，从节点会发起 psync。此时如果同步不成功，则会进行全量同步，主库执行全量备份的同时，可能会造成毫秒或秒级的卡顿</li>
 </ol>
 <p>那比较主流的解决方案是什么呢？哨兵</p>
-<h3 id="什么是哨兵">什么是哨兵</h3>
+<h3 id="什么是哨兵">什么是哨兵<a class="heading-anchor" href="#什么是哨兵" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><img src="https://mmbiz.qpic.cn/mmbiz_png/iaIdQfEric9TzlTcnXg26t1Dia266foajMic89F6770xHiaYPJN48zJR2LB8A6aP3VfIgC0vVxibVlYicy2gwiaqXdSrPw/640?wx_fmt=png&#x26;tp=webp&#x26;wxfrom=5&#x26;wx_lazy=1&#x26;wx_co=1" alt="" referrerpolicy="no-referrer"></p>
 <p><em>上图</em> 展示了一个典型的哨兵架构图，它由两部分组成，哨兵节点和数据节点：</p>
 <ul>
@@ -597,7 +596,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>哨兵 + redis 主从的部署架构，是不保证数据零丢失的，只能保证 redis 集群的高可用性。</li>
 <li>对于哨兵 + redis 主从这种复杂的部署架构，尽量在测试环境和生产环境，都进行充足的测试和演练。</li>
 </ol>
-<h3 id="那你能说下哨兵的工作原理吗">那你能说下哨兵的工作原理吗？</h3>
+<h3 id="那你能说下哨兵的工作原理吗">那你能说下哨兵的工作原理吗？<a class="heading-anchor" href="#那你能说下哨兵的工作原理吗" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><img src="https://mmbiz.qpic.cn/mmbiz_png/iaIdQfEric9TzlTcnXg26t1Dia266foajMicV4uRLib3FmS9KibcSMycB36MwicA3GTygLnQTl3VkAGb8mPE47pLzcz0g/640?wx_fmt=png&#x26;tp=webp&#x26;wxfrom=5&#x26;wx_lazy=1&#x26;wx_co=1" alt="" referrerpolicy="no-referrer"></p>
 <ol>
 <li>每个 Sentinel 节点都需要定期执行以下任务：每个 Sentinel 以每秒一次的频率，向它所知的主服务器、从服务器以及其他的 Sentinel 实例发送一个 PING 命令。</li>
@@ -608,7 +607,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>Sentinel 和其他 Sentinel 协商客观下线的主节点的状态，如果处于 SDOWN 状态，则投票自动选出新的主节点，将剩余从节点指向新的主节点进行数据复制</li>
 <li>当没有足够数量的 Sentinel 同意主服务器下线时，主服务器的客观下线状态就会被移除。当主服务器重新向 Sentinel 的 PING 命令返回有效回复时，主服务器的主观下线状态就会被移除</li>
 </ol>
-<h3 id="新的主服务器是怎样被挑选出来的">新的主服务器是怎样被挑选出来的？</h3>
+<h3 id="新的主服务器是怎样被挑选出来的">新的主服务器是怎样被挑选出来的？<a class="heading-anchor" href="#新的主服务器是怎样被挑选出来的" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><strong>故障转移操作的第一步</strong> 要做的就是在已下线主服务器属下的所有从服务器中，挑选出一个状态良好、数据完整的从服务器，然后向这个从服务器发送 <code>slaveof no one</code> 命令，将这个从服务器转换为主服务器。但是这个从服务器是怎么样被挑选出来的呢？</p>
 <p>简单来说 Sentinel 使用以下规则来选择新的主服务器：</p>
 <ol>
@@ -618,56 +617,56 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 </ol>
 <p>Redis Sentinal 着眼于高可用，在 master 宕机时会自动将 slave 提升为 master，继续提供服务。</p>
 <p>Redis Cluster 着眼于扩展性，在单个 redis 内存不足时，使用 Cluster 进行分片存储。</p>
-<h3 id="redis-集群使用过吗-原理">Redis 集群使用过吗？原理？</h3>
+<h3 id="redis-集群使用过吗-原理">Redis 集群使用过吗？原理？<a class="heading-anchor" href="#redis-集群使用过吗-原理" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><img src="https://tva1.sinaimg.cn/large/e6c9d24ely1h39986k3zcj21y00u0ju6.jpg" alt="" referrerpolicy="no-referrer"></p>
 <p><em>上图</em> 展示了 <strong>Redis Cluster</strong> 典型的架构图，集群中的每一个 Redis 节点都 <strong>互相两两相连</strong>，客户端任意 <strong>直连</strong> 到集群中的 <strong>任意一台</strong>，就可以对其他 Redis 节点进行 <strong>读写</strong> 的操作。</p>
-<h4 id="基本原理">基本原理</h4>
+<h4 id="基本原理">基本原理<a class="heading-anchor" href="#基本原理" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p><img src="https://tva1.sinaimg.cn/large/e6c9d24ely1h3998a82pyj21y00u0tan.jpg" alt="img" referrerpolicy="no-referrer"></p>
 <p>Redis 集群中内置了 <code>16384</code> 个哈希槽。当客户端连接到 Redis 集群之后，会同时得到一份关于这个 <strong>集群的配置信息</strong>，当客户端具体对某一个 <code>key</code> 值进行操作时，会计算出它的一个 Hash 值，然后把结果对 <code>16384</code> <strong>求余数</strong>，这样每个 <code>key</code> 都会对应一个编号在 <code>0-16383</code> 之间的哈希槽，Redis 会根据节点数量 <strong>大致均等</strong> 的将哈希槽映射到不同的节点。</p>
 <p>再结合集群的配置信息就能够知道这个 <code>key</code> 值应该存储在哪一个具体的 Redis 节点中，如果不属于自己管，那么就会使用一个特殊的 <code>MOVED</code> 命令来进行一个跳转，告诉客户端去连接这个节点以获取数据：</p>
-<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">GET</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> x</span></span>
-<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">-MOVED</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 3999</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 127.0.0.1:6381</span></span></code></pre>
+<pre class="astro-code astro-code-themes ink-light ink-dark" style="background-color:#f6f4ef;--shiki-dark-bg:#1b1918;color:#2b2926;--shiki-dark:#e4dfd8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#1F4E79;--shiki-dark:#8FB8DE">GET</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1"> x</span></span>
+<span class="line"><span style="color:#1F4E79;--shiki-dark:#8FB8DE">-MOVED</span><span style="color:#8A5A00;--shiki-dark:#E0B36A"> 3999</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1"> 127.0.0.1:6381</span></span></code></pre>
 <p><code>MOVED</code> 指令第一个参数 <code>3999</code> 是 <code>key</code> 对应的槽位编号，后面是目标节点地址，<code>MOVED</code> 命令前面有一个减号，表示这是一个错误的消息。客户端在收到 <code>MOVED</code> 指令后，就立即纠正本地的 <strong>槽位映射表</strong>，那么下一次再访问 <code>key</code> 时就能够到正确的地方去获取了。</p>
 <blockquote>
 <p>redis-cluster 分片原理：Cluster 中有一个 16384 长度的槽(虚拟槽)，编号分别为 0-16383。 每个 Master 节点都会负责一部分的槽，当有某个 key 被映射到某个 Master 负责的槽，那么这个 Master 负责为这个 key 提供服务，至于哪个 Master 节点负责哪个槽，可以由用户指定，也可以在初始化的时候自动生成，只有 Master 才拥有槽的所有权。Master 节点维护着一个 16384/8 字节的位序列，Master 节点用 bit 来标识对于某个槽自己是否拥有。比如对于编号为 1 的槽，Master 只要判断序列的第二位(索引从 0 开始)是不是为 1 即可。 这种结构很容易添加或者删除节点。比如如果我想新添加个节点 D, 我需要从节点 A、B、 C 中的部分槽到 D 上。</p>
 </blockquote>
-<h4 id="集群的主要作用">集群的主要作用</h4>
+<h4 id="集群的主要作用">集群的主要作用<a class="heading-anchor" href="#集群的主要作用" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <ol>
 <li><strong>数据分区：</strong> 数据分区 <em>(或称数据分片)</em> 是集群最核心的功能。集群将数据分散到多个节点，<strong>一方面</strong> 突破了 Redis 单机内存大小的限制，<strong>存储容量大大增加</strong>；<strong>另一方面</strong> 每个主节点都可以对外提供读服务和写服务，<strong>大大提高了集群的响应能力</strong>。Redis 单机内存大小受限问题，在介绍持久化和主从复制时都有提及，例如，如果单机内存太大，<code>bgsave</code> 和 <code>bgrewriteaof</code> 的 <code>fork</code> 操作可能导致主进程阻塞，主从环境下主机切换时可能导致从节点长时间无法提供服务，全量复制阶段主节点的复制缓冲区可能溢出……</li>
 <li><strong>高可用：</strong> 集群支持主从复制和主节点的 <strong>自动故障转移</strong> <em>（与哨兵类似）</em>，当任一节点发生故障时，集群仍然可以对外提供服务。</li>
 </ol>
-<h3 id="集群中数据如何分区">集群中数据如何分区？</h3>
+<h3 id="集群中数据如何分区">集群中数据如何分区？<a class="heading-anchor" href="#集群中数据如何分区" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis 采用方案三。</p>
-<h4 id="方案一-哈希值-节点数">方案一：哈希值 % 节点数</h4>
+<h4 id="方案一-哈希值-节点数">方案一：哈希值 % 节点数<a class="heading-anchor" href="#方案一-哈希值-节点数" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>哈希取余分区思路非常简单：计算 <code>key</code> 的 hash 值，然后对节点数量进行取余，从而决定数据映射到哪个节点上。</p>
 <p>不过该方案最大的问题是，<strong>当新增或删减节点时</strong>，节点数量发生变化，系统中所有的数据都需要 <strong>重新计算映射关系</strong>，引发大规模数据迁移。</p>
-<h4 id="方案二-一致性哈希分区">方案二：一致性哈希分区</h4>
+<h4 id="方案二-一致性哈希分区">方案二：一致性哈希分区<a class="heading-anchor" href="#方案二-一致性哈希分区" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>一致性哈希算法将 <strong>整个哈希值空间</strong> 组织成一个虚拟的圆环，范围是 <em>[0 - 2^32 - 1]</em>，对于每一个数据，根据 <code>key</code> 计算 hash 值，确数据在环上的位置，然后从此位置沿顺时针行走，找到的第一台服务器就是其应该映射到的服务器：</p>
 <p><img src="https://cdn.jsdelivr.net/gh/wmyskxz/img/img/%E5%A6%88%E5%A6%88%E5%86%8D%E4%B9%9F%E4%B8%8D%E6%8B%85%E5%BF%83%E6%88%91%E9%9D%A2%E8%AF%95%E8%A2%ABRedis%E9%97%AE%E5%BE%97%E8%84%B8%E9%83%BD%E7%BB%BF%E4%BA%86/7896890-40e8a2c096c8da92.png" alt="" referrerpolicy="no-referrer"></p>
 <p>与哈希取余分区相比，一致性哈希分区将 <strong>增减节点的影响限制在相邻节点</strong>。以上图为例，如果在 <code>node1</code> 和 <code>node2</code> 之间增加 <code>node5</code>，则只有 <code>node2</code> 中的一部分数据会迁移到 <code>node5</code>；如果去掉 <code>node2</code>，则原 <code>node2</code> 中的数据只会迁移到 <code>node4</code> 中，只有 <code>node4</code> 会受影响。</p>
 <p>一致性哈希分区的主要问题在于，当 <strong>节点数量较少</strong> 时，增加或删减节点，<strong>对单个节点的影响可能很大</strong>，造成数据的严重不平衡。还是以上图为例，如果去掉 <code>node2</code>，<code>node4</code> 中的数据由总数据的 <code>1/4</code> 左右变为 <code>1/2</code> 左右，与其他节点相比负载过高。</p>
-<h4 id="方案三-带有虚拟节点的一致性哈希分区">方案三：带有虚拟节点的一致性哈希分区</h4>
+<h4 id="方案三-带有虚拟节点的一致性哈希分区">方案三：带有虚拟节点的一致性哈希分区<a class="heading-anchor" href="#方案三-带有虚拟节点的一致性哈希分区" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>该方案在 <strong>一致性哈希分区的基础上</strong>，引入了 <strong>虚拟节点</strong> 的概念。Redis 集群使用的便是该方案，其中的虚拟节点称为 <strong>槽（slot）</strong>。槽是介于数据和实际节点之间的虚拟概念，每个实际节点包含一定数量的槽，每个槽包含哈希值在一定范围内的数据。</p>
 <p>在使用了槽的一致性哈希分区中，<strong>槽是数据管理和迁移的基本单位</strong>。槽 <strong>解耦</strong> 了 <strong>数据和实际节点</strong> 之间的关系，增加或删除节点对系统的影响很小。仍以上图为例，系统中有 <code>4</code> 个实际节点，假设为其分配 <code>16</code> 个槽(0-15)；</p>
 <ul>
 <li>槽 0-3 位于 node1；4-7 位于 node2；以此类推….</li>
 </ul>
 <p>如果此时删除 <code>node2</code>，只需要将槽 4-7 重新分配即可，例如槽 4-5 分配给 <code>node1</code>，槽 6 分配给 <code>node3</code>，槽 7 分配给 <code>node4</code>；可以看出删除 <code>node2</code> 后，数据在其他节点的分布仍然较为均衡。</p>
-<h3 id="节点之间的通信机制了解吗">节点之间的通信机制了解吗？</h3>
+<h3 id="节点之间的通信机制了解吗">节点之间的通信机制了解吗？<a class="heading-anchor" href="#节点之间的通信机制了解吗" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>集群的建立离不开节点之间的通信，假如我们启动六个集群节点之后通过 <code>redis-cli</code> 命令帮助我们搭建起来了集群，实际上背后每个集群之间的两两连接是通过了 <code>CLUSTER MEET  </code> 命令发送 <code>MEET</code> 消息完成的，下面我们展开详细说说。</p>
-<h4 id="两个端口">两个端口</h4>
+<h4 id="两个端口">两个端口<a class="heading-anchor" href="#两个端口" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>在 <strong>哨兵系统</strong> 中，节点分为 <strong>数据节点</strong> 和 <strong>哨兵节点</strong>：前者存储数据，后者实现额外的控制功能。在 <strong>集群</strong> 中，没有数据节点与非数据节点之分：<strong>所有的节点都存储数据，也都参与集群状态的维护</strong>。为此，集群中的每个节点，都提供了两个 TCP 端口：</p>
 <ul>
 <li><strong>普通端口：</strong> 即我们在前面指定的端口 <em>(7000等)</em>。普通端口主要用于为客户端提供服务 <em>（与单机节点类似）</em>；但在节点间数据迁移时也会使用。</li>
 <li><strong>集群端口：</strong> 端口号是普通端口 + 10000 <em>（10000是固定值，无法改变）</em>，如 <code>7000</code> 节点的集群端口为 <code>17000</code>。<strong>集群端口只用于节点之间的通信</strong>，如搭建集群、增减节点、故障转移等操作时节点间的通信；不要使用客户端连接集群接口。为了保证集群可以正常工作，在配置防火墙时，要同时开启普通端口和集群端口。</li>
 </ul>
-<h4 id="gossip-协议">Gossip 协议</h4>
+<h4 id="gossip-协议">Gossip 协议<a class="heading-anchor" href="#gossip-协议" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>节点间通信，按照通信协议可以分为几种类型：单对单、广播、Gossip 协议等。重点是广播和 Gossip 的对比。</p>
 <ul>
 <li>广播是指向集群内所有节点发送消息。<strong>优点</strong> 是集群的收敛速度快(集群收敛是指集群内所有节点获得的集群信息是一致的)，<strong>缺点</strong> 是每条消息都要发送给所有节点，CPU、带宽等消耗较大。</li>
 <li>Gossip 协议的特点是：在节点数量有限的网络中，<strong>每个节点都 “随机” 的与部分节点通信</strong> （并不是真正的随机，而是根据特定的规则选择通信的节点），经过一番杂乱无章的通信，每个节点的状态很快会达到一致。Gossip 协议的 <strong>优点</strong>有负载 (比广播) 低、去中心化、容错性高 <em>(因为通信有冗余)</em> 等；<strong>缺点</strong> 主要是集群的收敛速度慢。</li>
 </ul>
-<h4 id="消息类型">消息类型</h4>
+<h4 id="消息类型">消息类型<a class="heading-anchor" href="#消息类型" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>集群中的节点采用 <strong>固定频率（每秒10次）</strong> 的 <strong>定时任务</strong> 进行通信相关的工作：判断是否需要发送消息及消息类型、确定接收节点、发送消息等。如果集群状态发生了变化，如增减节点、槽状态变更，通过节点间的通信，所有节点会很快得知整个集群的状态，使集群收敛。</p>
 <p>节点间发送的消息主要分为 <code>5</code> 种：<code>meet 消息</code>、<code>ping 消息</code>、<code>pong 消息</code>、<code>fail 消息</code>、<code>publish 消息</code>。不同的消息类型，通信协议、发送的频率和时机、接收节点的选择等是不同的：</p>
 <ul>
@@ -677,60 +676,60 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li><strong>FAIL 消息：</strong> 当一个主节点判断另一个主节点进入 <code>FAIL</code> 状态时，会向集群广播这一 <code>FAIL</code> 消息；接收节点会将这一 <code>FAIL</code> 消息保存起来，便于后续的判断。</li>
 <li><strong>PUBLISH 消息：</strong> 节点收到 <code>PUBLISH</code> 命令后，会先执行该命令，然后向集群广播这一消息，接收节点也会执行该 <code>PUBLISH</code> 命令。</li>
 </ul>
-<h3 id="集群数据如何存储的有了解吗">集群数据如何存储的有了解吗？</h3>
+<h3 id="集群数据如何存储的有了解吗">集群数据如何存储的有了解吗？<a class="heading-anchor" href="#集群数据如何存储的有了解吗" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>节点需要专门的数据结构来存储集群的状态。所谓集群的状态，是一个比较大的概念，包括：集群是否处于上线状态、集群中有哪些节点、节点是否可达、节点的主从状态、槽的分布……</p>
 <p>节点为了存储集群状态而提供的数据结构中，最关键的是 <code>clusterNode</code> 和 <code>clusterState</code> 结构：前者记录了一个节点的状态，后者记录了集群作为一个整体的状态。</p>
-<h4 id="clusternode-结构">clusterNode 结构</h4>
+<h4 id="clusternode-结构">clusterNode 结构<a class="heading-anchor" href="#clusternode-结构" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p><code>clusterNode</code> 结构保存了 <strong>一个节点的当前状态</strong>，包括创建时间、节点 id、ip 和端口号等。每个节点都会用一个 <code>clusterNode</code> 结构记录自己的状态，并为集群内所有其他节点都创建一个 <code>clusterNode</code> 结构来记录节点状态。</p>
 <p>下面列举了 <code>clusterNode</code> 的部分字段，并说明了字段的含义和作用：</p>
-<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">typedef</span><span style="color:#D73A49;--shiki-dark:#F97583"> struct</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> clusterNode {</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //节点创建时间</span></span>
-<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">    mstime_t</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ctime;</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //节点id</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    char</span><span style="color:#E36209;--shiki-dark:#FFAB70"> name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[REDIS_CLUSTER_NAMELEN];</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //节点的ip和端口号</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    char</span><span style="color:#E36209;--shiki-dark:#FFAB70"> ip</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[REDIS_IP_STR_LEN];</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    int</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> port;</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //节点标识：整型，每个bit都代表了不同状态，如节点的主从状态、是否在线、是否在握手等</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    int</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> flags;</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //配置纪元：故障转移时起作用，类似于哨兵的配置纪元</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    uint64_t</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> configEpoch;</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //槽在该节点中的分布：占用16384/8个字节，16384个比特；每个比特对应一个槽：比特值为1，则该比特对应的槽在节点中；比特值为0，则该比特对应的槽不在节点中</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    unsigned</span><span style="color:#D73A49;--shiki-dark:#F97583"> char</span><span style="color:#E36209;--shiki-dark:#FFAB70"> slots</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[</span><span style="color:#005CC5;--shiki-dark:#79B8FF">16384</span><span style="color:#D73A49;--shiki-dark:#F97583">/</span><span style="color:#005CC5;--shiki-dark:#79B8FF">8</span><span style="color:#24292E;--shiki-dark:#E1E4E8">];</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //节点中槽的数量</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    int</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> numslots;</span></span>
-<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    …………</span></span>
-<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">} clusterNode;</span></span></code></pre>
+<pre class="astro-code astro-code-themes ink-light ink-dark" style="background-color:#f6f4ef;--shiki-dark-bg:#1b1918;color:#2b2926;--shiki-dark:#e4dfd8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">typedef</span><span style="color:#B3321B;--shiki-dark:#F08A6F"> struct</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> clusterNode </span><span style="color:#5C5852;--shiki-dark:#B0AAA1">{</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //节点创建时间</span></span>
+<span class="line"><span style="color:#7A4A12;--shiki-dark:#E6C08A">    mstime_t</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> ctime</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //节点id</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">    char</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> name</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">[</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">REDIS_CLUSTER_NAMELEN</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">];</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //节点的ip和端口号</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">    char</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> ip</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">[</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">REDIS_IP_STR_LEN</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">];</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">    int</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> port</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //节点标识：整型，每个bit都代表了不同状态，如节点的主从状态、是否在线、是否在握手等</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">    int</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> flags</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //配置纪元：故障转移时起作用，类似于哨兵的配置纪元</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">    uint64_t</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> configEpoch</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //槽在该节点中的分布：占用16384/8个字节，16384个比特；每个比特对应一个槽：比特值为1，则该比特对应的槽在节点中；比特值为0，则该比特对应的槽不在节点中</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">    unsigned</span><span style="color:#B3321B;--shiki-dark:#F08A6F"> char</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> slots</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">[</span><span style="color:#8A5A00;--shiki-dark:#E0B36A">16384</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">/</span><span style="color:#8A5A00;--shiki-dark:#E0B36A">8</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">];</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //节点中槽的数量</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">    int</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> numslots</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span></span>
+<span class="line"><span style="color:#2B2926;--shiki-dark:#E4DFD8">    …………</span></span>
+<span class="line"><span style="color:#5C5852;--shiki-dark:#B0AAA1">}</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> clusterNode</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span></span></code></pre>
 <p>除了上述字段，<code>clusterNode</code> 还包含节点连接、主从复制、故障发现和转移需要的信息等。</p>
-<h4 id="clusterstate-结构">clusterState 结构</h4>
+<h4 id="clusterstate-结构">clusterState 结构<a class="heading-anchor" href="#clusterstate-结构" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p><code>clusterState</code> 结构保存了在当前节点视角下，集群所处的状态。主要字段包括：</p>
-<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">typedef</span><span style="color:#D73A49;--shiki-dark:#F97583"> struct</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> clusterState {</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //自身节点</span></span>
-<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    clusterNode </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#24292E;--shiki-dark:#E1E4E8">myself;</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //配置纪元</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    uint64_t</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> currentEpoch;</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //集群状态：在线还是下线</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    int</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> state;</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //集群中至少包含一个槽的节点数量</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    int</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> size;</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //哈希表，节点名称->clusterNode节点指针</span></span>
-<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    dict </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#24292E;--shiki-dark:#E1E4E8">nodes;</span></span>
-<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    //槽分布信息：数组的每个元素都是一个指向clusterNode结构的指针；如果槽还没有分配给任何节点，则为NULL</span></span>
-<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    clusterNode </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#E36209;--shiki-dark:#FFAB70">slots</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[</span><span style="color:#005CC5;--shiki-dark:#79B8FF">16384</span><span style="color:#24292E;--shiki-dark:#E1E4E8">];</span></span>
-<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    …………</span></span>
-<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">} clusterState;</span></span></code></pre>
+<pre class="astro-code astro-code-themes ink-light ink-dark" style="background-color:#f6f4ef;--shiki-dark-bg:#1b1918;color:#2b2926;--shiki-dark:#e4dfd8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">typedef</span><span style="color:#B3321B;--shiki-dark:#F08A6F"> struct</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> clusterState </span><span style="color:#5C5852;--shiki-dark:#B0AAA1">{</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //自身节点</span></span>
+<span class="line"><span style="color:#2B2926;--shiki-dark:#E4DFD8">    clusterNode </span><span style="color:#5C5852;--shiki-dark:#B0AAA1">*</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">myself</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //配置纪元</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">    uint64_t</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> currentEpoch</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //集群状态：在线还是下线</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">    int</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> state</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //集群中至少包含一个槽的节点数量</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">    int</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> size</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //哈希表，节点名称->clusterNode节点指针</span></span>
+<span class="line"><span style="color:#2B2926;--shiki-dark:#E4DFD8">    dict </span><span style="color:#5C5852;--shiki-dark:#B0AAA1">*</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">nodes</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span></span>
+<span class="line"><span style="color:#8A857D;--shiki-light-font-style:italic;--shiki-dark:#857F76;--shiki-dark-font-style:italic">    //槽分布信息：数组的每个元素都是一个指向clusterNode结构的指针；如果槽还没有分配给任何节点，则为NULL</span></span>
+<span class="line"><span style="color:#2B2926;--shiki-dark:#E4DFD8">    clusterNode </span><span style="color:#5C5852;--shiki-dark:#B0AAA1">*</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">slots</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">[</span><span style="color:#8A5A00;--shiki-dark:#E0B36A">16384</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">];</span></span>
+<span class="line"><span style="color:#2B2926;--shiki-dark:#E4DFD8">    …………</span></span>
+<span class="line"><span style="color:#5C5852;--shiki-dark:#B0AAA1">}</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> clusterState</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">;</span></span></code></pre>
 <p>除此之外，<code>clusterState</code> 还包括故障转移、槽迁移等需要的信息。</p>
-<h3 id="redis集群最大节点个数是多少">Redis集群最大节点个数是多少？</h3>
+<h3 id="redis集群最大节点个数是多少">Redis集群最大节点个数是多少？<a class="heading-anchor" href="#redis集群最大节点个数是多少" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>16384</p>
-<h3 id="redis集群会有写操作丢失吗-为什么">Redis集群会有写操作丢失吗？为什么？</h3>
+<h3 id="redis集群会有写操作丢失吗-为什么">Redis集群会有写操作丢失吗？为什么？<a class="heading-anchor" href="#redis集群会有写操作丢失吗-为什么" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis并不能保证数据的强一致性，这意味这在实际中集群在特定的条件下可能会丢失写操作。</p>
-<h3 id="redis集群之间是如何复制的">Redis集群之间是如何复制的？</h3>
+<h3 id="redis集群之间是如何复制的">Redis集群之间是如何复制的？<a class="heading-anchor" href="#redis集群之间是如何复制的" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>异步复制</p>
-<h3 id="redis是单线程的-如何提高多核cpu的利用率">Redis是单线程的，如何提高多核CPU的利用率？</h3>
+<h3 id="redis是单线程的-如何提高多核cpu的利用率">Redis是单线程的，如何提高多核CPU的利用率？<a class="heading-anchor" href="#redis是单线程的-如何提高多核cpu的利用率" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>可以在同一个服务器部署多个Redis的实例，并把他们当作不同的服务器来使用，在某些时候，无论如何一个服务器是不够的， 所以，如果你想使用多个CPU，你可以考虑一下分片（shard）。</p>
-<h3 id="为什么要做redis分区">为什么要做Redis分区？</h3>
+<h3 id="为什么要做redis分区">为什么要做Redis分区？<a class="heading-anchor" href="#为什么要做redis分区" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>分区可以让Redis管理更大的内存，Redis将可以使用所有机器的内存。如果没有分区，你最多只能使用一台机器的内存。分区使Redis的计算能力通过简单地增加计算机得到成倍提升，Redis的网络带宽也会随着计算机和网卡的增加而成倍增长。</p>
-<h3 id="有哪些redis分区实现方案">有哪些Redis分区实现方案？</h3>
+<h3 id="有哪些redis分区实现方案">有哪些Redis分区实现方案？<a class="heading-anchor" href="#有哪些redis分区实现方案" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <ol>
 <li>
 <p>客户端分区就是在客户端就已经决定数据会被存储到哪个redis节点或者从哪个redis节点读取。大多数客户端已经实现了客户端分区。</p>
@@ -742,7 +741,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p>查询路由(Query routing) 的意思是客户端随机地请求任意一个redis实例，然后由Redis将请求转发给正确的Redis节点。Redis Cluster实现了一种混合形式的查询路由，但并不是直接将请求从一个redis节点转发到另一个redis节点，而是在客户端的帮助下直接redirected到正确的redis节点。</p>
 </li>
 </ol>
-<h3 id="redis分区有什么缺点">Redis分区有什么缺点？</h3>
+<h3 id="redis分区有什么缺点">Redis分区有什么缺点？<a class="heading-anchor" href="#redis分区有什么缺点" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <ol>
 <li>
 <p>涉及多个key的操作通常不会被支持。例如你不能对两个集合求交集，因为他们可能被存储到不同的Redis实例（实际上这种情况也有办法，但是不能直接使用交集指令）。</p>
@@ -760,7 +759,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p>分区时动态扩容或缩容可能非常复杂。Redis集群在运行时增加或者删除Redis节点，能做到最大程度对用户透明地数据再平衡，但其他一些客户端分区或者代理分区方法则不支持这种特性。然而，有一种预分片的技术也可以较好的解决这个问题。</p>
 </li>
 </ol>
-<h3 id="redis-的高可用">Redis 的高可用</h3>
+<h3 id="redis-的高可用">Redis 的高可用<a class="heading-anchor" href="#redis-的高可用" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis的高可用，主要通过主从复制机制以及Sentinel集群来实现。</p>
 <ol>
 <li>主从复制 分为两个阶段，首先，当从服务器发起SYNC命令后，主服务器会生成最新的RDB文件发送给从服务器，并使用一个缓冲区来记录从此刻开始主服务器执行的所有写命令；待RDB文件传输完之后，再将该缓冲区的数据再发送给从服务器，这样就完成了复制。旧的Redis版本有个缺陷是，如果在第二个阶段发生失败，需要从第一个阶段重新开始同步，而这个阶段的操作会消耗大量的CPU、内存和磁盘I/O以及网络带宽资源，太过耗费资源。所以从2.8版本开始，实现了部分重同步，通过主从服务器各维护一个复制偏移量来实现。</li>
@@ -769,7 +768,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 </ol>
 <p>当从服务器有2个或者多个时，Redis的主从架构可以有两种形式。一种是，所有的从服务器直接挂在主服务器上，这种模式的优点是，所有从服务器复制的延迟相对较低，而缺点在于加大了主服务器的复制压力；另一种形式，是采用级联的方式，S1从M复制，S2从S1复制，以此类推，这种模式的优点是，将主服务器的复制压力分摊到多个服务器上，而缺点在于越处于级联下游的从实例，复制延迟就越大。</p>
 <p>从主从复制模式可以看出，Redis的数据只能保证最终一致，不能保证强一致性。</p>
-<h3 id="redis的扩展性">Redis的扩展性</h3>
+<h3 id="redis的扩展性">Redis的扩展性<a class="heading-anchor" href="#redis的扩展性" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>读扩展，基于主从架构，可以很好的平行扩展读的能力。写扩展，主要受限于主服务器的硬件资源的限制，一是单个实例内存容量受限，二是一个实例只使用到CPU一个核。下面讨论基于多套主从架构Redis实例的集群实现，目前主要有以下几种方案：</p>
 <ol>
 <li>客户端分片 实现方案，业务进程通过对key进行hash来分片，用Sentinel做failover。优点：运维简单，每个实例独立部署；可使用lua脚本，业务进程执行的key均hash到同一个分片即可；缺点：一旦重新分片，由于数据无法自动迁移，部分数据需要回源；</li>
@@ -777,8 +776,8 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>Codis 是由豌豆荚团队开源的一款分布式组件，它将分布式的逻辑从Redis集群剥离出来，交由几个组件来完成，与数据的读写解耦。Codis proxy负责分片和聚合，dashboard作为管理后台，zookeeper做配置管理，Sentinel做failover。优点：底层透明，客户端兼容性好；重新分片时，数据可自动迁移；支持pipeline；支持lua脚本，业务进程保证执行的key均hash到同一个分片即可；缺点：运维较为复杂；引入了中间层；</li>
 </ol>
 <hr>
-<h2 id="六、redis-内存相关问题">六、Redis 内存相关问题</h2>
-<h3 id="redis-过期键的删除策略">Redis 过期键的删除策略？</h3>
+<h2 id="六、redis-内存相关问题">六、Redis 内存相关问题<a class="heading-anchor" href="#六、redis-内存相关问题" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<h3 id="redis-过期键的删除策略">Redis 过期键的删除策略？<a class="heading-anchor" href="#redis-过期键的删除策略" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>先抛开 Redis 想一下几种可能的删除策略：</p>
 <ol>
 <li><strong>定时删除</strong>:在设置键的过期时间的同时，创建一个定时器 timer. 让定时器在键的过期时间来临时，立即执行对键的删除操作。</li>
@@ -786,13 +785,13 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li><strong>定期删除</strong>:每隔一段时间程序就对数据库进行一次检查，删除里面的过期键。至于要删除多少过期键，以及要检查多少个数据库，则由算法决定。</li>
 </ol>
 <p>在上述的三种策略中定时删除和定期删除属于不同时间粒度的 <strong>主动删除</strong>，惰性删除属于 <strong>被动删除</strong>。</p>
-<h4 id="三种策略都有各自的优缺点">三种策略都有各自的优缺点</h4>
+<h4 id="三种策略都有各自的优缺点">三种策略都有各自的优缺点<a class="heading-anchor" href="#三种策略都有各自的优缺点" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <ol>
 <li>定时删除对内存使用率有优势，但是对 CPU 不友好；</li>
 <li>惰性删除对内存不友好，如果某些键值对一直不被使用，那么会造成一定量的内存浪费；</li>
 <li>定期删除是定时删除和惰性删除的折中。</li>
 </ol>
-<h4 id="redis-中的实现">Redis 中的实现</h4>
+<h4 id="redis-中的实现">Redis 中的实现<a class="heading-anchor" href="#redis-中的实现" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p><img src="https://tva1.sinaimg.cn/large/e6c9d24ely1h399goa6myj20dm05uaa3.jpg" alt="" referrerpolicy="no-referrer"></p>
 <p>Reids 采用的是 <strong>惰性删除和定时删除</strong> 的结合，一般来说可以借助最小堆来实现定时器，不过 Redis 的设计考虑到时间事件的有限种类和数量，使用了无序链表存储时间事件，这样如果在此基础上实现定时删除，就意味着 <code>O(N)</code> 遍历获取最近需要删除的数据。</p>
 <p>实现过期键惰性删除策略的核心是 <code>db.c/expireIfNeeded</code> 函数 —— 所有命令在读取或写入数据库之前，程序都会调用 <code>expireIfNeeded</code> 对输入键进行检查， 并将过期键删除：</p>
@@ -801,8 +800,8 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p><img src="https://redisbook.readthedocs.io/en/latest/_images/graphviz-acca43b0dd583eb92a1ce7193dc6b9bb14e9c0f9.svg" alt=" " referrerpolicy="no-referrer"></p>
 <p><code>expireIfNeeded</code> 的作用是， 如果输入键已经过期的话， 那么将键、键的值、键保存在 <code>expires</code> 字典中的过期时间都删除掉。</p>
 <p>对过期键的定期删除由 <code>redis.c/activeExpireCycle</code> 函执行： 每当 Redis 的例行处理程序 <code>serverCron</code> 执行时， <code>activeExpireCycle</code> 都会被调用 —— 这个函数在规定的时间限制内， 尽可能地遍历各个数据库的 <code>expires</code> 字典， 随机地检查一部分键的过期时间， 并删除其中的过期键。</p>
-<h3 id="redis-的淘汰策略有哪些">Redis 的淘汰策略有哪些？</h3>
-<h4 id="redis-有六种淘汰策略">Redis 有六种淘汰策略</h4>
+<h3 id="redis-的淘汰策略有哪些">Redis 的淘汰策略有哪些？<a class="heading-anchor" href="#redis-的淘汰策略有哪些" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
+<h4 id="redis-有六种淘汰策略">Redis 有六种淘汰策略<a class="heading-anchor" href="#redis-有六种淘汰策略" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>为了保证 Redis 的安全稳定运行，设置了一个 max-memory 的阈值，那么当内存用量到达阈值，新写入的键值对无法写入，此时就需要内存淘汰机制，在 Redis 的配置中有几种淘汰策略可以选择，详细如下：</p>
 <table>
 <thead>
@@ -843,19 +842,19 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>volatile-lfu：从已设置过期时间的数据集(server.db[i].expires)中挑选最不经常使用的数据淘汰</li>
 <li>allkeys-lfu：当内存不足以容纳新写入数据时，在键空间中，移除最不经常使用的 key</li>
 </ul>
-<h3 id="redis-内存满了怎么办">Redis 内存满了怎么办</h3>
+<h3 id="redis-内存满了怎么办">Redis 内存满了怎么办<a class="heading-anchor" href="#redis-内存满了怎么办" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <ol>
 <li>增加内存；</li>
 <li>使用内存淘汰策略（redis设置配置文件的*<strong>maxmemory</strong>参数，可以控制其最大可用内存大小，可以通过配置 <strong>maxmemory-policy</strong> 设置淘汰策略）</li>
 <li>集群</li>
 </ol>
-<h3 id="redis-线程模型">Redis 线程模型</h3>
+<h3 id="redis-线程模型">Redis 线程模型<a class="heading-anchor" href="#redis-线程模型" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis 基于 Reactor 模式开发了网络事件处理器，这个处理器被称为文件事件处理器（file event handler）。它的组成结构为4部分：多个套接字、IO多路复用程序、文件事件分派器、事件处理器。因为文件事件分派器队列的消费是单线程的，所以 Redis 才叫单线程模型。</p>
 <p>文件事件处理器使用 I/O 多路复用（multiplexing）程序来同时监听多个套接字，并根据套接字目前执行的任务来为套接字关联不同的事件处理器。</p>
 <p>当被监听的套接字准备好执行连接应答（accept）、读取（read）、写入（write）、关闭（close）等操作时， 与操作相对应的文件事件就会产生，这时文件事件处理器就会调用套接字之前关联好的事件处理器来处理这些事件。</p>
 <p>虽然文件事件处理器以单线程方式运行， 但通过使用 I/O 多路复用程序来监听多个套接字，文件事件处理器既实现了高性能的网络通信模型， 又可以很好地与 redis 服务器中其他同样以单线程方式运行的模块进行对接， 这保持了 Redis 内部单线程设计的简单性。</p>
 <p>参考：<a href="https://www.cnblogs.com/barrywxx/p/8570821.html">https://www.cnblogs.com/barrywxx/p/8570821.html</a></p>
-<h3 id="redis-内存模型">Redis 内存模型</h3>
+<h3 id="redis-内存模型">Redis 内存模型<a class="heading-anchor" href="#redis-内存模型" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis 内存主要可以分为：数据部分、Redis进程本身、缓冲区内存、内存碎片这四个部分。Redis 默认通过jemalloc 来分配内存。</p>
 <ul>
 <li>
@@ -879,8 +878,8 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 </li>
 </ul>
 <hr>
-<h2 id="七、redis-缓存异常问题">七、Redis 缓存异常问题</h2>
-<h3 id="redis常见性能问题和解决方案">Redis常见性能问题和解决方案？</h3>
+<h2 id="七、redis-缓存异常问题">七、Redis 缓存异常问题<a class="heading-anchor" href="#七、redis-缓存异常问题" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<h3 id="redis常见性能问题和解决方案">Redis常见性能问题和解决方案？<a class="heading-anchor" href="#redis常见性能问题和解决方案" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <ol>
 <li>Master 最好不要做任何持久化工作，包括内存快照和 AOF 日志文件，特别是不要启用内存快照做持久化。</li>
 <li>如果数据比较关键，某个 Slave 开启 AOF 备份数据，策略为每秒同步一次。</li>
@@ -889,7 +888,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>Master 调用 BGREWRITEAOF 重写 AOF 文件，AOF 在重写的时候会占大量的 CPU 和内存资源，导致服务 load 过高，出现短暂服务暂停现象。</li>
 <li>为了 Master 的稳定性，主从复制不要用图状结构，用单向链表结构更稳定，即主从关系为：Master&#x3C;–Slave1&#x3C;–Slave2&#x3C;–Slave3…，这样的结构也方便解决单点故障问题，实现 Slave 对 Master 的替换，也即，如果 Master 挂了，可以立马启用 Slave1 做 Master，其他不变。</li>
 </ol>
-<h3 id="如何保证缓存与数据库双写时的数据一致性">如何保证缓存与数据库双写时的数据一致性？</h3>
+<h3 id="如何保证缓存与数据库双写时的数据一致性">如何保证缓存与数据库双写时的数据一致性？<a class="heading-anchor" href="#如何保证缓存与数据库双写时的数据一致性" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>你只要用缓存，就可能会涉及到缓存与数据库双存储双写，你只要是双写，就一定会有数据一致性的问题，那么你如何解决一致性问题？</p>
 <p>一般来说，就是如果你的系统不是严格要求缓存+数据库必须一致性的话，缓存可以稍微的跟数据库偶尔有不一致的情况，最好不要做这个方案，读请求和写请求串行化，串到一个内存队列里去，这样就可以保证一定不会出现不一致的情况。</p>
 <p>串行化之后，就会导致系统的吞吐量会大幅度的降低，用比正常情况下多几倍的机器去支撑线上的一个请求。</p>
@@ -899,7 +898,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>如果每次更新了数据库，都要更新缓存【这里指的是频繁更新的场景，这会耗费一定的性能】，倒不如直接删除掉。等再次读取时，缓存里没有，那我到数据库找，在数据库找到再写到缓存里边(体现<strong>懒加载</strong>)</li>
 </ol>
 <p>这里就又有个问题：是先更新数据库，再删除缓存，还是先删除缓存，再更新数据库呢</p>
-<h4 id="先更新数据库-再删除缓存">先更新数据库，再删除缓存</h4>
+<h4 id="先更新数据库-再删除缓存">先更新数据库，再删除缓存<a class="heading-anchor" href="#先更新数据库-再删除缓存" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>正常的情况是这样的：</p>
 <ul>
 <li>先操作数据库，成功；</li>
@@ -918,7 +917,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>线程B删除缓存</li>
 <li>线程A将查到的旧值写入缓存</li>
 </ul>
-<h4 id="先删除缓存-再更新数据库">先删除缓存，再更新数据库</h4>
+<h4 id="先删除缓存-再更新数据库">先删除缓存，再更新数据库<a class="heading-anchor" href="#先删除缓存-再更新数据库" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>正常情况是这样的：</p>
 <ul>
 <li>先删除缓存，成功；</li>
@@ -941,8 +940,8 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p>推荐阅读：</p>
 <p><a href="https://mp.weixin.qq.com/s/3Fmv7h5p2QDtLxc9n1dp5A">https://mp.weixin.qq.com/s/3Fmv7h5p2QDtLxc9n1dp5A</a></p>
 <p><a href="https://zhuanlan.zhihu.com/p/48334686">https://zhuanlan.zhihu.com/p/48334686</a></p>
-<h3 id="使用缓存会出现什么问题">使用缓存会出现什么问题？</h3>
-<h4 id="缓存雪崩">缓存雪崩</h4>
+<h3 id="使用缓存会出现什么问题">使用缓存会出现什么问题？<a class="heading-anchor" href="#使用缓存会出现什么问题" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
+<h4 id="缓存雪崩">缓存雪崩<a class="heading-anchor" href="#缓存雪崩" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p><mark>缓存雪崩是指缓存同一时间大面积的失效</mark>，所以，后面的请求都会落到数据库上，造成数据库短时间内承受大量请求而崩掉。</p>
 <p><strong>解决方案</strong></p>
 <ol>
@@ -956,7 +955,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p>给每一个缓存数据增加相应的缓存标记，记录缓存的是否失效，如果缓存标记失效，则更新数据缓存。</p>
 </li>
 </ol>
-<h4 id="缓存穿透">缓存穿透</h4>
+<h4 id="缓存穿透">缓存穿透<a class="heading-anchor" href="#缓存穿透" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p><mark>缓存穿透是指缓存和数据库中都没有的数据</mark>，导致所有的请求都落到数据库上，造成数据库短时间内承受大量请求而崩掉。</p>
 <p><strong>解决方案</strong></p>
 <ol>
@@ -970,7 +969,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p>采用布隆过滤器，将所有可能存在的数据哈希到一个足够大的 bitmap 中，一个一定不存在的数据会被这个 bitmap 拦截掉，从而避免了对底层存储系统的查询压力。</p>
 </li>
 </ol>
-<h4 id="缓存击穿">缓存击穿</h4>
+<h4 id="缓存击穿">缓存击穿<a class="heading-anchor" href="#缓存击穿" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p><mark>缓存击穿是指缓存中没有但数据库中有的数据</mark>（一般是缓存时间到期），这时由于并发用户特别多，同时读缓存没读到数据，又同时去数据库去取数据，引起数据库压力瞬间增大，造成过大压力。</p>
 <p>缓存击穿是指一个 Key 非常热点，在不停地扛着大量的请求，大并发集中对这一个点进行访问，当这个 Key 在失效的瞬间，持续的大并发直接落到了数据库上，就在这个 Key 的点上击穿了缓存</p>
 <blockquote>
@@ -985,7 +984,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p>使用互斥锁：当缓存失效时，不立即去load db，先使用如 Redis 的 setnx 去设置一个互斥锁，当操作成功返回时再进行 load db 的操作并回设缓存，否则重试 get 缓存的 方法</p>
 </li>
 </ol>
-<h4 id="缓存预热">缓存预热</h4>
+<h4 id="缓存预热">缓存预热<a class="heading-anchor" href="#缓存预热" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>缓存预热就是系统上线后，将相关的缓存数据直接加载到缓存系统。这样就可以避免在用户请求的时候，先查询数据库，然后再将数据缓存的问题！用户直接查询事先被预热的缓存数据！</p>
 <p><strong>解决方案</strong></p>
 <ol>
@@ -999,7 +998,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p>定时刷新缓存；</p>
 </li>
 </ol>
-<h4 id="缓存降级">缓存降级</h4>
+<h4 id="缓存降级">缓存降级<a class="heading-anchor" href="#缓存降级" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>当访问量剧增、服务出现问题（如响应时间慢或不响应）或非核心服务影响到核心流程的性能时，仍然需要保证服务还是可用的，即使是有损服务。系统可以根据一些关键数据进行自动降级，也可以配置开关实现人工降级。</p>
 <p><strong>缓存降级的最终目的是保证核心服务可用，即使是有损的。而且有些服务是无法降级的（如加入购物车、结算）。</strong></p>
 <p>在进行降级之前要对系统进行梳理，看看系统是不是可以丢卒保帅；从而梳理出哪些必须誓死保护，哪些可降级；比如可以参考日志级别设置预案：</p>
@@ -1018,19 +1017,19 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 </li>
 </ol>
 <p>服务降级的目的，是为了防止 Redis 服务故障，导致数据库跟着一起发生雪崩问题。因此，对于不重要的缓存数据，可以采取服务降级策略，例如一个比较常见的做法就是，Redis出现问题，不去数据库查询，而是直接返回默认值给用户。</p>
-<h4 id="缓存热点key">缓存热点key</h4>
+<h4 id="缓存热点key">缓存热点key<a class="heading-anchor" href="#缓存热点key" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>缓存中的一个Key(比如一个促销商品)，在某个时间点过期的时候，恰好在这个时间点对这个Key有大量的并发请求过来，这些请求发现缓存过期一般都会从后端DB加载数据并回设到缓存，这个时候大并发的请求可能会瞬间把后端DB压垮。</p>
 <p><strong>解决方案</strong></p>
 <ol>
 <li>对缓存查询加锁，如果KEY不存在，就加锁，然后查DB入缓存，然后解锁；</li>
 <li>其他进程如果发现有锁就等待，然后等解锁后返回数据或者进入DB查询</li>
 </ol>
-<h3 id="redis-大-key-和-热-key-问题">Redis 大 key 和 热 Key 问题</h3>
+<h3 id="redis-大-key-和-热-key-问题">Redis 大 key 和 热 Key 问题<a class="heading-anchor" href="#redis-大-key-和-热-key-问题" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <blockquote>
 <p><a href="https://help.aliyun.com/document_detail/353223.html">https://help.aliyun.com/document_detail/353223.html</a></p>
 </blockquote>
 <p>Redis的过程中，如果未能及时发现并处理 Big keys（下文称为“大Key”）与 Hotkeys（下文称为“热Key”），可能会导致服务性能下降、用户体验变差，甚至引发大面积故障</p>
-<h4 id="大key">大Key</h4>
+<h4 id="大key">大Key<a class="heading-anchor" href="#大key" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>通常以Key的大小和Key中成员的数量来综合判定，例如：</p>
 <ul>
 <li>Key本身的数据量过大：一个String类型的Key，它的值为5 MB。</li>
@@ -1052,7 +1051,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>未定期清理无效数据，造成如HASH类型Key中的成员持续不断地增加；</li>
 <li>使用LIST类型Key的业务消费侧发生代码故障，造成对应Key的成员只增不减。</li>
 </ul>
-<h4 id="热key">热Key</h4>
+<h4 id="热key">热Key<a class="heading-anchor" href="#热key" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <p>通常以其接收到的Key被请求频率来判定，例如：</p>
 <ul>
 <li>QPS集中在特定的Key：Redis实例的总QPS（每秒查询率）为10,000，而其中一个Key的每秒访问量达到了7,000。</li>
@@ -1070,7 +1069,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <ul>
 <li>预期外的访问量陡增，如突然出现的爆款商品、访问量暴涨的热点新闻、直播间某主播搞活动带来的大量刷屏点赞、游戏中某区域发生多个工会之间的战斗涉及大量玩家等。</li>
 </ul>
-<h3 id="找出大-key-和-热-key-并解决">找出大 Key 和 热 Key 并解决</h3>
+<h3 id="找出大-key-和-热-key-并解决">找出大 Key 和 热 Key 并解决<a class="heading-anchor" href="#找出大-key-和-热-key-并解决" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis提供多种方案帮助您轻松找出大Key与热Key。</p>
 <ul>
 <li>实时 Top Key 统计</li>
@@ -1079,8 +1078,8 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li>业务层定位 key (对业务层加访问记录并异步汇总分析)</li>
 <li>通过 <code>MONITOR</code> 命令找出热 Key</li>
 </ul>
-<h3 id="优化大-key-和-热-key">优化大 Key 和 热 Key</h3>
-<h4 id="大-key">大 Key</h4>
+<h3 id="优化大-key-和-热-key">优化大 Key 和 热 Key<a class="heading-anchor" href="#优化大-key-和-热-key" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
+<h4 id="大-key">大 Key<a class="heading-anchor" href="#大-key" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <ul>
 <li>
 <p>对大Key进行拆分</p>
@@ -1096,16 +1095,16 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p>对过期数据进行定期清理</p>
 </li>
 </ul>
-<h4 id="热-key">热 Key</h4>
+<h4 id="热-key">热 Key<a class="heading-anchor" href="#热-key" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h4>
 <ul>
 <li>在Redis集群架构中对热Key进行复制</li>
 <li>在Redis集群架构中对热Key进行复制</li>
 </ul>
 <hr>
-<h2 id="八、分布式相关问题">八、分布式相关问题</h2>
-<h3 id="redis实现分布式锁">Redis实现分布式锁</h3>
+<h2 id="八、分布式相关问题">八、分布式相关问题<a class="heading-anchor" href="#八、分布式相关问题" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<h3 id="redis实现分布式锁">Redis实现分布式锁<a class="heading-anchor" href="#redis实现分布式锁" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>默认指定大家用的是 Redis 2.6.12 及更高的版本，就不再去讲 <code>setnx</code>、<code>expire</code> 这种了，直接 <code>set</code> 命令加锁</p>
-<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">set</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> key</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> value[expiration</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> EX</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> seconds</span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#6F42C1;--shiki-dark:#B392F0">PX</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> milliseconds]</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [NX</span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#6F42C1;--shiki-dark:#B392F0">XX]</span></span></code></pre>
+<pre class="astro-code astro-code-themes ink-light ink-dark" style="background-color:#f6f4ef;--shiki-dark-bg:#1b1918;color:#2b2926;--shiki-dark:#e4dfd8; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#1F4E79;--shiki-dark:#8FB8DE">set</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1"> key</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1"> value[expiration</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1"> EX</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1"> seconds</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">|</span><span style="color:#1F4E79;--shiki-dark:#8FB8DE">PX</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1"> milliseconds]</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> [NX</span><span style="color:#5C5852;--shiki-dark:#B0AAA1">|</span><span style="color:#1F4E79;--shiki-dark:#8FB8DE">XX]</span></span></code></pre>
 <blockquote>
 <p><em>SET</em> 命令的行为可以通过一系列参数来修改</p>
 <ul>
@@ -1115,7 +1114,7 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <li><code>XX</code> ：只在键已经存在时，才对键进行设置操作。</li>
 </ul>
 </blockquote>
-<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">SET</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> resource_name</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> my_random_value</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> NX</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PX</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 30000</span></span></code></pre>
+<pre class="astro-code astro-code-themes ink-light ink-dark" style="background-color:#f6f4ef;--shiki-dark-bg:#1b1918;color:#2b2926;--shiki-dark:#e4dfd8; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#1F4E79;--shiki-dark:#8FB8DE">SET</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1"> resource_name</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1"> my_random_value</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1"> NX</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1"> PX</span><span style="color:#8A5A00;--shiki-dark:#E0B36A"> 30000</span></span></code></pre>
 <p>这条指令的意思：当 key——resource_name 不存在时创建这样的 key，设值为 my_random_value，并设置过期时间 30000 毫秒。</p>
 <p>别看这干了两件事，因为 Redis 是单线程的，这一条指令不会被打断，所以是原子性的操作。</p>
 <p>Redis 实现分布式锁的主要步骤：</p>
@@ -1127,45 +1126,45 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 </ol>
 <p>设置一个随机值的意思是在解锁时候判断 key 的值和我们存储的随机数是不是一样，一样的话，才是自己的锁，直接 <code>del</code> 解锁就行。</p>
 <p>当然这个两个操作要保证原子性，所以 Redis 给出了一段 lua 脚本（Redis 服务器会单线程原子性执行 lua 脚本，保证 lua 脚本在处理的过程中不会被任意其它请求打断。）：</p>
-<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="lua"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> redis.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">call</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"get"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,KEYS[</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">]) </span><span style="color:#D73A49;--shiki-dark:#F97583">==</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ARGV[</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">] </span><span style="color:#D73A49;--shiki-dark:#F97583">then</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> redis.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">call</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"del"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,KEYS[</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">])</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">else</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    return</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span></span>
-<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">end</span></span></code></pre>
-<h3 id="上述-redis-分布式锁的缺点">上述 Redis 分布式锁的缺点</h3>
+<pre class="astro-code astro-code-themes ink-light ink-dark" style="background-color:#f6f4ef;--shiki-dark-bg:#1b1918;color:#2b2926;--shiki-dark:#e4dfd8; overflow-x: auto;" tabindex="0" data-language="lua"><code><span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">if</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> redis.</span><span style="color:#1F4E79;--shiki-dark:#8FB8DE">call</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">(</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1">"get"</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">,KEYS[</span><span style="color:#8A5A00;--shiki-dark:#E0B36A">1</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">]) </span><span style="color:#5C5852;--shiki-dark:#B0AAA1">==</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> ARGV[</span><span style="color:#8A5A00;--shiki-dark:#E0B36A">1</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">] </span><span style="color:#B3321B;--shiki-dark:#F08A6F">then</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">    return</span><span style="color:#2B2926;--shiki-dark:#E4DFD8"> redis.</span><span style="color:#1F4E79;--shiki-dark:#8FB8DE">call</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">(</span><span style="color:#3F6B4C;--shiki-dark:#9CC5A1">"del"</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">,KEYS[</span><span style="color:#8A5A00;--shiki-dark:#E0B36A">1</span><span style="color:#2B2926;--shiki-dark:#E4DFD8">])</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">else</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">    return</span><span style="color:#8A5A00;--shiki-dark:#E0B36A"> 0</span></span>
+<span class="line"><span style="color:#B3321B;--shiki-dark:#F08A6F">end</span></span></code></pre>
+<h3 id="上述-redis-分布式锁的缺点">上述 Redis 分布式锁的缺点<a class="heading-anchor" href="#上述-redis-分布式锁的缺点" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>其实上面那种方案最大的问题，就是如果你对某个 redis master 实例，写入了 myLock 这种锁 key 的 value，此时会异步复制给对应的 master slave 实例。但是这个过程中一旦发生 redis m aster 宕机，主备切换，redis slave 变为了 redis master。</p>
 <p>接着就会导致，客户端 2 来尝试加锁的时候，在新的 redis master 上完成了加锁，而客户端 1 也以为自己成功加了锁。此时就会导致多个客户端对一个分布式锁完成了加锁。这时系统在业 务语义上一定会出现问题，导致各种脏数据的产生。</p>
-<h3 id="zk-实现分布式锁的思路">zk 实现分布式锁的思路</h3>
+<h3 id="zk-实现分布式锁的思路">zk 实现分布式锁的思路<a class="heading-anchor" href="#zk-实现分布式锁的思路" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <ol>
 <li>客户端对某个方法加锁时，在 zk 上的与该方法对应的指定节点的目录下，生成一个唯一 的瞬时有序节点 node1;</li>
 <li>客户端获取该路径下所有已经创建的子节点，如果发现自己创建的 node1 的序号是最小 的，就认为这个客户端获得了锁。</li>
 <li>如果发现 node1 不是最小的，则监听比自己创建节点序号小的最大的节点，进入等待。</li>
 <li>获取锁后，处理完逻辑，删除自己创建的 node1 即可。</li>
 </ol>
-<h3 id="如何解决-redis-的并发竞争-key-问题">如何解决 Redis 的并发竞争 Key 问题</h3>
+<h3 id="如何解决-redis-的并发竞争-key-问题">如何解决 Redis 的并发竞争 Key 问题<a class="heading-anchor" href="#如何解决-redis-的并发竞争-key-问题" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>所谓 Redis 的并发竞争 Key 的问题也就是多个系统同时对一个 key 进行操作，但是最后执行的顺序和我们期望的顺序不同，这样也就导致了结果的不同！</p>
 <p>推荐一种方案：分布式锁（zookeeper 和 redis 都可以实现分布式锁）。（如果不存在 Redis 的并发竞争 Key 问题，不要使用分布式锁，这样会影响性能）</p>
 <p>基于zookeeper临时有序节点可以实现的分布式锁。大致思想为：每个客户端对某个方法加锁时，在zookeeper上的与该方法对应的指定节点的目录下，生成一个唯一的瞬时有序节点。 判断是否获取锁的方式很简单，只需要判断有序节点中序号最小的一个。 当释放锁的时候，只需将这个瞬时节点删除即可。同时，其可以避免服务宕机导致的锁无法释放，而产生的死锁问题。完成业务流程后，删除对应的子节点释放锁。</p>
 <p>在实践中，当然是从以可靠性为主。所以首推Zookeeper。</p>
 <p>参考：<a href="https://www.jianshu.com/p/8bddd381de06">https://www.jianshu.com/p/8bddd381de06</a></p>
-<h3 id="分布式redis是前期做还是后期规模上来了再做好-为什么">分布式Redis是前期做还是后期规模上来了再做好？为什么？</h3>
+<h3 id="分布式redis是前期做还是后期规模上来了再做好-为什么">分布式Redis是前期做还是后期规模上来了再做好？为什么？<a class="heading-anchor" href="#分布式redis是前期做还是后期规模上来了再做好-为什么" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>既然Redis是如此的轻量（单实例只使用1M内存），为防止以后的扩容，最好的办法就是一开始就启动较多实例。即便你只有一台服务器，你也可以一开始就让Redis以分布式的方式运行，使用分区，在同一台服务器上启动多个实例。</p>
 <p>一开始就多设置几个Redis实例，例如32或者64个实例，对大多数用户来说这操作起来可能比较麻烦，但是从长久来看做这点牺牲是值得的。</p>
 <p>这样的话，当你的数据不断增长，需要更多的Redis服务器时，你需要做的就是仅仅将Redis实例从一台服务迁移到另外一台服务器而已（而不用考虑重新分区的问题）。一旦你添加了另一台服务器，你需要将你一半的Redis实例从第一台机器迁移到第二台机器。</p>
-<h3 id="什么是-redlock">什么是 RedLock</h3>
+<h3 id="什么是-redlock">什么是 RedLock<a class="heading-anchor" href="#什么是-redlock" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>Redis 官方站提出了一种权威的基于 Redis 实现分布式锁的方式名叫 Redlock，此种方式比原先的单节点的方法更安全。它可以保证以下特性：</p>
 <p>安全特性：互斥访问，即永远只有一个 client 能拿到锁
 避免死锁：最终 client 都可能拿到锁，不会出现死锁的情况，即使原本锁住某资源的 client crash 了或者出现了网络分区
 容错性：只要大部分 Redis 节点存活就可以正常提供服务</p>
 <hr>
-<h2 id="十、其他问题">十、其他问题</h2>
-<h3 id="使用redis做过异步队列吗-是如何实现的">使用Redis做过异步队列吗，是如何实现的</h3>
+<h2 id="十、其他问题">十、其他问题<a class="heading-anchor" href="#十、其他问题" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
+<h3 id="使用redis做过异步队列吗-是如何实现的">使用Redis做过异步队列吗，是如何实现的<a class="heading-anchor" href="#使用redis做过异步队列吗-是如何实现的" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>使用 list 类型保存数据信息，rpush 生产消息，lpop 消费消息，当 lpop 没有消息时，可以 sleep 一段时间，然后再检查有没有信息，如果不想 sleep 的话，可以使用 blpop，在没有信息的时候，会一直阻塞，直到信息的到来。redis 可以通过 pub/sub 主题订阅模式实现一个生产者，多个消费者，当然也存在一定的缺点，当消费者下线时，生产的消息会丢失。</p>
-<h3 id="redis如何实现延时队列">Redis如何实现延时队列</h3>
+<h3 id="redis如何实现延时队列">Redis如何实现延时队列<a class="heading-anchor" href="#redis如何实现延时队列" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>使用 sortedset，使用时间戳做 score，消息内容作为 key，调用 zadd 来生产消息，消费者使用 zrangbyscore 获取 n 秒之前的数据做轮询处理。</p>
-<h3 id="redis如何做内存优化">Redis如何做内存优化？</h3>
+<h3 id="redis如何做内存优化">Redis如何做内存优化？<a class="heading-anchor" href="#redis如何做内存优化" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>尽可能使用散列表（hashes），散列表（是说散列表里面存储的数少）使用的内存非常小，所以你应该尽可能的将你的数据模型抽象到一个散列表里面。比如你的web系统中有一个用户对象，不要为这个用户的名称，姓氏，邮箱，密码设置单独的key，而是应该把这个用户的所有信息存储到一张散列表里面。</p>
-<h3 id="redis-使用误区">Redis 使用误区</h3>
+<h3 id="redis-使用误区">Redis 使用误区<a class="heading-anchor" href="#redis-使用误区" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p><strong>键过大</strong></p>
 <p>Redis的key是string类型，最大可以是512MB，那么实际中是不是也可以这样用呢？答案是否定的，redis将key保存在一个全局的hashtable，如果key过大，一是占用过多的内存，二是计算hash和字符串比较都会更耗时；一般建议key的大小不超过2kB。</p>
 <p><strong>Big key</strong></p>
@@ -1176,15 +1175,15 @@ ziplist 将表中每一项存放在前后连续的地址空间内，每一项因
 <p>内存过大有什么问题呢？上文中在讲到持久化的时候其实有说到，无论是生成RDB文件，还是AOF重写，都是要对整个实例的内存数据进行扫描，非常消耗CPU和磁盘资源；当使用Backgroud方式创建子进程时也会涉及到内存空间的拷贝，即便使用了COW机制，也会占用相当的内存开销。另外，在主从复制的第一阶段，save、传输和加载RDB文件的开销，也会随着RDB文件的变大而变大。当单个实例达到瓶颈时，更好的解决方案应该是采用集群方案。</p>
 <p><strong>大量key同时过期</strong></p>
 <p>redis删除过期键采用了惰性删除和定期删除相结合的策略，惰性删除则是在每次GET/SET操作时去删，定期删除，则是在时间事件中，从整个key空间随机取样，直到过期键比率小于25%，如果同时有大量key过期的话，极可能导致主线程阻塞。一般可以通过做散列来优化处理。</p>
-<h3 id="redis-中的管道有什么用">Redis 中的管道有什么用?</h3>
+<h3 id="redis-中的管道有什么用">Redis 中的管道有什么用?<a class="heading-anchor" href="#redis-中的管道有什么用" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>一次请求/响应服务器能实现处理新的请求即使旧的请求还未被响应。这样就可以将多个命令发送到服务器，而不用等待回复，最后在一个步骤中读取该答复。</p>
 <p>这就是管道(pipelining)，是一种几十年来广泛使用的技术。例如许多 POP3 协议已经实现支持这个功 能，大大加快了从服务器下载新邮件的过程。</p>
-<h3 id="假如-redis-里面有-1-亿个-key-其中有-10w-个-key-是以某个固定的已知的前缀开头的-如-果将它们全部找出来">假如 Redis 里面有 <strong>1</strong> 亿个 key，其中有 10w 个 key 是以某个固定的已知的前缀开头的，如 果将它们全部找出来?</h3>
+<h3 id="假如-redis-里面有-1-亿个-key-其中有-10w-个-key-是以某个固定的已知的前缀开头的-如-果将它们全部找出来">假如 Redis 里面有 <strong>1</strong> 亿个 key，其中有 10w 个 key 是以某个固定的已知的前缀开头的，如 果将它们全部找出来?<a class="heading-anchor" href="#假如-redis-里面有-1-亿个-key-其中有-10w-个-key-是以某个固定的已知的前缀开头的-如-果将它们全部找出来" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h3>
 <p>使用 keys 指令可以扫出指定模式的 key 列表。</p>
 <p>对方接着追问:如果这个 redis 正在给线上的业务提供服务，那使用 keys 指令会有什么问题?</p>
 <p>这个时候你要回答 redis 关键的一个特性：redis 的单线程的。keys 指令会导致线程阻塞一段时间，线上服务会停顿，直到指令执行完毕，服务才能恢复。这个时候可以使用 scan 指 令，scan 指令可以无阻塞的提取出指定模式的 key 列表，但是会有一定的重复概率，在客 户端做一次去重就可以了，但是整体所花费的时间会比直接用 keys 指令长。</p>
-<h2 id="references">References</h2>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="复制本节链接" title="复制本节链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a></h2>
 <p><a href="https://juejin.im/post/6844904017387077640">https://juejin.im/post/6844904017387077640</a></p>
 <p><a href="https://www.wmyskxz.com/2020/03/25/dong-yi-dian-python-xi-lie-kuai-su-ru-men-1/#toc-heading-22">https://www.wmyskxz.com/2020/03/25/dong-yi-dian-python-xi-lie-kuai-su-ru-men-1/#toc-heading-22</a></p>
 <p><a href="https://mp.weixin.qq.com/s/f9N13fnyTtnu2D5sKZiu9w">https://mp.weixin.qq.com/s/f9N13fnyTtnu2D5sKZiu9w</a></p>
-<p><a href="https://blog.csdn.net/ThinkWon/article/details/103522351/">https://blog.csdn.net/ThinkWon/article/details/103522351/</a></p></div><nav class="pager" aria-label="上一篇和下一篇" data-astro-cid-n67f4zmd><a class="prev" href="/begun-blog/interview/MySQL-FAQ/" data-astro-cid-n67f4zmd><small data-astro-cid-n67f4zmd>上一篇</small>MYSQL 部分</a><a class="next" href="/begun-blog/interview/Network-FAQ/" data-astro-cid-n67f4zmd><small data-astro-cid-n67f4zmd>下一篇</small>计算机网络部分</a></nav><section class="comments" aria-labelledby="comments-h" data-astro-cid-nuen6n26><h2 id="comments-h" class="sr-only" data-astro-cid-nuen6n26>评论</h2><div class="waline-mount" data-server="https://begun-blog-waline.vercel.app/" data-path="/interview/Redis-FAQ.html" data-astro-cid-nuen6n26><p class="loading" data-astro-cid-nuen6n26>评论加载中…</p></div></section><script type="module" src="/begun-blog/_astro/Comments.astro_astro_type_script_index_0_lang.BnUirhF4.js"></script></article><aside class="toc-col" data-astro-cid-bnohfldf><div class="toc-sticky" data-astro-cid-bnohfldf><nav class="toc" aria-label="本文目录" data-astro-cid-7k3pnqyz><p class="toc-title" data-astro-cid-7k3pnqyz>本文目录</p><ol data-astro-cid-7k3pnqyz><li class="d2" data-astro-cid-7k3pnqyz><a href="#一、redis-基础问题" data-astro-cid-7k3pnqyz>一、Redis 基础问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis是什么" data-astro-cid-7k3pnqyz>Redis是什么</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#为什么要用缓存-为什么使用-redis" data-astro-cid-7k3pnqyz>为什么要用缓存？为什么使用 Redis？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#用缓存-肯定是因为他快-那-redis-为什么这么快" data-astro-cid-7k3pnqyz>用缓存，肯定是因为他快，那 Redis 为什么这么快</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-属于单线程还是多线程" data-astro-cid-7k3pnqyz>Redis 属于单线程还是多线程？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#为什么早期版本的-redis-选择单线程" data-astro-cid-7k3pnqyz>为什么早期版本的 Redis 选择单线程？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-和-memcached-的区别" data-astro-cid-7k3pnqyz>Redis 和 Memcached 的区别</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#最后总结下-redis-优缺点" data-astro-cid-7k3pnqyz>最后总结下 Redis 优缺点</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#key-最大是多少-单个实例最多支持多少个key" data-astro-cid-7k3pnqyz>key 最大是多少 ，单个实例最多支持多少个key</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#二、redis-数据结构问题" data-astro-cid-7k3pnqyz>二、Redis 数据结构问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-都支持哪些数据类型" data-astro-cid-7k3pnqyz>Redis 都支持哪些数据类型</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#那你能说说这些数据类型的使用指令吗" data-astro-cid-7k3pnqyz>那你能说说这些数据类型的使用指令吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#string-是如何实现的" data-astro-cid-7k3pnqyz>String 是如何实现的</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-的-sds-和-c-中字符串相比有什么优势" data-astro-cid-7k3pnqyz>Redis 的 SDS 和 C 中字符串相比有什么优势？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis的字符串实现-如何保证二进制安全" data-astro-cid-7k3pnqyz>Redis的字符串实现，如何保证二进制安全</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#说说-list" data-astro-cid-7k3pnqyz>说说 List</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#字典hash是如何实现的-rehash-了解吗" data-astro-cid-7k3pnqyz>字典Hash是如何实现的？Rehash 了解吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#说说-zset-吧" data-astro-cid-7k3pnqyz>说说 Zset 吧</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#跳跃表是如何实现的-原理" data-astro-cid-7k3pnqyz>跳跃表是如何实现的？原理？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#除了5种基本数据类型-还知道其他数据结构不" data-astro-cid-7k3pnqyz>除了5种基本数据类型，还知道其他数据结构不</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#这些都会-那你能说说-redis-使用场景不-你们项目中是怎么用的" data-astro-cid-7k3pnqyz>这些都会，那你能说说 Redis 使用场景不，你们项目中是怎么用的</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#三、redis持久化问题" data-astro-cid-7k3pnqyz>三、Redis持久化问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#你对-redis-的持久化机制了解吗-能讲一下吗" data-astro-cid-7k3pnqyz>你对 Redis 的持久化机制了解吗？能讲一下吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#解释一下持久化发生了什么" data-astro-cid-7k3pnqyz>解释一下持久化发生了什么</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-持久化的方式有哪写" data-astro-cid-7k3pnqyz>Redis 持久化的方式有哪写</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#rdb-做快照时会阻塞线程吗" data-astro-cid-7k3pnqyz>RDB 做快照时会阻塞线程吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#rdb-做快照的时候数据能修改吗" data-astro-cid-7k3pnqyz>RDB 做快照的时候数据能修改吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#aof-日志是如何实现的" data-astro-cid-7k3pnqyz>AOF 日志是如何实现的？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#rdb-和-aof-各自有什么优缺点" data-astro-cid-7k3pnqyz>RDB 和 AOF 各自有什么优缺点？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#aof-如果文件越来愈大-怎么办" data-astro-cid-7k3pnqyz>aof 如果文件越来愈大 怎么办？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#fork耗时问题定位" data-astro-cid-7k3pnqyz>fork耗时问题定位</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#两种持久化方式如何选择" data-astro-cid-7k3pnqyz>两种持久化方式如何选择？</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#四、redis事务问题" data-astro-cid-7k3pnqyz>四、Redis事务问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis事务的概念" data-astro-cid-7k3pnqyz>Redis事务的概念？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis事务的三个阶段、三特性" data-astro-cid-7k3pnqyz>Redis事务的三个阶段、三特性</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis事务支持隔离性吗" data-astro-cid-7k3pnqyz>Redis事务支持隔离性吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis事务保证原子性吗-支持回滚吗" data-astro-cid-7k3pnqyz>Redis事务保证原子性吗，支持回滚吗？</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#五、redis-集群问题" data-astro-cid-7k3pnqyz>五、Redis 集群问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#主从同步了解吗" data-astro-cid-7k3pnqyz>主从同步了解吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#那主从复制会存在哪些问题呢" data-astro-cid-7k3pnqyz>那主从复制会存在哪些问题呢？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#什么是哨兵" data-astro-cid-7k3pnqyz>什么是哨兵</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#那你能说下哨兵的工作原理吗" data-astro-cid-7k3pnqyz>那你能说下哨兵的工作原理吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#新的主服务器是怎样被挑选出来的" data-astro-cid-7k3pnqyz>新的主服务器是怎样被挑选出来的？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-集群使用过吗-原理" data-astro-cid-7k3pnqyz>Redis 集群使用过吗？原理？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#集群中数据如何分区" data-astro-cid-7k3pnqyz>集群中数据如何分区？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#节点之间的通信机制了解吗" data-astro-cid-7k3pnqyz>节点之间的通信机制了解吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#集群数据如何存储的有了解吗" data-astro-cid-7k3pnqyz>集群数据如何存储的有了解吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis集群最大节点个数是多少" data-astro-cid-7k3pnqyz>Redis集群最大节点个数是多少？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis集群会有写操作丢失吗-为什么" data-astro-cid-7k3pnqyz>Redis集群会有写操作丢失吗？为什么？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis集群之间是如何复制的" data-astro-cid-7k3pnqyz>Redis集群之间是如何复制的？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis是单线程的-如何提高多核cpu的利用率" data-astro-cid-7k3pnqyz>Redis是单线程的，如何提高多核CPU的利用率？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#为什么要做redis分区" data-astro-cid-7k3pnqyz>为什么要做Redis分区？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#有哪些redis分区实现方案" data-astro-cid-7k3pnqyz>有哪些Redis分区实现方案？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis分区有什么缺点" data-astro-cid-7k3pnqyz>Redis分区有什么缺点？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-的高可用" data-astro-cid-7k3pnqyz>Redis 的高可用</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis的扩展性" data-astro-cid-7k3pnqyz>Redis的扩展性</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#六、redis-内存相关问题" data-astro-cid-7k3pnqyz>六、Redis 内存相关问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-过期键的删除策略" data-astro-cid-7k3pnqyz>Redis 过期键的删除策略？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-的淘汰策略有哪些" data-astro-cid-7k3pnqyz>Redis 的淘汰策略有哪些？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-内存满了怎么办" data-astro-cid-7k3pnqyz>Redis 内存满了怎么办</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-线程模型" data-astro-cid-7k3pnqyz>Redis 线程模型</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-内存模型" data-astro-cid-7k3pnqyz>Redis 内存模型</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#七、redis-缓存异常问题" data-astro-cid-7k3pnqyz>七、Redis 缓存异常问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis常见性能问题和解决方案" data-astro-cid-7k3pnqyz>Redis常见性能问题和解决方案？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#如何保证缓存与数据库双写时的数据一致性" data-astro-cid-7k3pnqyz>如何保证缓存与数据库双写时的数据一致性？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#使用缓存会出现什么问题" data-astro-cid-7k3pnqyz>使用缓存会出现什么问题？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-大-key-和-热-key-问题" data-astro-cid-7k3pnqyz>Redis 大 key 和 热 Key 问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#找出大-key-和-热-key-并解决" data-astro-cid-7k3pnqyz>找出大 Key 和 热 Key 并解决</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#优化大-key-和-热-key" data-astro-cid-7k3pnqyz>优化大 Key 和 热 Key</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#八、分布式相关问题" data-astro-cid-7k3pnqyz>八、分布式相关问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis实现分布式锁" data-astro-cid-7k3pnqyz>Redis实现分布式锁</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#上述-redis-分布式锁的缺点" data-astro-cid-7k3pnqyz>上述 Redis 分布式锁的缺点</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#zk-实现分布式锁的思路" data-astro-cid-7k3pnqyz>zk 实现分布式锁的思路</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#如何解决-redis-的并发竞争-key-问题" data-astro-cid-7k3pnqyz>如何解决 Redis 的并发竞争 Key 问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#分布式redis是前期做还是后期规模上来了再做好-为什么" data-astro-cid-7k3pnqyz>分布式Redis是前期做还是后期规模上来了再做好？为什么？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#什么是-redlock" data-astro-cid-7k3pnqyz>什么是 RedLock</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#十、其他问题" data-astro-cid-7k3pnqyz>十、其他问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#使用redis做过异步队列吗-是如何实现的" data-astro-cid-7k3pnqyz>使用Redis做过异步队列吗，是如何实现的</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis如何实现延时队列" data-astro-cid-7k3pnqyz>Redis如何实现延时队列</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis如何做内存优化" data-astro-cid-7k3pnqyz>Redis如何做内存优化？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-使用误区" data-astro-cid-7k3pnqyz>Redis 使用误区</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-中的管道有什么用" data-astro-cid-7k3pnqyz>Redis 中的管道有什么用?</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#假如-redis-里面有-1-亿个-key-其中有-10w-个-key-是以某个固定的已知的前缀开头的-如-果将它们全部找出来" data-astro-cid-7k3pnqyz>假如 Redis 里面有 1 亿个 key，其中有 10w 个 key 是以某个固定的已知的前缀开头的，如 果将它们全部找出来?</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#references" data-astro-cid-7k3pnqyz>References</a></li></ol></nav><script type="module">var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>!!e);if(t.length){let n=!1,r=()=>{n=!1;let r=innerHeight*.3,i=0;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>e.classList.toggle(`active`,t===i))};addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r()}</script></div></aside></div></div></main><footer class="site-footer" data-astro-cid-hkbrpulz><div class="container foot wide" data-astro-cid-hkbrpulz><div data-astro-cid-hkbrpulz><a class="brand small" href="/begun-blog/" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="22" height="22" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><p data-astro-cid-hkbrpulz>从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。</p></div><nav aria-label="页脚导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a><a href="/begun-blog/rss.xml" data-astro-cid-hkbrpulz>RSS</a><a href="https://github.com/began-zhao/begun-blog" data-astro-cid-hkbrpulz>GitHub</a></nav><p class="copy" data-astro-cid-hkbrpulz>© 2019–2026 咖飞</p></div></footer></body></html><script type="module">var e=document.querySelector(`.sidebar-box`);if(e){if(matchMedia(`(max-width: 959px)`).matches)e.open=!1;else{let t=e.querySelector(`.sidebar-scroll`),n=t?.querySelector(`[aria-current="page"]`);t&&n&&(t.scrollTop=n.getBoundingClientRect().top-t.getBoundingClientRect().top-t.clientHeight/2)}}</script>
+<p><a href="https://blog.csdn.net/ThinkWon/article/details/103522351/">https://blog.csdn.net/ThinkWon/article/details/103522351/</a></p></div><nav class="pager" aria-label="上一篇和下一篇" data-astro-cid-n67f4zmd><a class="prev" href="/begun-blog/interview/MySQL-FAQ/" data-astro-cid-n67f4zmd><small data-astro-cid-n67f4zmd>← 上一篇</small>MYSQL 部分</a><a class="next" href="/begun-blog/interview/Network-FAQ/" data-astro-cid-n67f4zmd><small data-astro-cid-n67f4zmd>下一篇 →</small>计算机网络部分</a></nav><section class="comments" aria-labelledby="comments-h" data-astro-cid-nuen6n26><h2 id="comments-h" class="sr-only" data-astro-cid-nuen6n26>评论</h2><div class="waline-mount" data-server="https://begun-blog-waline.vercel.app/" data-path="/interview/Redis-FAQ.html" data-astro-cid-nuen6n26><p class="loading" data-astro-cid-nuen6n26>评论加载中…</p></div></section><script type="module" src="/begun-blog/_astro/Comments.astro_astro_type_script_index_0_lang.BnUirhF4.js"></script></article><aside class="toc-col" data-astro-cid-bnohfldf><div class="toc-sticky" data-astro-cid-bnohfldf><nav class="toc side" aria-label="本文目录" data-astro-cid-7k3pnqyz><p class="toc-title" data-astro-cid-7k3pnqyz>本文目录 · <span data-read-percent data-astro-cid-7k3pnqyz>0%</span></p><ol data-astro-cid-7k3pnqyz><li class="d2" data-astro-cid-7k3pnqyz><a href="#一、redis-基础问题" data-astro-cid-7k3pnqyz>一、Redis 基础问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis是什么" data-astro-cid-7k3pnqyz>Redis是什么</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#为什么要用缓存-为什么使用-redis" data-astro-cid-7k3pnqyz>为什么要用缓存？为什么使用 Redis？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#用缓存-肯定是因为他快-那-redis-为什么这么快" data-astro-cid-7k3pnqyz>用缓存，肯定是因为他快，那 Redis 为什么这么快</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-属于单线程还是多线程" data-astro-cid-7k3pnqyz>Redis 属于单线程还是多线程？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#为什么早期版本的-redis-选择单线程" data-astro-cid-7k3pnqyz>为什么早期版本的 Redis 选择单线程？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-和-memcached-的区别" data-astro-cid-7k3pnqyz>Redis 和 Memcached 的区别</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#最后总结下-redis-优缺点" data-astro-cid-7k3pnqyz>最后总结下 Redis 优缺点</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#key-最大是多少-单个实例最多支持多少个key" data-astro-cid-7k3pnqyz>key 最大是多少 ，单个实例最多支持多少个key</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#二、redis-数据结构问题" data-astro-cid-7k3pnqyz>二、Redis 数据结构问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-都支持哪些数据类型" data-astro-cid-7k3pnqyz>Redis 都支持哪些数据类型</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#那你能说说这些数据类型的使用指令吗" data-astro-cid-7k3pnqyz>那你能说说这些数据类型的使用指令吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#string-是如何实现的" data-astro-cid-7k3pnqyz>String 是如何实现的</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-的-sds-和-c-中字符串相比有什么优势" data-astro-cid-7k3pnqyz>Redis 的 SDS 和 C 中字符串相比有什么优势？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis的字符串实现-如何保证二进制安全" data-astro-cid-7k3pnqyz>Redis的字符串实现，如何保证二进制安全</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#说说-list" data-astro-cid-7k3pnqyz>说说 List</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#字典hash是如何实现的-rehash-了解吗" data-astro-cid-7k3pnqyz>字典Hash是如何实现的？Rehash 了解吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#说说-zset-吧" data-astro-cid-7k3pnqyz>说说 Zset 吧</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#跳跃表是如何实现的-原理" data-astro-cid-7k3pnqyz>跳跃表是如何实现的？原理？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#除了5种基本数据类型-还知道其他数据结构不" data-astro-cid-7k3pnqyz>除了5种基本数据类型，还知道其他数据结构不</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#这些都会-那你能说说-redis-使用场景不-你们项目中是怎么用的" data-astro-cid-7k3pnqyz>这些都会，那你能说说 Redis 使用场景不，你们项目中是怎么用的</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#三、redis持久化问题" data-astro-cid-7k3pnqyz>三、Redis持久化问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#你对-redis-的持久化机制了解吗-能讲一下吗" data-astro-cid-7k3pnqyz>你对 Redis 的持久化机制了解吗？能讲一下吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#解释一下持久化发生了什么" data-astro-cid-7k3pnqyz>解释一下持久化发生了什么</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-持久化的方式有哪写" data-astro-cid-7k3pnqyz>Redis 持久化的方式有哪写</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#rdb-做快照时会阻塞线程吗" data-astro-cid-7k3pnqyz>RDB 做快照时会阻塞线程吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#rdb-做快照的时候数据能修改吗" data-astro-cid-7k3pnqyz>RDB 做快照的时候数据能修改吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#aof-日志是如何实现的" data-astro-cid-7k3pnqyz>AOF 日志是如何实现的？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#rdb-和-aof-各自有什么优缺点" data-astro-cid-7k3pnqyz>RDB 和 AOF 各自有什么优缺点？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#aof-如果文件越来愈大-怎么办" data-astro-cid-7k3pnqyz>aof 如果文件越来愈大 怎么办？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#fork耗时问题定位" data-astro-cid-7k3pnqyz>fork耗时问题定位</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#两种持久化方式如何选择" data-astro-cid-7k3pnqyz>两种持久化方式如何选择？</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#四、redis事务问题" data-astro-cid-7k3pnqyz>四、Redis事务问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis事务的概念" data-astro-cid-7k3pnqyz>Redis事务的概念？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis事务的三个阶段、三特性" data-astro-cid-7k3pnqyz>Redis事务的三个阶段、三特性</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis事务支持隔离性吗" data-astro-cid-7k3pnqyz>Redis事务支持隔离性吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis事务保证原子性吗-支持回滚吗" data-astro-cid-7k3pnqyz>Redis事务保证原子性吗，支持回滚吗？</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#五、redis-集群问题" data-astro-cid-7k3pnqyz>五、Redis 集群问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#主从同步了解吗" data-astro-cid-7k3pnqyz>主从同步了解吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#那主从复制会存在哪些问题呢" data-astro-cid-7k3pnqyz>那主从复制会存在哪些问题呢？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#什么是哨兵" data-astro-cid-7k3pnqyz>什么是哨兵</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#那你能说下哨兵的工作原理吗" data-astro-cid-7k3pnqyz>那你能说下哨兵的工作原理吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#新的主服务器是怎样被挑选出来的" data-astro-cid-7k3pnqyz>新的主服务器是怎样被挑选出来的？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-集群使用过吗-原理" data-astro-cid-7k3pnqyz>Redis 集群使用过吗？原理？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#集群中数据如何分区" data-astro-cid-7k3pnqyz>集群中数据如何分区？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#节点之间的通信机制了解吗" data-astro-cid-7k3pnqyz>节点之间的通信机制了解吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#集群数据如何存储的有了解吗" data-astro-cid-7k3pnqyz>集群数据如何存储的有了解吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis集群最大节点个数是多少" data-astro-cid-7k3pnqyz>Redis集群最大节点个数是多少？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis集群会有写操作丢失吗-为什么" data-astro-cid-7k3pnqyz>Redis集群会有写操作丢失吗？为什么？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis集群之间是如何复制的" data-astro-cid-7k3pnqyz>Redis集群之间是如何复制的？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis是单线程的-如何提高多核cpu的利用率" data-astro-cid-7k3pnqyz>Redis是单线程的，如何提高多核CPU的利用率？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#为什么要做redis分区" data-astro-cid-7k3pnqyz>为什么要做Redis分区？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#有哪些redis分区实现方案" data-astro-cid-7k3pnqyz>有哪些Redis分区实现方案？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis分区有什么缺点" data-astro-cid-7k3pnqyz>Redis分区有什么缺点？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-的高可用" data-astro-cid-7k3pnqyz>Redis 的高可用</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis的扩展性" data-astro-cid-7k3pnqyz>Redis的扩展性</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#六、redis-内存相关问题" data-astro-cid-7k3pnqyz>六、Redis 内存相关问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-过期键的删除策略" data-astro-cid-7k3pnqyz>Redis 过期键的删除策略？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-的淘汰策略有哪些" data-astro-cid-7k3pnqyz>Redis 的淘汰策略有哪些？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-内存满了怎么办" data-astro-cid-7k3pnqyz>Redis 内存满了怎么办</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-线程模型" data-astro-cid-7k3pnqyz>Redis 线程模型</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-内存模型" data-astro-cid-7k3pnqyz>Redis 内存模型</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#七、redis-缓存异常问题" data-astro-cid-7k3pnqyz>七、Redis 缓存异常问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis常见性能问题和解决方案" data-astro-cid-7k3pnqyz>Redis常见性能问题和解决方案？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#如何保证缓存与数据库双写时的数据一致性" data-astro-cid-7k3pnqyz>如何保证缓存与数据库双写时的数据一致性？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#使用缓存会出现什么问题" data-astro-cid-7k3pnqyz>使用缓存会出现什么问题？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-大-key-和-热-key-问题" data-astro-cid-7k3pnqyz>Redis 大 key 和 热 Key 问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#找出大-key-和-热-key-并解决" data-astro-cid-7k3pnqyz>找出大 Key 和 热 Key 并解决</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#优化大-key-和-热-key" data-astro-cid-7k3pnqyz>优化大 Key 和 热 Key</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#八、分布式相关问题" data-astro-cid-7k3pnqyz>八、分布式相关问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis实现分布式锁" data-astro-cid-7k3pnqyz>Redis实现分布式锁</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#上述-redis-分布式锁的缺点" data-astro-cid-7k3pnqyz>上述 Redis 分布式锁的缺点</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#zk-实现分布式锁的思路" data-astro-cid-7k3pnqyz>zk 实现分布式锁的思路</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#如何解决-redis-的并发竞争-key-问题" data-astro-cid-7k3pnqyz>如何解决 Redis 的并发竞争 Key 问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#分布式redis是前期做还是后期规模上来了再做好-为什么" data-astro-cid-7k3pnqyz>分布式Redis是前期做还是后期规模上来了再做好？为什么？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#什么是-redlock" data-astro-cid-7k3pnqyz>什么是 RedLock</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#十、其他问题" data-astro-cid-7k3pnqyz>十、其他问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#使用redis做过异步队列吗-是如何实现的" data-astro-cid-7k3pnqyz>使用Redis做过异步队列吗，是如何实现的</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis如何实现延时队列" data-astro-cid-7k3pnqyz>Redis如何实现延时队列</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis如何做内存优化" data-astro-cid-7k3pnqyz>Redis如何做内存优化？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-使用误区" data-astro-cid-7k3pnqyz>Redis 使用误区</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-中的管道有什么用" data-astro-cid-7k3pnqyz>Redis 中的管道有什么用?</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#假如-redis-里面有-1-亿个-key-其中有-10w-个-key-是以某个固定的已知的前缀开头的-如-果将它们全部找出来" data-astro-cid-7k3pnqyz>假如 Redis 里面有 1 亿个 key，其中有 10w 个 key 是以某个固定的已知的前缀开头的，如 果将它们全部找出来?</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#references" data-astro-cid-7k3pnqyz>References</a></li></ol></nav><script type="module">var e=[...document.querySelectorAll(`nav.toc`)],t=e[0];if(t){let n=[...t.querySelectorAll(`a`)].map(e=>decodeURIComponent(e.hash.slice(1))).map(e=>document.getElementById(e)).filter(e=>!!e),r=e.map(e=>[...e.querySelectorAll(`a`)]),i=document.querySelector(`.prose`),a=!1,o=()=>{a=!1;let e=innerHeight*.3,t=0;n.forEach((n,r)=>{n.getBoundingClientRect().top<=e&&(t=r)}),r.forEach(e=>e.forEach((e,n)=>e.classList.toggle(`active`,n===t)));let o=n[t]?.textContent?.trim()??``;if(document.querySelectorAll(`[data-toc-current]`).forEach(e=>e.textContent=o),i){let e=i.getBoundingClientRect(),t=Math.max(0,Math.min(100,Math.round((innerHeight*.5-e.top)/e.height*100)));document.querySelectorAll(`[data-read-percent]`).forEach(e=>e.textContent=t+`%`)}};addEventListener(`scroll`,()=>{a||(a=!0,requestAnimationFrame(o))},{passive:!0}),o()}</script><button class="to-top" type="button" data-to-top data-astro-cid-bnohfldf><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"></path></svg>回到顶部</button></div></aside></div><div class="dock" role="toolbar" aria-label="阅读工具" data-astro-cid-bnohfldf><button class="dock-btn" type="button" data-open-toc aria-haspopup="dialog" data-astro-cid-bnohfldf><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>目录</button><span class="dock-status" data-astro-cid-bnohfldf><span data-toc-current data-astro-cid-bnohfldf></span><span class="pct" data-read-percent data-astro-cid-bnohfldf></span></span><a class="dock-btn" href="/begun-blog/interview/Network-FAQ/" data-astro-cid-bnohfldf>下一篇<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div><dialog class="sheet" aria-label="本文目录" data-astro-cid-bnohfldf><div class="sheet-head" data-astro-cid-bnohfldf><p data-astro-cid-bnohfldf>本文目录</p><span class="pct" data-read-percent data-astro-cid-bnohfldf></span><button class="icon-btn" type="button" data-close-sheet aria-label="关闭目录" data-astro-cid-bnohfldf><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div class="sheet-body" data-astro-cid-bnohfldf><nav class="toc sheet" aria-label="本文目录" data-astro-cid-7k3pnqyz><ol data-astro-cid-7k3pnqyz><li class="d2" data-astro-cid-7k3pnqyz><a href="#一、redis-基础问题" data-astro-cid-7k3pnqyz>一、Redis 基础问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis是什么" data-astro-cid-7k3pnqyz>Redis是什么</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#为什么要用缓存-为什么使用-redis" data-astro-cid-7k3pnqyz>为什么要用缓存？为什么使用 Redis？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#用缓存-肯定是因为他快-那-redis-为什么这么快" data-astro-cid-7k3pnqyz>用缓存，肯定是因为他快，那 Redis 为什么这么快</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-属于单线程还是多线程" data-astro-cid-7k3pnqyz>Redis 属于单线程还是多线程？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#为什么早期版本的-redis-选择单线程" data-astro-cid-7k3pnqyz>为什么早期版本的 Redis 选择单线程？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-和-memcached-的区别" data-astro-cid-7k3pnqyz>Redis 和 Memcached 的区别</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#最后总结下-redis-优缺点" data-astro-cid-7k3pnqyz>最后总结下 Redis 优缺点</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#key-最大是多少-单个实例最多支持多少个key" data-astro-cid-7k3pnqyz>key 最大是多少 ，单个实例最多支持多少个key</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#二、redis-数据结构问题" data-astro-cid-7k3pnqyz>二、Redis 数据结构问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-都支持哪些数据类型" data-astro-cid-7k3pnqyz>Redis 都支持哪些数据类型</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#那你能说说这些数据类型的使用指令吗" data-astro-cid-7k3pnqyz>那你能说说这些数据类型的使用指令吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#string-是如何实现的" data-astro-cid-7k3pnqyz>String 是如何实现的</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-的-sds-和-c-中字符串相比有什么优势" data-astro-cid-7k3pnqyz>Redis 的 SDS 和 C 中字符串相比有什么优势？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis的字符串实现-如何保证二进制安全" data-astro-cid-7k3pnqyz>Redis的字符串实现，如何保证二进制安全</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#说说-list" data-astro-cid-7k3pnqyz>说说 List</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#字典hash是如何实现的-rehash-了解吗" data-astro-cid-7k3pnqyz>字典Hash是如何实现的？Rehash 了解吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#说说-zset-吧" data-astro-cid-7k3pnqyz>说说 Zset 吧</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#跳跃表是如何实现的-原理" data-astro-cid-7k3pnqyz>跳跃表是如何实现的？原理？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#除了5种基本数据类型-还知道其他数据结构不" data-astro-cid-7k3pnqyz>除了5种基本数据类型，还知道其他数据结构不</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#这些都会-那你能说说-redis-使用场景不-你们项目中是怎么用的" data-astro-cid-7k3pnqyz>这些都会，那你能说说 Redis 使用场景不，你们项目中是怎么用的</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#三、redis持久化问题" data-astro-cid-7k3pnqyz>三、Redis持久化问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#你对-redis-的持久化机制了解吗-能讲一下吗" data-astro-cid-7k3pnqyz>你对 Redis 的持久化机制了解吗？能讲一下吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#解释一下持久化发生了什么" data-astro-cid-7k3pnqyz>解释一下持久化发生了什么</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-持久化的方式有哪写" data-astro-cid-7k3pnqyz>Redis 持久化的方式有哪写</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#rdb-做快照时会阻塞线程吗" data-astro-cid-7k3pnqyz>RDB 做快照时会阻塞线程吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#rdb-做快照的时候数据能修改吗" data-astro-cid-7k3pnqyz>RDB 做快照的时候数据能修改吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#aof-日志是如何实现的" data-astro-cid-7k3pnqyz>AOF 日志是如何实现的？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#rdb-和-aof-各自有什么优缺点" data-astro-cid-7k3pnqyz>RDB 和 AOF 各自有什么优缺点？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#aof-如果文件越来愈大-怎么办" data-astro-cid-7k3pnqyz>aof 如果文件越来愈大 怎么办？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#fork耗时问题定位" data-astro-cid-7k3pnqyz>fork耗时问题定位</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#两种持久化方式如何选择" data-astro-cid-7k3pnqyz>两种持久化方式如何选择？</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#四、redis事务问题" data-astro-cid-7k3pnqyz>四、Redis事务问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis事务的概念" data-astro-cid-7k3pnqyz>Redis事务的概念？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis事务的三个阶段、三特性" data-astro-cid-7k3pnqyz>Redis事务的三个阶段、三特性</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis事务支持隔离性吗" data-astro-cid-7k3pnqyz>Redis事务支持隔离性吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis事务保证原子性吗-支持回滚吗" data-astro-cid-7k3pnqyz>Redis事务保证原子性吗，支持回滚吗？</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#五、redis-集群问题" data-astro-cid-7k3pnqyz>五、Redis 集群问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#主从同步了解吗" data-astro-cid-7k3pnqyz>主从同步了解吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#那主从复制会存在哪些问题呢" data-astro-cid-7k3pnqyz>那主从复制会存在哪些问题呢？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#什么是哨兵" data-astro-cid-7k3pnqyz>什么是哨兵</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#那你能说下哨兵的工作原理吗" data-astro-cid-7k3pnqyz>那你能说下哨兵的工作原理吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#新的主服务器是怎样被挑选出来的" data-astro-cid-7k3pnqyz>新的主服务器是怎样被挑选出来的？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-集群使用过吗-原理" data-astro-cid-7k3pnqyz>Redis 集群使用过吗？原理？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#集群中数据如何分区" data-astro-cid-7k3pnqyz>集群中数据如何分区？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#节点之间的通信机制了解吗" data-astro-cid-7k3pnqyz>节点之间的通信机制了解吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#集群数据如何存储的有了解吗" data-astro-cid-7k3pnqyz>集群数据如何存储的有了解吗？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis集群最大节点个数是多少" data-astro-cid-7k3pnqyz>Redis集群最大节点个数是多少？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis集群会有写操作丢失吗-为什么" data-astro-cid-7k3pnqyz>Redis集群会有写操作丢失吗？为什么？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis集群之间是如何复制的" data-astro-cid-7k3pnqyz>Redis集群之间是如何复制的？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis是单线程的-如何提高多核cpu的利用率" data-astro-cid-7k3pnqyz>Redis是单线程的，如何提高多核CPU的利用率？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#为什么要做redis分区" data-astro-cid-7k3pnqyz>为什么要做Redis分区？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#有哪些redis分区实现方案" data-astro-cid-7k3pnqyz>有哪些Redis分区实现方案？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis分区有什么缺点" data-astro-cid-7k3pnqyz>Redis分区有什么缺点？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-的高可用" data-astro-cid-7k3pnqyz>Redis 的高可用</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis的扩展性" data-astro-cid-7k3pnqyz>Redis的扩展性</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#六、redis-内存相关问题" data-astro-cid-7k3pnqyz>六、Redis 内存相关问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-过期键的删除策略" data-astro-cid-7k3pnqyz>Redis 过期键的删除策略？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-的淘汰策略有哪些" data-astro-cid-7k3pnqyz>Redis 的淘汰策略有哪些？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-内存满了怎么办" data-astro-cid-7k3pnqyz>Redis 内存满了怎么办</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-线程模型" data-astro-cid-7k3pnqyz>Redis 线程模型</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-内存模型" data-astro-cid-7k3pnqyz>Redis 内存模型</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#七、redis-缓存异常问题" data-astro-cid-7k3pnqyz>七、Redis 缓存异常问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis常见性能问题和解决方案" data-astro-cid-7k3pnqyz>Redis常见性能问题和解决方案？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#如何保证缓存与数据库双写时的数据一致性" data-astro-cid-7k3pnqyz>如何保证缓存与数据库双写时的数据一致性？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#使用缓存会出现什么问题" data-astro-cid-7k3pnqyz>使用缓存会出现什么问题？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-大-key-和-热-key-问题" data-astro-cid-7k3pnqyz>Redis 大 key 和 热 Key 问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#找出大-key-和-热-key-并解决" data-astro-cid-7k3pnqyz>找出大 Key 和 热 Key 并解决</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#优化大-key-和-热-key" data-astro-cid-7k3pnqyz>优化大 Key 和 热 Key</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#八、分布式相关问题" data-astro-cid-7k3pnqyz>八、分布式相关问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis实现分布式锁" data-astro-cid-7k3pnqyz>Redis实现分布式锁</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#上述-redis-分布式锁的缺点" data-astro-cid-7k3pnqyz>上述 Redis 分布式锁的缺点</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#zk-实现分布式锁的思路" data-astro-cid-7k3pnqyz>zk 实现分布式锁的思路</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#如何解决-redis-的并发竞争-key-问题" data-astro-cid-7k3pnqyz>如何解决 Redis 的并发竞争 Key 问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#分布式redis是前期做还是后期规模上来了再做好-为什么" data-astro-cid-7k3pnqyz>分布式Redis是前期做还是后期规模上来了再做好？为什么？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#什么是-redlock" data-astro-cid-7k3pnqyz>什么是 RedLock</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#十、其他问题" data-astro-cid-7k3pnqyz>十、其他问题</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#使用redis做过异步队列吗-是如何实现的" data-astro-cid-7k3pnqyz>使用Redis做过异步队列吗，是如何实现的</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis如何实现延时队列" data-astro-cid-7k3pnqyz>Redis如何实现延时队列</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis如何做内存优化" data-astro-cid-7k3pnqyz>Redis如何做内存优化？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-使用误区" data-astro-cid-7k3pnqyz>Redis 使用误区</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#redis-中的管道有什么用" data-astro-cid-7k3pnqyz>Redis 中的管道有什么用?</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#假如-redis-里面有-1-亿个-key-其中有-10w-个-key-是以某个固定的已知的前缀开头的-如-果将它们全部找出来" data-astro-cid-7k3pnqyz>假如 Redis 里面有 1 亿个 key，其中有 10w 个 key 是以某个固定的已知的前缀开头的，如 果将它们全部找出来?</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#references" data-astro-cid-7k3pnqyz>References</a></li></ol></nav></div></dialog></div></main><footer class="site-footer" data-astro-cid-hkbrpulz><div class="container foot wide" data-astro-cid-hkbrpulz><div class="foot-brand" data-astro-cid-hkbrpulz><a class="brand" href="/begun-blog/" data-astro-cid-hkbrpulz><svg class="logo" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"></rect><path d="M8.5 14.5h13v4.5a5.5 5.5 0 0 1-5.5 5.5h-2a5.5 5.5 0 0 1-5.5-5.5zM21.5 16h1.2a2.6 2.6 0 0 1 0 5.2h-1.6M13 11.5c0-1.6 1.6-1.6 1.6-3.4M17.4 11.5c0-1.6 1.6-1.6 1.6-3.4" fill="none" stroke="var(--on-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="19" cy="7.4" r="1.4" fill="var(--on-accent)"></circle></svg><span data-astro-cid-hkbrpulz>咖飞</span></a><p data-astro-cid-hkbrpulz>从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。</p></div><nav aria-label="页脚导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>学习路线</a><a href="/begun-blog/gufa/" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a><a href="/begun-blog/rss.xml" data-astro-cid-hkbrpulz><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8M5.5 18.5h.01"></path></svg>RSS</a><a href="https://github.com/began-zhao/begun-blog" data-astro-cid-hkbrpulz>GitHub</a></nav><p class="copy" data-astro-cid-hkbrpulz>© 2019–2026 咖飞 · 公众号「程序猴咖飞」</p></div></footer><script type="module" src="/begun-blog/_astro/Base.astro_astro_type_script_index_0_lang.BTQDoMEL.js"></script></body></html><script type="module" src="/begun-blog/_astro/Article.astro_astro_type_script_index_0_lang.BM7hSNni.js"></script>
