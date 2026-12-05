@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mybatis 部分 | 咖飞</title><meta name="description" content="从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。"><link rel="icon" href="/begun-blog/favicon.ico" sizes="any"><link rel="icon" href="/begun-blog/logo.svg" type="image/svg+xml"><link rel="canonical" href="https://began-zhao.github.io/begun-blog/interview/MyBatis-FAQ/"><link rel="alternate" type="application/rss+xml" title="咖飞 · AI 学习笔记" href="/begun-blog/rss.xml"><link rel="sitemap" href="/begun-blog/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:title" content="Mybatis 部分 | 咖飞"><meta property="og:description" content="从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。"><meta property="og:site_name" content="咖飞"><meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"><script>
+      // 在首次绘制前应用用户选过的主题，避免闪烁
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script><script>
+      // 正文图片加载失败（多是旧文章的外链图床失效）时，换成一个占位框。
+      // 放在 <head> 里、用捕获阶段监听，才能接住在页面脚本执行前就已经失败的图片。
+      document.addEventListener(
+        'error',
+        function (e) {
+          var img = e.target;
+          if (!(img instanceof HTMLImageElement) || !img.closest('.prose')) return;
+          var alt = (img.getAttribute('alt') || '').trim();
+          // 「image-20210326105256」「Untitled」这类自动生成的 alt 没有信息量，不显示
+          var meaningful = alt && !/^(image|img|pic|picture|截图|图片|untitled|无标题)?[-_ .\d]*(\.(png|jpe?g|gif|webp))?$/i.test(alt);
+          var box = document.createElement('span');
+          box.className = 'img-missing';
+          box.setAttribute('role', 'img');
+          box.setAttribute('aria-label', '图片已失效' + (meaningful ? '：' + alt : ''));
+          box.title = img.currentSrc || img.src;
+          box.textContent = meaningful ? '图片已失效：' + alt : '图片已失效';
+          img.replaceWith(box);
+        },
+        true,
+      );
+    </script><link rel="stylesheet" href="/begun-blog/_astro/docsearch.DWVR9b0N.css"><link rel="stylesheet" href="/begun-blog/_astro/waline.BSmUtMVu.css"><link rel="stylesheet" href="/begun-blog/_astro/Base.HOjzxl6W.css"><link rel="stylesheet" href="/begun-blog/_astro/Comments.Ur1wMyTn.css"><style>.nav[data-astro-cid-73gpui7u]{margin:0;padding:0;list-style:none}.nav[data-astro-cid-73gpui7u] .nav[data-astro-cid-73gpui7u]{border-left:1px solid var(--border);margin-left:.25rem;padding-left:.75rem}li[data-astro-cid-73gpui7u]{margin:0}a[data-astro-cid-73gpui7u],summary[data-astro-cid-73gpui7u] span[data-astro-cid-73gpui7u]{color:var(--muted);border-radius:6px;padding:.2rem .5rem;font-size:.875rem;line-height:1.5;text-decoration:none;display:block}a[data-astro-cid-73gpui7u]:hover{color:var(--text)}a[data-astro-cid-73gpui7u][aria-current=page]{color:var(--tone,var(--accent-text));background:var(--tone-soft,var(--accent-soft));font-weight:600}summary[data-astro-cid-73gpui7u]{cursor:pointer;align-items:center;list-style:none;display:flex}summary[data-astro-cid-73gpui7u]::-webkit-details-marker{display:none}summary[data-astro-cid-73gpui7u]:before{content:"▸";color:var(--muted);width:.75rem;font-size:.7rem;transition:transform .15s}details[data-astro-cid-73gpui7u][open]>summary[data-astro-cid-73gpui7u]:before{transform:rotate(90deg)}summary[data-astro-cid-73gpui7u] span[data-astro-cid-73gpui7u],summary[data-astro-cid-73gpui7u] a[data-astro-cid-73gpui7u]{color:var(--text);flex:1;font-weight:600}.dir[data-astro-cid-n67f4zmd]{max-width:var(--measure);margin-top:2.5rem}.dir[data-astro-cid-n67f4zmd] h2[data-astro-cid-n67f4zmd]{margin:1.5rem 0 .75rem;font-size:1.1rem}.subdirs[data-astro-cid-n67f4zmd]{grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.75rem;padding:0;list-style:none;display:grid}.subdirs[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;justify-content:space-between;gap:.5rem;padding:.75rem 1rem;text-decoration:none;display:flex}.subdirs[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]:hover{border-color:var(--accent)}.subdirs[data-astro-cid-n67f4zmd] span[data-astro-cid-n67f4zmd],.articles[data-astro-cid-n67f4zmd] time[data-astro-cid-n67f4zmd]{color:var(--muted);white-space:nowrap;font-size:.8rem}.articles[data-astro-cid-n67f4zmd]{padding-left:1.25rem}.articles[data-astro-cid-n67f4zmd] time[data-astro-cid-n67f4zmd]{margin-left:.5rem}.pager[data-astro-cid-n67f4zmd]{max-width:var(--measure);grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem;display:grid}.pager[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);flex-direction:column;gap:.2rem;padding:.9rem 1.1rem;font-weight:600;line-height:1.45;text-decoration:none;transition:border-color .15s,transform .15s;display:flex}.pager[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]:hover{border-color:var(--legacy);transform:translateY(-1px)}.pager[data-astro-cid-n67f4zmd] small[data-astro-cid-n67f4zmd]{color:var(--muted);font-size:.78rem;font-weight:400}.pager[data-astro-cid-n67f4zmd] .next[data-astro-cid-n67f4zmd]{text-align:right}@media (width<=560px){.pager[data-astro-cid-n67f4zmd]{grid-template-columns:1fr}.pager[data-astro-cid-n67f4zmd] .next[data-astro-cid-n67f4zmd]{text-align:left}}
+</style></head><body data-astro-cid-hkbrpulz><a class="skip" href="#main" data-astro-cid-hkbrpulz>跳到正文</a><header class="site-header" data-astro-cid-hkbrpulz><div class="container bar wide" data-astro-cid-hkbrpulz><a class="brand" href="/begun-blog/" aria-label="咖飞 首页" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="28" height="28" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><nav class="nav" aria-label="主导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" aria-current="page" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a></nav><div class="tools" data-astro-cid-hkbrpulz><button class="search-btn" type="button" aria-label="搜索文章" data-docsearch="{&quot;appId&quot;:&quot;JUMI1R306J&quot;,&quot;apiKey&quot;:&quot;74333c15f686403d2037832db7f836bd&quot;,&quot;indexName&quot;:&quot;begun&quot;}" data-astro-cid-ac66eqjo><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-astro-cid-ac66eqjo><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-ac66eqjo></circle><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-ac66eqjo></path></svg><span class="label" data-astro-cid-ac66eqjo>搜索</span><kbd class="kbd" data-astro-cid-ac66eqjo>⌘K</kbd></button><div id="docsearch-root" hidden data-astro-cid-ac66eqjo></div><script type="module" src="/begun-blog/_astro/Search.astro_astro_type_script_index_0_lang.UlRx0dqn.js"></script><a class="icon-btn" href="https://github.com/began-zhao/begun-blog" aria-label="GitHub 仓库" title="GitHub" data-astro-cid-hkbrpulz><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-hkbrpulz><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" data-astro-cid-hkbrpulz></path></svg></a><button class="theme-toggle" type="button" aria-label="切换主题" title="切换主题" data-astro-cid-l6lhmie6><svg class="i-system" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></rect><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-l6lhmie6></path></svg></button><script type="module">var e={system:`主题：跟随系统`,light:`主题：亮色`,dark:`主题：暗色`},t=document.documentElement,n=()=>t.dataset.theme===`light`||t.dataset.theme===`dark`?t.dataset.theme:`system`;function r(n){n===`system`?delete t.dataset.theme:t.dataset.theme=n;try{n===`system`?localStorage.removeItem(`theme`):localStorage.setItem(`theme`,n)}catch{}document.querySelectorAll(`.theme-toggle`).forEach(t=>{t.title=e[n],t.setAttribute(`aria-label`,e[n]+`（点击切换）`)})}var i={system:`light`,light:`dark`,dark:`system`};document.querySelectorAll(`.theme-toggle`).forEach(e=>e.addEventListener(`click`,()=>r(i[n()]))),r(n());</script></div></div></header><main id="main" data-astro-cid-hkbrpulz><div class="container wide" data-astro-cid-hkbrpulz><div class="layout tone-legacy has-sidebar has-toc" data-astro-cid-bnohfldf><aside class="sidebar" data-astro-cid-bnohfldf><details class="sidebar-box" open data-astro-cid-bnohfldf><summary data-astro-cid-bnohfldf>直击面试 · 目录</summary><div class="sidebar-scroll" data-astro-cid-bnohfldf><ul class="nav depth-0" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/" data-astro-cid-73gpui7u>烤面筋</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Java-Basics-FAQ/" data-astro-cid-73gpui7u>Java 基础部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Collections-FAQ/" data-astro-cid-73gpui7u>Java 集合部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/JUC-FAQ/" data-astro-cid-73gpui7u>Java 多线程部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/JVM-FAQ/" data-astro-cid-73gpui7u>JVM 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/MySQL-FAQ/" data-astro-cid-73gpui7u>MYSQL 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Redis-FAQ/" data-astro-cid-73gpui7u>Redis 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Network-FAQ/" data-astro-cid-73gpui7u>计算机网络部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Kafka-FAQ/" data-astro-cid-73gpui7u>Kafka 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/ZooKeeper-FAQ/" data-astro-cid-73gpui7u>Zookeeper 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/RPC-FAQ/" data-astro-cid-73gpui7u>RPC 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/MyBatis-FAQ/" aria-current="page" data-astro-cid-73gpui7u>Mybatis 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Spring-FAQ/" data-astro-cid-73gpui7u>Spring 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/SpringBoot-FAQ/" data-astro-cid-73gpui7u>SpringBoot 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Design-Pattern-FAQ/" data-astro-cid-73gpui7u>设计模式部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Tomcat-FAQ/" data-astro-cid-73gpui7u>Tomcat 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Elasticsearch-FAQ/" data-astro-cid-73gpui7u>ElasticSearch 部分</a></li><li class="group" data-astro-cid-73gpui7u><details data-astro-cid-73gpui7u><summary data-astro-cid-73gpui7u><span data-astro-cid-73gpui7u>更多文章</span></summary><ul class="nav depth-1" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/GC-FAQ/" data-astro-cid-73gpui7u>GC 垃圾回收</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Java-Develop-FAQ/" data-astro-cid-73gpui7u>Java 应用开发中的注入攻击</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/networks-interview/" data-astro-cid-73gpui7u>计算机网络面试突击</a></li></ul></details></li></ul></div></details></aside><article class="main" data-astro-cid-bnohfldf><header class="head" data-astro-cid-bnohfldf><nav class="crumbs" aria-label="位置" data-astro-cid-bnohfldf><a href="/begun-blog/gufa/" data-astro-cid-bnohfldf>古法编程</a><span class="sep" aria-hidden="true" data-astro-cid-bnohfldf>/</span><a href="/begun-blog/interview/" data-astro-cid-bnohfldf>直击面试</a></nav><h1 data-astro-cid-bnohfldf>Mybatis 部分</h1><p class="meta" data-astro-cid-bnohfldf><time datetime="2020-11-23T00:00:00.000Z" data-astro-cid-bnohfldf>2020-11-23</time><span data-astro-cid-bnohfldf>约 13 分钟读完</span></p></header><div class="prose" data-astro-cid-bnohfldf><p>MyBatis是一个支持<strong>普通SQL查询</strong>，<strong>存储过程</strong>和<strong>高级映射</strong>的优秀<strong>持久层框架</strong>。MyBatis消除了几乎所有的JDBC代码和参数的手工设置以及对结果集的检索封装。MyBatis可以使用简单的<strong>XML或注解</strong>用于配置和原始映射，将接口和Java的POJO（Plain Old Java Objects，普通的Java对象）映射成数据库中的记录。</p>
+<h3 id="jdbc-有几个步骤">JDBC 有几个步骤？</h3>
+<p>JDBC（Java DataBase Connectivity）是 Java 程序与关系型数据库交互的统一 API</p>
+<p>JDBC 大致可以分为六个步骤：</p>
+<ol>
+<li>注册数据库驱动类，指定数据库地址，其中包括 DB 的用户名、密码及其他连接信息；</li>
+<li>调用 <code>DriverManager.getConnection()</code> 方法创建 Connection 连接到数据库；</li>
+<li>调用 Connection 的 <code>createStatement() </code>或 <code>prepareStatement()</code> 方法，创建 Statement 对象，此时会指定 SQL（或是 SQL 语句模板 + SQL 参数）；</li>
+<li>通过 Statement 对象执行 SQL 语句，得到 ResultSet 对象，也就是查询结果集；</li>
+<li>遍历 ResultSet，从结果集中读取数据，并将每一行数据库记录转换成一个 JavaBean 对象；</li>
+<li>关闭 ResultSet 结果集、Statement 对象及数据库 Connection，从而释放这些对象占用的底层资源。</li>
+</ol>
+<blockquote>
+<p>无论是执行查询操作，还是执行其他 DML 操作，1、2、3、4、6 这些步骤都会重复出现。为了简化重复逻辑，提高代码的可维护性，可以将上述重复逻辑封装到一个类似 DBUtils 的工具类中，在使用时只需要调用 DBUtils 工具类中的方法即可。当然，我们也可以使用“反射+配置”的方式，将步骤 5 中关系模型到对象模型的转换进行封装，但是这种封装要做到通用化且兼顾灵活性，就需要一定的编程功底。</p>
+<p>为了处理上述代码重复的问题以及后续的维护问题，我们在实践中会进行一系列评估，选择一款适合项目需求、符合人员能力的 ORM（Object Relational Mapping，对象-关系映射）框架来封装 1~6 步的重复性代码，实现对象模型、关系模型之间的转换。这正是<strong>ORM 框架的核心功能：根据配置（配置文件或是注解）实现对象模型、关系模型两者之间无感知的映射</strong>（如下图）。</p>
+<p><img src="https://s0.lgstatic.com/i/image/M00/91/5F/CgqCHmAON9CAWnMJAACJd8-3Mcg506.png" alt="" referrerpolicy="no-referrer"></p>
+<p>在生产环境中，数据库一般都是比较稀缺的，数据库连接也是整个服务中比较珍贵的资源之一。建立数据库连接涉及鉴权、握手等一系列网络操作，是一个比较耗时的操作，所以我们不能像上述 JDBC 基本操作流程那样直接释放掉数据库连接，否则持久层很容易成为整个系统的性能瓶颈。</p>
+<p>Java 程序员一般会使用数据库连接池的方式进行优化，此时就需要引入第三方的连接池实现，当然，也可以自研一个连接池，但是要处理连接活跃数、控制连接的状态等一系列操作还是有一定难度的。另外，有一些查询返回的数据是需要本地缓存的，这样可以提高整个程序的查询性能，这就需要缓存的支持。</p>
+<p>如果没有 ORM 框架的存在，这就需要我们 Java 开发者熟悉相关连接池、缓存等组件的 API 并手动编写一些“黏合”代码来完成集成，而且这些代码重复度很高，这显然不是我们希望看到的结果。</p>
+<p>很多 ORM 框架都支持集成第三方缓存、第三方数据源等常用组件，并对外提供统一的配置接入方式，这样我们只需要使用简单的配置即可完成第三方组件的集成。当我们需要更换某个第三方组件的时候，只需要引入相关依赖并更新配置即可，这就大大提高了开发效率以及整个系统的可维护性。</p>
+</blockquote>
+<h3 id="什么是-mybatis">什么是 Mybatis？</h3>
+<p>如果在面试的时候被问到，只要你说出下面三种即可：</p>
+<blockquote>
+<p>MyBatis 是一款优秀的持久层框架，它支持自定义 SQL、存储过程以及高级映射。</p>
+<p>MyBatis 免除了几乎所有的 JDBC 代码以及设置参数和获取结果集的工作。</p>
+<p>MyBatis 可以通过简单的 XML 或注解来配置和映射原始类型、接口和 Java POJO（Plain Old Java Objects，普通老式 Java 对象）为数据库中的记录。</p>
+</blockquote>
+<p>MyBatis 封装重复性代码的方式是通过 Mapper 映射配置文件以及相关注解，将 ResultSet 结果映射为 Java 对象，在具体的映射规则中可以嵌套其他映射规则和必要的子查询，这样就可以轻松实现复杂映射的逻辑，当然，也能够实现一对一、一对多、多对多关系映射以及相应的双向关系映射。</p>
+<h3 id="什么是-orm">什么是 ORM?</h3>
+<p>全称为 Object Relational Mapping。对象-映射-关系型数据库。对象关系映射(简称 ORM，或 O/RM，或 O/R mapping)，用于实现面向对象编程语言里不同类型系统的数据之间的转换。简单的说，ORM 是通过使用描述对象和数据库之间映射的元数据，将程序中的对象与关系数据库相互映射。</p>
+<p>ORM 提供了实现持久化层的另一种模式，它采用映射元数据来描述对象关系的映射，使得 ORM 中间件能在任何一个应用的业务逻辑层和数据库层之间充当桥梁。</p>
+<h3 id="为什么说mybatis是半自动orm映射工具-它与全自动的区别在哪里">为什么说Mybatis是半自动ORM映射工具？它与全自动的区别在哪里？</h3>
+<p>ORM（Object Relational Mapping），对象关系映射，是一种为了解决关系型数据库数据与简单Java对象（POJO）的映射关系的技术。</p>
+<p>Hibernate属于全自动ORM映射工具，使用Hibernate查询关联对象或者关联集合对象时，可以根据对象关系模型直接获取，所以它是全自动的。</p>
+<p>Mybatis在查询关联对象或关联集合对象时，需要手动编写sql来完成，所以，称之为半自动ORM映射工具。</p>
+<h3 id="mybatis优缺点">Mybatis优缺点</h3>
+<p><strong>优点</strong></p>
+<p>与传统的数据库访问技术相比，ORM有以下优点：</p>
+<ul>
+<li>基于SQL语句编程，相当灵活，不会对应用程序或者数据库的现有设计造成任何影响，SQL写在XML里，解除SQL与程序代码的耦合，便于统一管理；提供XML标签，支持编写动态SQL语句，并可重用</li>
+<li>与JDBC相比，减少了50%以上的代码量，消除了JDBC大量冗余的代码，不需要手动开关连接</li>
+<li>很好的与各种数据库兼容（因为MyBatis使用JDBC来连接数据库，所以只要JDBC支持的数据库MyBatis都支持）</li>
+<li>提供映射标签，支持对象与数据库的字段映射；提供对象关系映射标签，支持对象关系组件维护</li>
+<li>能够与Spring很好的集成</li>
+</ul>
+<p><strong>缺点</strong></p>
+<ul>
+<li>SQL语句的编写工作量较大，尤其当字段多、关联表多时，对开发人员编写SQL语句的功底有一定要求</li>
+<li>SQL语句依赖于数据库，导致数据库移植性差，不能随意更换数据库</li>
+</ul>
+<h3 id="hibernate-和-mybatis-的区别">Hibernate 和 MyBatis 的区别</h3>
+<p><strong>相同点</strong></p>
+<p>都是对jdbc的封装，都是持久层的框架，都用于dao层的开发。</p>
+<p><strong>不同点</strong></p>
+<p>映射关系</p>
+<ul>
+<li>MyBatis 是一个半自动映射的框架，配置Java对象与sql语句执行结果的对应关系，多表关联关系配置简单</li>
+<li>Hibernate 是一个全表映射的框架，配置Java对象与数据库表的对应关系，多表关联关系配置复杂</li>
+</ul>
+<p>SQL优化和移植性</p>
+<ul>
+<li>Hibernate 对SQL语句封装，提供了日志、缓存、级联（级联比 MyBatis 强大）等特性，此外还提供 HQL（Hibernate Query Language）操作数据库，数据库无关性支持好，但会多消耗性能。如果项目需要支持多种数据库，代码开发量少，但SQL语句优化困难。</li>
+<li>MyBatis 需要手动编写 SQL，支持动态 SQL、处理列表、动态生成表名、支持存储过程。开发工作量相对大些。直接使用SQL语句操作数据库，不支持数据库无关性，但sql语句优化容易。</li>
+</ul>
+<p>开发难易程度和学习成本</p>
+<ul>
+<li>Hibernate 是重量级框架，学习使用门槛高，适合于需求相对稳定，中小型的项目，比如：办公自动化系统</li>
+<li>MyBatis 是轻量级框架，学习使用门槛低，适合于需求变化频繁，大型的项目，比如：互联网电子商务系统</li>
+</ul>
+<h3 id="mybatis的工作原理">MyBatis的工作原理</h3>
+<p><img src="https://tva1.sinaimg.cn/large/e6c9d24ely1h31snxsuxbj20kd0n3abk.jpg" alt="MyBatis框架的执行流程图" referrerpolicy="no-referrer"></p>
+<ol>
+<li>读取 MyBatis 配置文件：mybatis-config.xml 为 MyBatis 的全局配置文件，包含了 MyBatis 行为的设置和属性信息，例如数据库连接信息和映射文件。（我们一般是通过Spring 整合，用 SqlSessionFactoryBean 配置 dataSource 和 mapper 地址等，其实现了InitializingBean 、FactoryBean、ApplicationListener 三个接口 ）</li>
+<li>加载映射文件mapper.xml。映射文件即 SQL 映射文件，该文件中配置了操作数据库的 SQL 语句，需要在 MyBatis 配置文件 mybatis-config.xml 中加载。mybatis-config.xml 文件可以加载多个映射文件，每个文件对应数据库中的一张表（MyBatis 会将 Mapper 映射文件中定义的 SQL 语句解析成 SqlSource 对象，其中的动态标签、SQL 语句文本等，会解析成对应类型的 SqlNode 对象）。</li>
+<li>构造会话工厂：通过 MyBatis 的环境等配置信息构建会话工厂 SqlSessionFactory。</li>
+<li>创建会话对象：由会话工厂创建 SqlSession 对象，该对象中包含了执行 SQL 语句的所有方法。</li>
+<li>Executor 执行器：MyBatis 底层定义了一个 Executor 接口来操作数据库，它将根据 SqlSession 传递的参数动态地生成需要执行的 SQL 语句，同时负责查询缓存的维护。</li>
+<li>MappedStatement 对象：在 Executor 接口的执行方法中有一个 MappedStatement 类型的参数，该参数是对映射信息的封装，用于存储要映射的 SQL 语句的 id、参数等信息。</li>
+<li>输入参数映射：输入参数类型可以是 Map、List 等集合类型，也可以是基本数据类型和 POJO 类型。输入参数映射过程类似于 JDBC 对 preparedStatement 对象设置参数的过程。</li>
+<li>输出结果映射：输出结果类型可以是 Map、 List 等集合类型，也可以是基本数据类型和 POJO 类型。输出结果映射过程类似于 JDBC 对结果集的解析过程。</li>
+</ol>
+<h3 id="mybatis的架构设计是怎样的">MyBatis的架构设计是怎样的</h3>
+<p><img src="https://s0.lgstatic.com/i/image2/M01/0B/1B/CgpVE2AT9G2AXu4RAAM4svUMBPc909.png" alt="" referrerpolicy="no-referrer"></p>
+<p><img src="https://oss-emcsprod-public.modb.pro/wechatSpider/modb_20210809_cd427228-f90f-11eb-8882-00163e068ecd.png" alt="img" referrerpolicy="no-referrer"></p>
+<p>我们把Mybatis的功能架构分为四层：</p>
+<ul>
+<li>API接口层：提供给外部使用的接口API，开发人员通过这些本地API来操纵数据库。接口层一接收到调用请求就会调用数据处理层来完成具体的数据处理。</li>
+<li>数据处理层：负责具体的SQL查找、SQL解析、SQL执行和执行结果映射处理等。它主要的目的是根据调用的请求完成一次数据库操作。</li>
+<li>基础支撑层：负责最基础的功能支撑，包括连接管理、事务管理、配置加载和缓存处理，这些都是共用的东西，将他们抽取出来作为最基础的组件。为上层的数据处理层提供最基础的支撑。</li>
+<li>引导层：加载xml配置和Java配置</li>
+</ul>
+<h3 id="和-的区别">#{}和${}的区别</h3>
+<ul>
+<li>#{}是占位符，预编译处理，可以防止SQL注入；${}是拼接符，字符串替换，没有预编译处理，不能防止SQL注入。</li>
+<li>Mybatis在处理#{}时，#{}传入参数是以字符串传入，会将SQL中的#{}替换为?号，调用PreparedStatement的set方法来赋值；Mybatis在处理${}时，是原值传入，就是把${}替换成变量的值，相当于JDBC中的Statement编译</li>
+<li>#{} 的变量替换是在DBMS 中，变量替换后，#{} 对应的变量自动加上单引号；${} 的变量替换是在 DBMS 外，变量替换后，${} 对应的变量不会加上单引号</li>
+</ul>
+<h3 id="模糊查询like语句该怎么写">模糊查询like语句该怎么写</h3>
+<ol>
+<li>
+<p>'%${question}%'  可能引起SQL注入，不推荐</p>
+</li>
+<li>
+<p>"%"#{question}"%"   注意：因为#{...}解析成sql语句时候，会在变量外侧自动加单引号'  '，所以这里 % 需要使用双引号"  "，不能使用单引号 '  '，不然会查不到任何结果。</p>
+</li>
+<li>
+<p>CONCAT('%',#{question},'%')   使用CONCAT()函数，推荐</p>
+</li>
+<li>
+<p>使用bind标签</p>
+</li>
+</ol>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="xml"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">select</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"listUserLikeUsername"</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> resultType</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"com.jourwon.pojo.User"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">　　&#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">bind</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"pattern"</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> value</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"'%' + username + '%'"</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> /></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">　　select id,sex,age,username,password from person where username LIKE #{pattern}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">select</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span></code></pre>
+<h3 id="当实体类中的属性名和表中的字段名不一样-怎么办">当实体类中的属性名和表中的字段名不一样 ，怎么办</h3>
+<p>第1种：通过在查询的SQL语句中定义字段名的别名，让字段名的别名和实体类的属性名一致。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="xml"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">select</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"getOrder"</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> parameterType</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"int"</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> resultType</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"com.jourwon.pojo.Order"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      select order_id id, order_no orderno ,order_price price form orders where order_id=#{id};</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">select</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span></code></pre>
+<p>第2种：通过<code>&#x3C;resultMap></code>
+来映射字段名和实体类属性名的一一对应关系。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="xml"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">select</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"getOrder"</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> parameterType</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"int"</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> resultMap</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"orderResultMap"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">select * from orders where order_id=#{id}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">select</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">resultMap</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"com.jourwon.pojo.Order"</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"orderResultMap"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  &#x3C;!–用id属性来映射主键字段–></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">   &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">id</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> property</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"id"</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> column</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"order_id"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  &#x3C;!–用result属性来映射非主键字段，property为实体类属性名，column为数据库表中的属性–></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">   &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">result</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> property</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"orderno"</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> column</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"order_no"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">/></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">   &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">result</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> property</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"price"</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> column</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"order_price"</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> /></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">reslutMap</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span></code></pre>
+<h3 id="什么是mybatis的接口绑定-有哪些实现方式">什么是MyBatis的接口绑定？有哪些实现方式？</h3>
+<p>接口绑定，就是在MyBatis中任意定义接口，然后把接口里面的方法和SQL语句绑定，我们调用接口方法的时候，最终会执行绑定的SQL语句。</p>
+<p>接口绑定有两种实现方式，当Sql语句比较简单时候，可以使用注解绑定，当SQL语句比较复杂时候，一般用xml绑定的比较多。</p>
+<ul>
+<li>通过注解绑定，就是在接口的方法上面加上 @Select、@Update等注解，里面包含Sql语句来实现接口绑定；</li>
+<li>通过在xml里面写SQL语句来实现绑定， 在这种情况下，要指定xml映射文件里面的namespace必须为接口的全路径名，同时接口的方法名和SQL语句的id一一对应。</li>
+</ul>
+<h3 id="使用mybatis的mapper接口调用时有哪些要求">使用MyBatis的mapper接口调用时有哪些要求？</h3>
+<ul>
+<li>Mapper.xml文件中的namespace即是mapper接口的全限定类名。</li>
+<li>Mapper接口方法名和mapper.xml中定义的sql语句id一一对应。</li>
+<li>Mapper接口方法的输入参数类型和mapper.xml中定义的每个sql语句的parameterType的类型相同。</li>
+<li>Mapper接口方法的输出参数类型和mapper.xml中定义的每个sql语句的resultType的类型相同。</li>
+</ul>
+<h3 id="mybatis动态sql是做什么的-都有哪些动态sql-能简述一下动态sql的执行原理不">MyBatis动态sql是做什么的？都有哪些动态sql？能简述一下动态sql的执行原理不？</h3>
+<p>Mybatis动态sql可以让我们在xml映射文件内，以标签的形式编写动态sql，完成逻辑判断和动态拼接sql的功能，Mybatis提供了9种动态sql标签trim|where|set|foreach|if|choose|when|otherwise|bind。</p>
+<p>其执行原理为，使用OGNL从sql参数对象中计算表达式的值，根据表达式的值动态拼接sql，以此来完成动态sql的功能。</p>
+<h3 id="mybatis是如何进行分页的-分页插件的原理是什么">MyBatis是如何进行分页的？分页插件的原理是什么？</h3>
+<p>Mybatis使用RowBounds对象进行分页，它是针对ResultSet结果集执行的内存分页，而非物理分页，可以在sql内直接书写带有物理分页的参数来完成物理分页功能，也可以使用分页插件来完成物理分页。</p>
+<p>分页插件的基本原理是使用Mybatis提供的插件接口，实现自定义插件，通过jdk动态代理在插件的拦截方法内拦截待执行的sql，然后重写sql，根据dialect方言，添加对应的物理分页语句和参数。</p>
+<p>举例：select * from student，拦截sql后重写为：select t.* from (select * from student) t limit 0, 10</p>
+<h3 id="mybatis的一级、二级缓存">MyBatis的一级、二级缓存</h3>
+<blockquote>
+<p>在应用运行过程中，我们有可能在一次数据库会话中，执行多次查询条件完全相同的SQL，MyBatis提供了一级缓存的方案优化这部分场景，如果是相同的SQL语句，会优先命中一级缓存，避免直接对数据库进行查询，提高性能。</p>
+<p><img src="https://awps-assets.meituan.net/mit-x/blog-images-bundle-2018a/6e38df6a.jpg" alt="img" referrerpolicy="no-referrer"></p>
+<p>每个SqlSession中持有了Executor，每个Executor中有一个LocalCache。当用户发起查询时，MyBatis根据当前执行的语句生成<code>MappedStatement</code>，在Local Cache进行查询，如果缓存命中的话，直接返回结果给用户，如果缓存没有命中的话，查询数据库，结果写入<code>Local Cache</code>，最后返回结果给用户。具体实现类的类关系图如下图所示。</p>
+<p><img src="https://awps-assets.meituan.net/mit-x/blog-images-bundle-2018a/d76ec5fe.jpg" alt="img" referrerpolicy="no-referrer"></p>
+<p>一级缓存中，其最大的共享范围就是一个SqlSession内部，如果多个SqlSession之间需要共享缓存，则需要使用到二级缓存</p>
+<p>二级缓存开启后，同一个namespace下的所有操作语句，都影响着同一个Cache，即二级缓存被多个SqlSession共享，是一个全局的变量。</p>
+<p><img src="https://tva1.sinaimg.cn/large/e6c9d24ely1h322koh4wxj20qu0dx750.jpg" alt="img" referrerpolicy="no-referrer"></p>
+<p>当开启缓存后，数据的查询执行的流程就是 二级缓存 -> 一级缓存 -> 数据库</p>
+</blockquote>
+<ol>
+<li>
+<p>一级缓存: 基于 PerpetualCache 的 HashMap 本地缓存，其存储作用域为 Session，当 Session flush 或 close 之后，该 Session 中的所有 Cache 就将清空，MyBatis默认打开一级缓存。</p>
+</li>
+<li>
+<p>二级缓存与一级缓存机制相同，默认也是采用 PerpetualCache，HashMap 存储，不同之处在于其存储作用域为 Mapper(Namespace)，并且可自定义存储源，如 Ehcache。默认不打开二级缓存，要开启二级缓存，使用二级缓存属性类需要实现Serializable序列化接口(可用来保存对象的状态)，可在它的映射文件中配置<code>&#x3C;cache/></code>
+标签；</p>
+</li>
+<li>
+<p>对于缓存数据更新机制，当某一个作用域(一级缓存 Session/二级缓存Namespaces)进行了C/U/D 操作后，默认该作用域下所有缓存将被清理掉。</p>
+</li>
+</ol>
+<h3 id="通常一个-xml-映射文件-都会写一个-dao-接口与之对应-dao-的工作原理-是否可以重-载">通常一个 Xml 映射文件，都会写一个 Dao 接口与之对应, Dao 的工作原理，是否可以重 载?</h3>
+<p>不能重载，因为通过 Dao 寻找 Xml 对应的 sql 的时候全限名+方法名的保存和寻找策略。接口工作原理为 jdk 动态代理原理，运行时会为 dao 生成 proxy，代理对象会拦截接口 方法，去执行对应的 sql 返回数据。</p>
+<h3 id="mybatis-中如何执行批处理">Mybatis 中如何执行批处理?</h3>
+<p>使用 BatchExecutor 完成批处理。</p>
+<h3 id="mybatis-都有哪些-executor-执行器-它们之间的区别是什么">Mybatis 都有哪些 Executor 执行器?它们之间的区别是什么?</h3>
+<p>Mybatis 有三种基本的 Executor 执行器，SimpleExecutor、ReuseExecutor、 BatchExecutor。</p>
+<ol>
+<li>SimpleExecutor:每执行一次 update 或 select，就开启一个 Statement 对 象，用完立刻关闭 Statement 对象。</li>
+<li>ReuseExecutor:执行 update 或 select，以 sql 作为 key 查找 Statement 对象，存在就使用，不存在就创建，用完后，不关闭 Statement 对象， 而是放置于 Map</li>
+<li>BatchExecutor:完成批处理。</li>
+</ol>
+<h3 id="resulttype-resultmap-的区别">resultType resultMap 的区别?</h3>
+<ul>
+<li>
+<p>类的名字和数据库相同时，可以直接设置 resultType 参数为 Pojo 类</p>
+</li>
+<li>
+<p>若不同，需要设置 resultMap 将结果名字和 Pojo 名字进行转换</p>
+</li>
+</ul></div><nav class="pager" aria-label="上一篇和下一篇" data-astro-cid-n67f4zmd><a class="prev" href="/begun-blog/interview/RPC-FAQ/" data-astro-cid-n67f4zmd><small data-astro-cid-n67f4zmd>上一篇</small>RPC 部分</a><a class="next" href="/begun-blog/interview/Spring-FAQ/" data-astro-cid-n67f4zmd><small data-astro-cid-n67f4zmd>下一篇</small>Spring 部分</a></nav><section class="comments" aria-labelledby="comments-h" data-astro-cid-nuen6n26><h2 id="comments-h" class="sr-only" data-astro-cid-nuen6n26>评论</h2><div class="waline-mount" data-server="https://begun-blog-waline.vercel.app/" data-path="/interview/MyBatis-FAQ.html" data-astro-cid-nuen6n26><p class="loading" data-astro-cid-nuen6n26>评论加载中…</p></div></section><script type="module" src="/begun-blog/_astro/Comments.astro_astro_type_script_index_0_lang.BnUirhF4.js"></script></article><aside class="toc-col" data-astro-cid-bnohfldf><div class="toc-sticky" data-astro-cid-bnohfldf><nav class="toc" aria-label="本文目录" data-astro-cid-7k3pnqyz><p class="toc-title" data-astro-cid-7k3pnqyz>本文目录</p><ol data-astro-cid-7k3pnqyz><li class="d3" data-astro-cid-7k3pnqyz><a href="#jdbc-有几个步骤" data-astro-cid-7k3pnqyz>JDBC 有几个步骤？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#什么是-mybatis" data-astro-cid-7k3pnqyz>什么是 Mybatis？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#什么是-orm" data-astro-cid-7k3pnqyz>什么是 ORM?</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#为什么说mybatis是半自动orm映射工具-它与全自动的区别在哪里" data-astro-cid-7k3pnqyz>为什么说Mybatis是半自动ORM映射工具？它与全自动的区别在哪里？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#mybatis优缺点" data-astro-cid-7k3pnqyz>Mybatis优缺点</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#hibernate-和-mybatis-的区别" data-astro-cid-7k3pnqyz>Hibernate 和 MyBatis 的区别</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#mybatis的工作原理" data-astro-cid-7k3pnqyz>MyBatis的工作原理</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#mybatis的架构设计是怎样的" data-astro-cid-7k3pnqyz>MyBatis的架构设计是怎样的</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#和-的区别" data-astro-cid-7k3pnqyz>#{}和${}的区别</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#模糊查询like语句该怎么写" data-astro-cid-7k3pnqyz>模糊查询like语句该怎么写</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#当实体类中的属性名和表中的字段名不一样-怎么办" data-astro-cid-7k3pnqyz>当实体类中的属性名和表中的字段名不一样 ，怎么办</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#什么是mybatis的接口绑定-有哪些实现方式" data-astro-cid-7k3pnqyz>什么是MyBatis的接口绑定？有哪些实现方式？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#使用mybatis的mapper接口调用时有哪些要求" data-astro-cid-7k3pnqyz>使用MyBatis的mapper接口调用时有哪些要求？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#mybatis动态sql是做什么的-都有哪些动态sql-能简述一下动态sql的执行原理不" data-astro-cid-7k3pnqyz>MyBatis动态sql是做什么的？都有哪些动态sql？能简述一下动态sql的执行原理不？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#mybatis是如何进行分页的-分页插件的原理是什么" data-astro-cid-7k3pnqyz>MyBatis是如何进行分页的？分页插件的原理是什么？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#mybatis的一级、二级缓存" data-astro-cid-7k3pnqyz>MyBatis的一级、二级缓存</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#通常一个-xml-映射文件-都会写一个-dao-接口与之对应-dao-的工作原理-是否可以重-载" data-astro-cid-7k3pnqyz>通常一个 Xml 映射文件，都会写一个 Dao 接口与之对应, Dao 的工作原理，是否可以重 载?</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#mybatis-中如何执行批处理" data-astro-cid-7k3pnqyz>Mybatis 中如何执行批处理?</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#mybatis-都有哪些-executor-执行器-它们之间的区别是什么" data-astro-cid-7k3pnqyz>Mybatis 都有哪些 Executor 执行器?它们之间的区别是什么?</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#resulttype-resultmap-的区别" data-astro-cid-7k3pnqyz>resultType resultMap 的区别?</a></li></ol></nav><script type="module">var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>!!e);if(t.length){let n=!1,r=()=>{n=!1;let r=innerHeight*.3,i=0;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>e.classList.toggle(`active`,t===i))};addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r()}</script></div></aside></div></div></main><footer class="site-footer" data-astro-cid-hkbrpulz><div class="container foot wide" data-astro-cid-hkbrpulz><div data-astro-cid-hkbrpulz><a class="brand small" href="/begun-blog/" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="22" height="22" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><p data-astro-cid-hkbrpulz>从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。</p></div><nav aria-label="页脚导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a><a href="/begun-blog/rss.xml" data-astro-cid-hkbrpulz>RSS</a><a href="https://github.com/began-zhao/begun-blog" data-astro-cid-hkbrpulz>GitHub</a></nav><p class="copy" data-astro-cid-hkbrpulz>© 2019–2026 咖飞</p></div></footer></body></html><script type="module">var e=document.querySelector(`.sidebar-box`);if(e){if(matchMedia(`(max-width: 959px)`).matches)e.open=!1;else{let t=e.querySelector(`.sidebar-scroll`),n=t?.querySelector(`[aria-current="page"]`);t&&n&&(t.scrollTop=n.getBoundingClientRect().top-t.getBoundingClientRect().top-t.clientHeight/2)}}</script>

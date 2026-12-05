@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>设计模式部分 | 咖飞</title><meta name="description" content="从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。"><link rel="icon" href="/begun-blog/favicon.ico" sizes="any"><link rel="icon" href="/begun-blog/logo.svg" type="image/svg+xml"><link rel="canonical" href="https://began-zhao.github.io/begun-blog/interview/Design-Pattern-FAQ/"><link rel="alternate" type="application/rss+xml" title="咖飞 · AI 学习笔记" href="/begun-blog/rss.xml"><link rel="sitemap" href="/begun-blog/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:title" content="设计模式部分 | 咖飞"><meta property="og:description" content="从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。"><meta property="og:site_name" content="咖飞"><meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"><script>
+      // 在首次绘制前应用用户选过的主题，避免闪烁
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script><script>
+      // 正文图片加载失败（多是旧文章的外链图床失效）时，换成一个占位框。
+      // 放在 <head> 里、用捕获阶段监听，才能接住在页面脚本执行前就已经失败的图片。
+      document.addEventListener(
+        'error',
+        function (e) {
+          var img = e.target;
+          if (!(img instanceof HTMLImageElement) || !img.closest('.prose')) return;
+          var alt = (img.getAttribute('alt') || '').trim();
+          // 「image-20210326105256」「Untitled」这类自动生成的 alt 没有信息量，不显示
+          var meaningful = alt && !/^(image|img|pic|picture|截图|图片|untitled|无标题)?[-_ .\d]*(\.(png|jpe?g|gif|webp))?$/i.test(alt);
+          var box = document.createElement('span');
+          box.className = 'img-missing';
+          box.setAttribute('role', 'img');
+          box.setAttribute('aria-label', '图片已失效' + (meaningful ? '：' + alt : ''));
+          box.title = img.currentSrc || img.src;
+          box.textContent = meaningful ? '图片已失效：' + alt : '图片已失效';
+          img.replaceWith(box);
+        },
+        true,
+      );
+    </script><link rel="stylesheet" href="/begun-blog/_astro/docsearch.DWVR9b0N.css"><link rel="stylesheet" href="/begun-blog/_astro/waline.BSmUtMVu.css"><link rel="stylesheet" href="/begun-blog/_astro/Base.HOjzxl6W.css"><link rel="stylesheet" href="/begun-blog/_astro/Comments.Ur1wMyTn.css"><style>.nav[data-astro-cid-73gpui7u]{margin:0;padding:0;list-style:none}.nav[data-astro-cid-73gpui7u] .nav[data-astro-cid-73gpui7u]{border-left:1px solid var(--border);margin-left:.25rem;padding-left:.75rem}li[data-astro-cid-73gpui7u]{margin:0}a[data-astro-cid-73gpui7u],summary[data-astro-cid-73gpui7u] span[data-astro-cid-73gpui7u]{color:var(--muted);border-radius:6px;padding:.2rem .5rem;font-size:.875rem;line-height:1.5;text-decoration:none;display:block}a[data-astro-cid-73gpui7u]:hover{color:var(--text)}a[data-astro-cid-73gpui7u][aria-current=page]{color:var(--tone,var(--accent-text));background:var(--tone-soft,var(--accent-soft));font-weight:600}summary[data-astro-cid-73gpui7u]{cursor:pointer;align-items:center;list-style:none;display:flex}summary[data-astro-cid-73gpui7u]::-webkit-details-marker{display:none}summary[data-astro-cid-73gpui7u]:before{content:"▸";color:var(--muted);width:.75rem;font-size:.7rem;transition:transform .15s}details[data-astro-cid-73gpui7u][open]>summary[data-astro-cid-73gpui7u]:before{transform:rotate(90deg)}summary[data-astro-cid-73gpui7u] span[data-astro-cid-73gpui7u],summary[data-astro-cid-73gpui7u] a[data-astro-cid-73gpui7u]{color:var(--text);flex:1;font-weight:600}.dir[data-astro-cid-n67f4zmd]{max-width:var(--measure);margin-top:2.5rem}.dir[data-astro-cid-n67f4zmd] h2[data-astro-cid-n67f4zmd]{margin:1.5rem 0 .75rem;font-size:1.1rem}.subdirs[data-astro-cid-n67f4zmd]{grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.75rem;padding:0;list-style:none;display:grid}.subdirs[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;justify-content:space-between;gap:.5rem;padding:.75rem 1rem;text-decoration:none;display:flex}.subdirs[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]:hover{border-color:var(--accent)}.subdirs[data-astro-cid-n67f4zmd] span[data-astro-cid-n67f4zmd],.articles[data-astro-cid-n67f4zmd] time[data-astro-cid-n67f4zmd]{color:var(--muted);white-space:nowrap;font-size:.8rem}.articles[data-astro-cid-n67f4zmd]{padding-left:1.25rem}.articles[data-astro-cid-n67f4zmd] time[data-astro-cid-n67f4zmd]{margin-left:.5rem}.pager[data-astro-cid-n67f4zmd]{max-width:var(--measure);grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem;display:grid}.pager[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);flex-direction:column;gap:.2rem;padding:.9rem 1.1rem;font-weight:600;line-height:1.45;text-decoration:none;transition:border-color .15s,transform .15s;display:flex}.pager[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]:hover{border-color:var(--legacy);transform:translateY(-1px)}.pager[data-astro-cid-n67f4zmd] small[data-astro-cid-n67f4zmd]{color:var(--muted);font-size:.78rem;font-weight:400}.pager[data-astro-cid-n67f4zmd] .next[data-astro-cid-n67f4zmd]{text-align:right}@media (width<=560px){.pager[data-astro-cid-n67f4zmd]{grid-template-columns:1fr}.pager[data-astro-cid-n67f4zmd] .next[data-astro-cid-n67f4zmd]{text-align:left}}
+</style></head><body data-astro-cid-hkbrpulz><a class="skip" href="#main" data-astro-cid-hkbrpulz>跳到正文</a><header class="site-header" data-astro-cid-hkbrpulz><div class="container bar wide" data-astro-cid-hkbrpulz><a class="brand" href="/begun-blog/" aria-label="咖飞 首页" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="28" height="28" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><nav class="nav" aria-label="主导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" aria-current="page" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a></nav><div class="tools" data-astro-cid-hkbrpulz><button class="search-btn" type="button" aria-label="搜索文章" data-docsearch="{&quot;appId&quot;:&quot;JUMI1R306J&quot;,&quot;apiKey&quot;:&quot;74333c15f686403d2037832db7f836bd&quot;,&quot;indexName&quot;:&quot;begun&quot;}" data-astro-cid-ac66eqjo><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-astro-cid-ac66eqjo><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-ac66eqjo></circle><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-ac66eqjo></path></svg><span class="label" data-astro-cid-ac66eqjo>搜索</span><kbd class="kbd" data-astro-cid-ac66eqjo>⌘K</kbd></button><div id="docsearch-root" hidden data-astro-cid-ac66eqjo></div><script type="module" src="/begun-blog/_astro/Search.astro_astro_type_script_index_0_lang.UlRx0dqn.js"></script><a class="icon-btn" href="https://github.com/began-zhao/begun-blog" aria-label="GitHub 仓库" title="GitHub" data-astro-cid-hkbrpulz><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-hkbrpulz><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" data-astro-cid-hkbrpulz></path></svg></a><button class="theme-toggle" type="button" aria-label="切换主题" title="切换主题" data-astro-cid-l6lhmie6><svg class="i-system" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></rect><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-l6lhmie6></path></svg></button><script type="module">var e={system:`主题：跟随系统`,light:`主题：亮色`,dark:`主题：暗色`},t=document.documentElement,n=()=>t.dataset.theme===`light`||t.dataset.theme===`dark`?t.dataset.theme:`system`;function r(n){n===`system`?delete t.dataset.theme:t.dataset.theme=n;try{n===`system`?localStorage.removeItem(`theme`):localStorage.setItem(`theme`,n)}catch{}document.querySelectorAll(`.theme-toggle`).forEach(t=>{t.title=e[n],t.setAttribute(`aria-label`,e[n]+`（点击切换）`)})}var i={system:`light`,light:`dark`,dark:`system`};document.querySelectorAll(`.theme-toggle`).forEach(e=>e.addEventListener(`click`,()=>r(i[n()]))),r(n());</script></div></div></header><main id="main" data-astro-cid-hkbrpulz><div class="container wide" data-astro-cid-hkbrpulz><div class="layout tone-legacy has-sidebar has-toc" data-astro-cid-bnohfldf><aside class="sidebar" data-astro-cid-bnohfldf><details class="sidebar-box" open data-astro-cid-bnohfldf><summary data-astro-cid-bnohfldf>直击面试 · 目录</summary><div class="sidebar-scroll" data-astro-cid-bnohfldf><ul class="nav depth-0" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/" data-astro-cid-73gpui7u>烤面筋</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Java-Basics-FAQ/" data-astro-cid-73gpui7u>Java 基础部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Collections-FAQ/" data-astro-cid-73gpui7u>Java 集合部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/JUC-FAQ/" data-astro-cid-73gpui7u>Java 多线程部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/JVM-FAQ/" data-astro-cid-73gpui7u>JVM 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/MySQL-FAQ/" data-astro-cid-73gpui7u>MYSQL 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Redis-FAQ/" data-astro-cid-73gpui7u>Redis 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Network-FAQ/" data-astro-cid-73gpui7u>计算机网络部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Kafka-FAQ/" data-astro-cid-73gpui7u>Kafka 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/ZooKeeper-FAQ/" data-astro-cid-73gpui7u>Zookeeper 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/RPC-FAQ/" data-astro-cid-73gpui7u>RPC 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/MyBatis-FAQ/" data-astro-cid-73gpui7u>Mybatis 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Spring-FAQ/" data-astro-cid-73gpui7u>Spring 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/SpringBoot-FAQ/" data-astro-cid-73gpui7u>SpringBoot 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Design-Pattern-FAQ/" aria-current="page" data-astro-cid-73gpui7u>设计模式部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Tomcat-FAQ/" data-astro-cid-73gpui7u>Tomcat 部分</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Elasticsearch-FAQ/" data-astro-cid-73gpui7u>ElasticSearch 部分</a></li><li class="group" data-astro-cid-73gpui7u><details data-astro-cid-73gpui7u><summary data-astro-cid-73gpui7u><span data-astro-cid-73gpui7u>更多文章</span></summary><ul class="nav depth-1" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/GC-FAQ/" data-astro-cid-73gpui7u>GC 垃圾回收</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/Java-Develop-FAQ/" data-astro-cid-73gpui7u>Java 应用开发中的注入攻击</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/interview/networks-interview/" data-astro-cid-73gpui7u>计算机网络面试突击</a></li></ul></details></li></ul></div></details></aside><article class="main" data-astro-cid-bnohfldf><header class="head" data-astro-cid-bnohfldf><nav class="crumbs" aria-label="位置" data-astro-cid-bnohfldf><a href="/begun-blog/gufa/" data-astro-cid-bnohfldf>古法编程</a><span class="sep" aria-hidden="true" data-astro-cid-bnohfldf>/</span><a href="/begun-blog/interview/" data-astro-cid-bnohfldf>直击面试</a></nav><h1 data-astro-cid-bnohfldf>设计模式部分</h1><p class="meta" data-astro-cid-bnohfldf><time datetime="2020-11-23T00:00:00.000Z" data-astro-cid-bnohfldf>2020-11-23</time><span data-astro-cid-bnohfldf>约 7 分钟读完</span></p></header><div class="prose" data-astro-cid-bnohfldf><blockquote>
+<p>使用UML类图画出原型模式核心角色</p>
+<p>原型设计模式的深拷贝和浅拷贝是什么，并写出深拷贝的两种方式的源码(重写 clone 方法实现深拷贝、使用序列化来实现深拷贝</p>
+<p>设计模式的七大原则</p>
+<p>在 Spring 框架中哪里使用到原型模式，并对源码进行分析</p>
+<p>介绍解释器设计模式是什么?</p>
+</blockquote>
+<h3 id="_1-什么是设计模式-你是否在你的代码里面使用过任何设计模式">1. 什么是设计模式？你是否在你的代码里面使用过任何设计模式？</h3>
+<p>软件设计模式（Software Design Pattern），又称设计模式，是指在软件开发中，经过验证的，用于解决在特定环境下、重复出现的、特定问题的<strong>解决方案</strong>。</p>
+<h3 id="_2-请列举出在-jdk-中几个常用的设计模式">2. 请列举出在 JDK 中几个常用的设计模式？</h3>
+<p>单例模式（Singleton pattern）用于 Runtime，Calendar 和其他的一些类中。</p>
+<p>工厂模式（Factory pattern）被用于各种不可变的类如 Boolean，像 Boolean.valueOf</p>
+<p>观察者模式（Observer pattern）被用于 Swing 和很多的事件监听中。</p>
+<p>装饰器设计模式（Decorator design pattern）被用于多个 Java IO 类中。</p>
+<h3 id="_3-java-中什么叫单例设计模式-请用-java-写出线程安全的单例模式">3. Java 中什么叫单例设计模式？请用 Java 写出线程安全的单例模式</h3>
+<p>单例模式重点在于在整个系统上共享一些创建时较耗资源的对象。整个应用中只维护一个特定类实例，它被所有组件共同使用。Java.lang.Runtime 是单例模式的经典例子。从 Java5 开始你可以使用枚举（enum）来实现线程安全的单例。</p>
+<h3 id="单例模式的-7-种写法-懒汉-2-种-枚举-饿汉-2-种-静态内部类-双重校验锁-推荐-。">单例模式的 7 种写法：懒汉 2 种，枚举，饿汉 2 种，静态内部类，双重校验锁（推荐）。</h3>
+<ul>
+<li>懒汉式：懒加载，线程不安全</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Singleton singleton;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Singleton </span><span style="color:#6F42C1;--shiki-dark:#B392F0">getInstance</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (singleton </span><span style="color:#D73A49;--shiki-dark:#F97583">==</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            singleton </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#D73A49;--shiki-dark:#F97583"> new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> singleton;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<ul>
+<li>懒汉式线程安全版：同步效率低</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Singleton singleton;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> synchronized</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Singleton </span><span style="color:#6F42C1;--shiki-dark:#B392F0">getInstance</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (singleton </span><span style="color:#D73A49;--shiki-dark:#F97583">==</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            singleton </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#D73A49;--shiki-dark:#F97583"> new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> singleton;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<ul>
+<li>饿汉式：</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Singleton singleton </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#D73A49;--shiki-dark:#F97583"> new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Singleton </span><span style="color:#6F42C1;--shiki-dark:#B392F0">getInstance</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> singleton;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<ul>
+<li>饿汉式变种：</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Singleton singleton;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    static</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        singleton </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#D73A49;--shiki-dark:#F97583"> new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Singleton </span><span style="color:#6F42C1;--shiki-dark:#B392F0">getInstance</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> singleton;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<ul>
+<li>静态内部类方式：利用 JVM 的加载机制，当使用到 SingletonHolder 才会进行初始化。</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#D73A49;--shiki-dark:#F97583"> class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> SingletonHolder</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        private</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#D73A49;--shiki-dark:#F97583"> final</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Singleton singleton </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#D73A49;--shiki-dark:#F97583"> new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Singleton </span><span style="color:#6F42C1;--shiki-dark:#B392F0">getInstance</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> SingletonHolder.singleton;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<ul>
+<li>枚举：</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> enum</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singletons</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">    INSTANCE</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    // 此处表示单例对象里面的各种方法</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> void</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Method</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<ul>
+<li>双重校验锁：</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#D73A49;--shiki-dark:#F97583"> volatile</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Singleton singleton;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#D73A49;--shiki-dark:#F97583"> static</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Singleton </span><span style="color:#6F42C1;--shiki-dark:#B392F0">getInstance</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (singleton </span><span style="color:#D73A49;--shiki-dark:#F97583">==</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">            synchronized</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (Singleton.class)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">                if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (singleton </span><span style="color:#D73A49;--shiki-dark:#F97583">==</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                    singleton </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#D73A49;--shiki-dark:#F97583"> new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Singleton</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> singleton;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<h3 id="_4-在-java-中-什么叫观察者设计模式-observer-design-pattern">4. 在 Java 中，什么叫观察者设计模式（observer design pattern ）？</h3>
+<p>观察者模式是基于对象的状态变化和观察者的通讯，以便他们作出相应的操作。简单的例子就是一个天气系统，当天气变化时必须在展示给公众的视图中进行反映。这个视图对象是一个主体，而不同的视图是观察者。</p>
+<h3 id="_5-使用工厂模式最主要的好处是什么-在哪里使用">5. 使用工厂模式最主要的好处是什么？在哪里使用？</h3>
+<p>各模式的理解：
+简单工厂：把对象的创建放到一个工厂类中，通过参数来创建不同的对象。
+工厂方法：每种产品由一种工厂来创建。（每次增加一个产品时，都需要增加一个具体类和对象实现工厂）
+抽象工厂：对工厂方法的改进，一个产品族对应一个工厂</p>
+<p>面向接口编程：设计模式的一个重要原则是 针对接口编程，不要依赖实现类。工厂模式遵循了这一个原则。
+开闭原则（Open-Closed Principle,OCP） “Software entities should be open for extension,but closed for modification”。翻译过来就是：“软件实体应当对扩展开放，对修改关闭”。这句话说得略微有点专业，我们把它讲得更通俗一点，也就是：软件系统中包含的各种组件，例如模块（Modules）、类（Classes）以及功能（Functions）等等，应该在不修改现有代码的基础上，引入新功能。开闭原则中“开”，是指对于组件功能的扩展是开放的，是允许对其进行功能扩展的；开闭原则中“闭”，是指对于原有代码的修改是封闭的，即不应该修改原有的代码。</p>
+<p>使用工厂的理由：
+A.把对象的创建集中在一个地方(工厂中),在增加新的对象类型的时候,只需要改变工厂方法;否则在应用中四处散布对象创建逻辑,如果创建方法改变时则需要四处修改，维护量增加.
+B.应用的场合是新的对象类型很可能经常被添加进来.
+C.你所关心的仅仅是工厂方法返回的接口方法,不必关心实现细节</p>
+<h3 id="_6-举一个用-java-实现的装饰模式-decorator-design-pattern-它是作用于对象层次还是类层次">6. 举一个用 Java 实现的装饰模式(decorator design pattern) ？它是作用于对象层次还是类层次？</h3>
+<p>装饰模式增加强了单个对象的能力。Java IO 到处都使用了装饰模式，典型例子就是 Buffered 系列类如 BufferedReader 和 BufferedWriter，它们增强了 Reader 和 Writer 对象，以实现提升性能的 Buffer 层次的读取和写入。</p>
+<p>动态地给一个对象增加一些额外的职责，就增加对象功能来说，装饰模式比生成子类实现更为灵活。装饰模式是一种对象结构型模式。装饰模式是一种用于替代继承的技术,使用对象之间的关联关系取代类之间的继承关系。在装饰模式中引入了装饰类，在装饰类中既可以调用待装饰的原有类的方法，还可以增加新的方法，以扩充原有类的功能。
+装饰原有对象、在不改变原有对象的情况下扩展增强新功能/新特征.。当不能采用继承的方式对系统进行扩展或者采用继承不利于系统扩展和维护时可以使用装饰模式。</p>
+<h3 id="_7-在-java-中-为什么不允许从静态方法中访问非静态变量">7. 在 Java 中，为什么不允许从静态方法中访问非静态变量？</h3>
+<p>Java 中不能从静态上下文访问非静态数据只是因为非静态变量是跟具体的对象实例关联的，而静态的却没有和任何实例关联。</p>
+<h3 id="_8-设计一个-atm-机-请说出你的设计思路">8. 设计一个 ATM 机，请说出你的设计思路？</h3>
+<p>比如设计金融系统来说，必须知道它们应该在任何情况下都能够正常工作。不管是断电还是其他情况，ATM 应该保持正确的状态（事务） , 想想 加锁（locking）、事务（transaction）、错误条件（error condition）、边界条件（boundary condition） 等等。尽管你不能想到具体的设计，但如果你可以指出非功能性需求，提出一些问题，想到关于边界条件，这些都会是很好的。</p>
+<h3 id="_9-在-java-中-什么时候用重载-什么时候用重写">9. 在 Java 中，什么时候用重载，什么时候用重写？</h3>
+<p>如果你看到一个类的不同实现有着不同的方式来做同一件事，那么就应该用重写（overriding），而重载（overloading）是用不同的输入做同一件事。在 Java 中，重载的方法签名不同，而重写并不是。</p>
+<h3 id="_10-举例说明什么情况下会更倾向于使用抽象类而不是接口">10. 举例说明什么情况下会更倾向于使用抽象类而不是接口？</h3>
+<p>接口和抽象类都遵循”面向接口而不是实现编码”设计原则，它可以增加代码的灵活性，可以适应不断变化的需求。下面有几个点可以帮助你回答这个问题：</p>
+<p>在 Java 中，你只能继承一个类，但可以实现多个接口。所以一旦你继承了一个类，你就失去了继承其他类的机会了。</p>
+<p>接口通常被用来表示附属描述或行为如：Runnable、Clonable、Serializable 等等，因此当你使用抽象类来表示行为时，你的类就不能同时是 Runnable 和 Clonable(注：这里的意思是指如果把 Runnable 等实现为抽象类的情况)，因为在 Java 中你不能继承两个类，但当你使用接口时，你的类就可以同时拥有多个不同的行为。</p>
+<p>在一些对时间要求比较高的应用中，倾向于使用抽象类，它会比接口稍快一点。</p>
+<p>如果希望把一系列行为都规范在类继承层次内，并且可以更好地在同一个地方进行编码，那么抽象类是一个更好的选择。有时，接口和抽象类可以一起使用，接口中定义函数，而在抽象类中定义默认的实现。</p>
+<h3 id="spring-当中用到了哪些设计模式">Spring 当中用到了哪些设计模式？</h3>
+<ul>
+<li>模板方法模式：例如 jdbcTemplate，通过封装固定的数据库访问比如获取 connection、获取 statement，关闭 connection、关闭 statement 等
+然后将特殊的 SQL 操作交给用户自己实现。</li>
+<li>策略模式：Spring 在初始化对象的时候，可以选择单例或者原型模式。</li>
+<li>简单工厂：Spring 中的 BeanFactory 就是简单工厂模式的体现，根据传入一个唯一的标识来获得 bean 对象。</li>
+<li>工厂方法模式：一般情况下，应用程序有自己的工厂对象来创建 bean，如果将应用程序自己的工厂对象交给 Spring 管理， 那么 Spring 管理的就不是普通的 bean，而是工厂 Bean。</li>
+<li>单例模式：保证全局只有唯一一个对象。</li>
+<li>适配器模式：SpringAOP 的 Advice 有如下：BeforeAdvice、AfterAdvice、AfterAdvice，而需要将这些增强转为 aop 框架所需的
+对应的拦截器 MethodBeforeAdviceInterceptor、AfterReturningAdviceInterceptor、ThrowsAdviceInterceptor。</li>
+<li>代理模式：Spring 的 Proxy 模式在 aop 中有体现，比如 JdkDynamicAopProxy 和 Cglib2AopProxy。</li>
+<li>装饰者模式：如 HttpServletRequestWrapper，自定义请求包装器包装请求，将字符编码转换的工作添加到 getParameter()方法中。</li>
+<li>观察者模式：如启动初始化 Spring 时的 ApplicationListener 监听器。</li>
+</ul>
+<h3 id="在工作中遇到过哪些设计模式-是如何应用的">在工作中遇到过哪些设计模式，是如何应用的</h3>
+<ul>
+<li>工厂模式（生产题型）。</li>
+<li>策略模式（进行判题）。</li>
+<li>模板方法模式（阅卷、判断题目信息是否正确，如条件 1,2,3，三个条件分别由子类实现），</li>
+<li>建造者模式（组装试卷生成器）</li>
+<li>状态模式（根据试卷类型进行不同抽题）</li>
+<li>适配器模式（适配其他微服务，类似防腐层）</li>
+<li>外观模式（将一些使用较工具类封装简单一点）</li>
+<li>代理模式（AOP 切面编程）</li>
+<li>责任链模式（推送、日志等额外操作）</li>
+<li>组合模式（无限层级的知识点）</li>
+</ul>
+<h3 id="简述一下你了解的-java-设计模式-总结">简述一下你了解的 Java 设计模式（总结）</h3>
+<p>标星号的为常用设计模式</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>★单例模式：保证某个类只能有一个唯一实例，并提供一个全局的访问点。</span></span>
+<span class="line"><span>★简单工厂：一个工厂类根据传入的参数决定创建出那一种产品类的实例。</span></span>
+<span class="line"><span>工厂方法：定义一个创建对象的接口，让子类决定实例化那个类。</span></span>
+<span class="line"><span>抽象工厂：创建一组相关或依赖对象族，比如创建一组配套的汉堡可乐鸡翅。</span></span>
+<span class="line"><span>★建造者模式：封装一个复杂对象的构建过程，并可以按步骤构造，最后再build。</span></span>
+<span class="line"><span>★原型模式：通过复制现有的实例来创建新的实例，减少创建对象成本（字段需要复杂计算或者创建成本高）。</span></span>
+<span class="line"><span> </span></span>
+<span class="line"><span>★适配器模式：将一个类的方法接口转换成我们希望的另外一个接口。</span></span>
+<span class="line"><span>★组合模式：将对象组合成树形结构以表示“部分-整体”的层次结构。（无限层级的知识点树）</span></span>
+<span class="line"><span>★装饰模式：动态的给对象添加新的功能。</span></span>
+<span class="line"><span>★代理模式：为对象提供一个代理以增强对象内的方法。</span></span>
+<span class="line"><span>亨元（蝇量）模式：通过共享技术来有效的支持大量细粒度的对象（Integer中的少量缓存）。</span></span>
+<span class="line"><span>★外观模式：对外提供一个统一的方法，来访问子系统中的一群接口。</span></span>
+<span class="line"><span>桥接模式：将抽象部分和它的实现部分分离，使它们都可以独立的变化（比如插座和充电器，他们之间相插是固定的，</span></span>
+<span class="line"><span>但是至于插座是插在220V还是110V，充电器是充手机还是pad可以自主选择）。</span></span>
+<span class="line"><span> </span></span>
+<span class="line"><span>★模板方法模式：定义一个算法步骤，每个小步骤由子类各自实现。</span></span>
+<span class="line"><span>解释器模式：给定一个语言，定义它的文法的一种表示，并定义一个解释器。</span></span>
+<span class="line"><span>★策略模式：定义一系列算法，把他们封装起来，并且使它们可以相互替换。</span></span>
+<span class="line"><span>★状态模式：允许一个对象根据其内部状态改变而改变它的行为。</span></span>
+<span class="line"><span>★观察者模式：被观测的对象发生改变时通知它的所有观察者。</span></span>
+<span class="line"><span>备忘录模式：保存一个对象的某个状态，以便在适当的时候恢复对象。</span></span>
+<span class="line"><span>中介者模式：许多对象利用中介者来进行交互，将网状的对象关系变为星状的（最少知识原则）。</span></span>
+<span class="line"><span>命令模式：将命令请求封装为一个对象，可用于操作的撤销或重做。</span></span>
+<span class="line"><span>访问者模式：某种物体的使用方式是不一样的，将不同的使用方式交给访问者，而不是给这个物体。（例如对铜的使用，造币厂</span></span>
+<span class="line"><span>造硬币。雕刻厂造铜像，不应该把造硬币和造铜像的功能交给铜自己实现，这样才能解耦）</span></span>
+<span class="line"><span>★责任链模式：避免请求发送者与接收者耦合在一起，让多个对象都有可能接收请求，将这些对象连接成一条链，</span></span>
+<span class="line"><span>并且沿着这条链传递请求，直到有对象处理它为止。</span></span>
+<span class="line"><span>迭代器模式：一种遍历访问聚合对象中各个元素的方法，不暴露该对象的内部结构。</span></span></code></pre></div><nav class="pager" aria-label="上一篇和下一篇" data-astro-cid-n67f4zmd><a class="prev" href="/begun-blog/interview/SpringBoot-FAQ/" data-astro-cid-n67f4zmd><small data-astro-cid-n67f4zmd>上一篇</small>SpringBoot 部分</a><a class="next" href="/begun-blog/interview/Tomcat-FAQ/" data-astro-cid-n67f4zmd><small data-astro-cid-n67f4zmd>下一篇</small>Tomcat 部分</a></nav><section class="comments" aria-labelledby="comments-h" data-astro-cid-nuen6n26><h2 id="comments-h" class="sr-only" data-astro-cid-nuen6n26>评论</h2><div class="waline-mount" data-server="https://begun-blog-waline.vercel.app/" data-path="/interview/Design-Pattern-FAQ.html" data-astro-cid-nuen6n26><p class="loading" data-astro-cid-nuen6n26>评论加载中…</p></div></section><script type="module" src="/begun-blog/_astro/Comments.astro_astro_type_script_index_0_lang.BnUirhF4.js"></script></article><aside class="toc-col" data-astro-cid-bnohfldf><div class="toc-sticky" data-astro-cid-bnohfldf><nav class="toc" aria-label="本文目录" data-astro-cid-7k3pnqyz><p class="toc-title" data-astro-cid-7k3pnqyz>本文目录</p><ol data-astro-cid-7k3pnqyz><li class="d3" data-astro-cid-7k3pnqyz><a href="#_1-什么是设计模式-你是否在你的代码里面使用过任何设计模式" data-astro-cid-7k3pnqyz>1. 什么是设计模式？你是否在你的代码里面使用过任何设计模式？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#_2-请列举出在-jdk-中几个常用的设计模式" data-astro-cid-7k3pnqyz>2. 请列举出在 JDK 中几个常用的设计模式？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#_3-java-中什么叫单例设计模式-请用-java-写出线程安全的单例模式" data-astro-cid-7k3pnqyz>3. Java 中什么叫单例设计模式？请用 Java 写出线程安全的单例模式</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#单例模式的-7-种写法-懒汉-2-种-枚举-饿汉-2-种-静态内部类-双重校验锁-推荐-。" data-astro-cid-7k3pnqyz>单例模式的 7 种写法：懒汉 2 种，枚举，饿汉 2 种，静态内部类，双重校验锁（推荐）。</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#_4-在-java-中-什么叫观察者设计模式-observer-design-pattern" data-astro-cid-7k3pnqyz>4. 在 Java 中，什么叫观察者设计模式（observer design pattern ）？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#_5-使用工厂模式最主要的好处是什么-在哪里使用" data-astro-cid-7k3pnqyz>5. 使用工厂模式最主要的好处是什么？在哪里使用？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#_6-举一个用-java-实现的装饰模式-decorator-design-pattern-它是作用于对象层次还是类层次" data-astro-cid-7k3pnqyz>6. 举一个用 Java 实现的装饰模式(decorator design pattern) ？它是作用于对象层次还是类层次？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#_7-在-java-中-为什么不允许从静态方法中访问非静态变量" data-astro-cid-7k3pnqyz>7. 在 Java 中，为什么不允许从静态方法中访问非静态变量？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#_8-设计一个-atm-机-请说出你的设计思路" data-astro-cid-7k3pnqyz>8. 设计一个 ATM 机，请说出你的设计思路？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#_9-在-java-中-什么时候用重载-什么时候用重写" data-astro-cid-7k3pnqyz>9. 在 Java 中，什么时候用重载，什么时候用重写？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#_10-举例说明什么情况下会更倾向于使用抽象类而不是接口" data-astro-cid-7k3pnqyz>10. 举例说明什么情况下会更倾向于使用抽象类而不是接口？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#spring-当中用到了哪些设计模式" data-astro-cid-7k3pnqyz>Spring 当中用到了哪些设计模式？</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#在工作中遇到过哪些设计模式-是如何应用的" data-astro-cid-7k3pnqyz>在工作中遇到过哪些设计模式，是如何应用的</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#简述一下你了解的-java-设计模式-总结" data-astro-cid-7k3pnqyz>简述一下你了解的 Java 设计模式（总结）</a></li></ol></nav><script type="module">var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>!!e);if(t.length){let n=!1,r=()=>{n=!1;let r=innerHeight*.3,i=0;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>e.classList.toggle(`active`,t===i))};addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r()}</script></div></aside></div></div></main><footer class="site-footer" data-astro-cid-hkbrpulz><div class="container foot wide" data-astro-cid-hkbrpulz><div data-astro-cid-hkbrpulz><a class="brand small" href="/begun-blog/" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="22" height="22" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><p data-astro-cid-hkbrpulz>从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。</p></div><nav aria-label="页脚导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a><a href="/begun-blog/rss.xml" data-astro-cid-hkbrpulz>RSS</a><a href="https://github.com/began-zhao/begun-blog" data-astro-cid-hkbrpulz>GitHub</a></nav><p class="copy" data-astro-cid-hkbrpulz>© 2019–2026 咖飞</p></div></footer></body></html><script type="module">var e=document.querySelector(`.sidebar-box`);if(e){if(matchMedia(`(max-width: 959px)`).matches)e.open=!1;else{let t=e.querySelector(`.sidebar-scroll`),n=t?.querySelector(`[aria-current="page"]`);t&&n&&(t.scrollTop=n.getBoundingClientRect().top-t.getBoundingClientRect().top-t.clientHeight/2)}}</script>

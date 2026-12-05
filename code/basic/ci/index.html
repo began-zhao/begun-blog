@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>持续集成 | 咖飞</title><meta name="description" content="从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。"><link rel="icon" href="/begun-blog/favicon.ico" sizes="any"><link rel="icon" href="/begun-blog/logo.svg" type="image/svg+xml"><link rel="canonical" href="https://began-zhao.github.io/begun-blog/code/basic/ci/"><link rel="alternate" type="application/rss+xml" title="咖飞 · AI 学习笔记" href="/begun-blog/rss.xml"><link rel="sitemap" href="/begun-blog/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:title" content="持续集成 | 咖飞"><meta property="og:description" content="从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。"><meta property="og:site_name" content="咖飞"><meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"><script>
+      // 在首次绘制前应用用户选过的主题，避免闪烁
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script><script>
+      // 正文图片加载失败（多是旧文章的外链图床失效）时，换成一个占位框。
+      // 放在 <head> 里、用捕获阶段监听，才能接住在页面脚本执行前就已经失败的图片。
+      document.addEventListener(
+        'error',
+        function (e) {
+          var img = e.target;
+          if (!(img instanceof HTMLImageElement) || !img.closest('.prose')) return;
+          var alt = (img.getAttribute('alt') || '').trim();
+          // 「image-20210326105256」「Untitled」这类自动生成的 alt 没有信息量，不显示
+          var meaningful = alt && !/^(image|img|pic|picture|截图|图片|untitled|无标题)?[-_ .\d]*(\.(png|jpe?g|gif|webp))?$/i.test(alt);
+          var box = document.createElement('span');
+          box.className = 'img-missing';
+          box.setAttribute('role', 'img');
+          box.setAttribute('aria-label', '图片已失效' + (meaningful ? '：' + alt : ''));
+          box.title = img.currentSrc || img.src;
+          box.textContent = meaningful ? '图片已失效：' + alt : '图片已失效';
+          img.replaceWith(box);
+        },
+        true,
+      );
+    </script><link rel="stylesheet" href="/begun-blog/_astro/waline.BSmUtMVu.css"><link rel="stylesheet" href="/begun-blog/_astro/docsearch.DWVR9b0N.css"><link rel="stylesheet" href="/begun-blog/_astro/Base.HOjzxl6W.css"><link rel="stylesheet" href="/begun-blog/_astro/Comments.Ur1wMyTn.css"><style>.nav[data-astro-cid-73gpui7u]{margin:0;padding:0;list-style:none}.nav[data-astro-cid-73gpui7u] .nav[data-astro-cid-73gpui7u]{border-left:1px solid var(--border);margin-left:.25rem;padding-left:.75rem}li[data-astro-cid-73gpui7u]{margin:0}a[data-astro-cid-73gpui7u],summary[data-astro-cid-73gpui7u] span[data-astro-cid-73gpui7u]{color:var(--muted);border-radius:6px;padding:.2rem .5rem;font-size:.875rem;line-height:1.5;text-decoration:none;display:block}a[data-astro-cid-73gpui7u]:hover{color:var(--text)}a[data-astro-cid-73gpui7u][aria-current=page]{color:var(--tone,var(--accent-text));background:var(--tone-soft,var(--accent-soft));font-weight:600}summary[data-astro-cid-73gpui7u]{cursor:pointer;align-items:center;list-style:none;display:flex}summary[data-astro-cid-73gpui7u]::-webkit-details-marker{display:none}summary[data-astro-cid-73gpui7u]:before{content:"▸";color:var(--muted);width:.75rem;font-size:.7rem;transition:transform .15s}details[data-astro-cid-73gpui7u][open]>summary[data-astro-cid-73gpui7u]:before{transform:rotate(90deg)}summary[data-astro-cid-73gpui7u] span[data-astro-cid-73gpui7u],summary[data-astro-cid-73gpui7u] a[data-astro-cid-73gpui7u]{color:var(--text);flex:1;font-weight:600}.dir[data-astro-cid-n67f4zmd]{max-width:var(--measure);margin-top:2.5rem}.dir[data-astro-cid-n67f4zmd] h2[data-astro-cid-n67f4zmd]{margin:1.5rem 0 .75rem;font-size:1.1rem}.subdirs[data-astro-cid-n67f4zmd]{grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.75rem;padding:0;list-style:none;display:grid}.subdirs[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;justify-content:space-between;gap:.5rem;padding:.75rem 1rem;text-decoration:none;display:flex}.subdirs[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]:hover{border-color:var(--accent)}.subdirs[data-astro-cid-n67f4zmd] span[data-astro-cid-n67f4zmd],.articles[data-astro-cid-n67f4zmd] time[data-astro-cid-n67f4zmd]{color:var(--muted);white-space:nowrap;font-size:.8rem}.articles[data-astro-cid-n67f4zmd]{padding-left:1.25rem}.articles[data-astro-cid-n67f4zmd] time[data-astro-cid-n67f4zmd]{margin-left:.5rem}.pager[data-astro-cid-n67f4zmd]{max-width:var(--measure);grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem;display:grid}.pager[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);flex-direction:column;gap:.2rem;padding:.9rem 1.1rem;font-weight:600;line-height:1.45;text-decoration:none;transition:border-color .15s,transform .15s;display:flex}.pager[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]:hover{border-color:var(--legacy);transform:translateY(-1px)}.pager[data-astro-cid-n67f4zmd] small[data-astro-cid-n67f4zmd]{color:var(--muted);font-size:.78rem;font-weight:400}.pager[data-astro-cid-n67f4zmd] .next[data-astro-cid-n67f4zmd]{text-align:right}@media (width<=560px){.pager[data-astro-cid-n67f4zmd]{grid-template-columns:1fr}.pager[data-astro-cid-n67f4zmd] .next[data-astro-cid-n67f4zmd]{text-align:left}}
+</style></head><body data-astro-cid-hkbrpulz><a class="skip" href="#main" data-astro-cid-hkbrpulz>跳到正文</a><header class="site-header" data-astro-cid-hkbrpulz><div class="container bar wide" data-astro-cid-hkbrpulz><a class="brand" href="/begun-blog/" aria-label="咖飞 首页" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="28" height="28" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><nav class="nav" aria-label="主导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" aria-current="page" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a></nav><div class="tools" data-astro-cid-hkbrpulz><button class="search-btn" type="button" aria-label="搜索文章" data-docsearch="{&quot;appId&quot;:&quot;JUMI1R306J&quot;,&quot;apiKey&quot;:&quot;74333c15f686403d2037832db7f836bd&quot;,&quot;indexName&quot;:&quot;begun&quot;}" data-astro-cid-ac66eqjo><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-astro-cid-ac66eqjo><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-ac66eqjo></circle><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-ac66eqjo></path></svg><span class="label" data-astro-cid-ac66eqjo>搜索</span><kbd class="kbd" data-astro-cid-ac66eqjo>⌘K</kbd></button><div id="docsearch-root" hidden data-astro-cid-ac66eqjo></div><script type="module" src="/begun-blog/_astro/Search.astro_astro_type_script_index_0_lang.UlRx0dqn.js"></script><a class="icon-btn" href="https://github.com/began-zhao/begun-blog" aria-label="GitHub 仓库" title="GitHub" data-astro-cid-hkbrpulz><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-hkbrpulz><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" data-astro-cid-hkbrpulz></path></svg></a><button class="theme-toggle" type="button" aria-label="切换主题" title="切换主题" data-astro-cid-l6lhmie6><svg class="i-system" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></rect><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-l6lhmie6></path></svg></button><script type="module">var e={system:`主题：跟随系统`,light:`主题：亮色`,dark:`主题：暗色`},t=document.documentElement,n=()=>t.dataset.theme===`light`||t.dataset.theme===`dark`?t.dataset.theme:`system`;function r(n){n===`system`?delete t.dataset.theme:t.dataset.theme=n;try{n===`system`?localStorage.removeItem(`theme`):localStorage.setItem(`theme`,n)}catch{}document.querySelectorAll(`.theme-toggle`).forEach(t=>{t.title=e[n],t.setAttribute(`aria-label`,e[n]+`（点击切换）`)})}var i={system:`light`,light:`dark`,dark:`system`};document.querySelectorAll(`.theme-toggle`).forEach(e=>e.addEventListener(`click`,()=>r(i[n()]))),r(n());</script></div></div></header><main id="main" data-astro-cid-hkbrpulz><div class="container wide" data-astro-cid-hkbrpulz><div class="layout tone-legacy has-sidebar has-toc" data-astro-cid-bnohfldf><aside class="sidebar" data-astro-cid-bnohfldf><details class="sidebar-box" open data-astro-cid-bnohfldf><summary data-astro-cid-bnohfldf>基础介绍 · 目录</summary><div class="sidebar-scroll" data-astro-cid-bnohfldf><ul class="nav depth-0" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/code/basic/" data-astro-cid-73gpui7u>基础介绍</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/code/basic/computer/" data-astro-cid-73gpui7u>计算机</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/code/basic/OS/" data-astro-cid-73gpui7u>操作系统</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/code/basic/file-extension/" data-astro-cid-73gpui7u>文件名与文件扩展名</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/code/basic/encoding/" data-astro-cid-73gpui7u>计算机编码介绍</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/code/basic/path/" data-astro-cid-73gpui7u>路径</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/code/basic/glob/" data-astro-cid-73gpui7u>Glob</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/code/basic/debug/" data-astro-cid-73gpui7u>开发简介</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/code/basic/ci/" aria-current="page" data-astro-cid-73gpui7u>持续集成</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/code/basic/license/" data-astro-cid-73gpui7u>开源协议</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/code/basic/open-source-and-free/" data-astro-cid-73gpui7u>开源与免费</a></li></ul></div></details></aside><article class="main" data-astro-cid-bnohfldf><header class="head" data-astro-cid-bnohfldf><nav class="crumbs" aria-label="位置" data-astro-cid-bnohfldf><a href="/begun-blog/gufa/" data-astro-cid-bnohfldf>古法编程</a><span class="sep" aria-hidden="true" data-astro-cid-bnohfldf>/</span><a href="/begun-blog/code/" data-astro-cid-bnohfldf>代码笔记</a><span class="sep" aria-hidden="true" data-astro-cid-bnohfldf>/</span><a href="/begun-blog/code/basic/" data-astro-cid-bnohfldf>基础介绍</a></nav><h1 data-astro-cid-bnohfldf>持续集成</h1><p class="meta" data-astro-cid-bnohfldf><time datetime="2021-02-18T00:00:00.000Z" data-astro-cid-bnohfldf>2021-02-18</time><span data-astro-cid-bnohfldf>约 3 分钟读完</span></p></header><div class="prose" data-astro-cid-bnohfldf><p>持续集成 (Continuous Integration) 指的是，频繁地 (一天多次) 将代码集成到主干，每次集成都通过自动化的构建 (包括编译，发布，自动化测试) 来验证，从而尽早地发现集成错误。</p>
+<p>持续集成的目的让产品可以快速迭代，同时还能保持高质量。就是说每完成一个完整的部分，就向下个环节交付，发现问题可以马上调整，使得问题不会放大到其他部分和后面的环节。</p>
+<!-- more -->
+<h2 id="介绍">介绍</h2>
+<p>持续集成 (CI) 是一种需要频繁提交代码到共享仓库的软件实践。频繁提交代码能较早检测到错误，减少在查找错误来源时开发者需要调试的代码量。 频繁的代码更新也更便于从软件开发团队的不同成员合并更改。 这对开发者非常有益，他们可以将更多时间用于编写代码，而减少在调试错误或解决合并冲突上所花的时间。</p>
+<p>提交代码到仓库时，可以持续创建并测试代码，以确保提交未引入错误。 您的测试可以包括代码语法检查 (检查样式格式) 、安全性检查、代码覆盖率、功能测试及其他自定义检查。</p>
+<p>创建和测试代码需要服务器。 您可以在推送代码到仓库之前在本地创建并测试更新，也可以使用 CI 服务器检查仓库中的新代码提交。</p>
+<h3 id="要点">要点</h3>
+<p>它的核心措施是，代码集成到主干之前，必须通过自动化测试。只要有一个测试用例失败，就不能集成。</p>
+<h3 id="优点">优点</h3>
+<ol>
+<li>
+<p>提高开发效率</p>
+</li>
+<li>
+<p>快速发现并定位 Bugs</p>
+</li>
+<li>
+<p>更快速发布更新</p>
+</li>
+</ol>
+<hr>
+<p>与持续集成相关的，还有两个概念，分别是持续交付和持续部署。</p>
+<h2 id="持续交付">持续交付</h2>
+<p><strong>持续交付 (Continuous Delivery) 指的是，频繁地将软件的新版本，交付给质量团队或者用户，以供评审。</strong> 如果评审通过，代码就进入生产阶段。</p>
+<p>持续交付可以看作持续集成的下一步。它强调的是，不管怎么更新，软件是随时随地可以交付的。</p>
+<p>持续交付意味着所有的变更都可以被部署到生产环境中，如果代码没有问题，可以继续手动部署到生产环境中。</p>
+<h2 id="持续部署">持续部署</h2>
+<p><strong>持续部署 (Continuous Deployment) 是持续交付的下一步，指的是代码通过评审以后，自动部署到生产环境。</strong></p>
+<p>持续部署的目标是，代码在任何时刻都是可部署的，可以进入生产阶段。</p>
+<h2 id="流程">流程</h2>
+<p>一个大型项目严格的流程如下:</p>
+<ol>
+<li>
+<p>提交</p>
+<p>流程的第一步，是开发者向代码仓库提交代码。所有后面的步骤都始于本地代码的一次提交 (commit)。</p>
+</li>
+<li>
+<p>测试 (第一轮)</p>
+<p>代码仓库对 commit 操作配置了钩子 (hook) ，只要提交代码或者合并进主干，就会跑自动化测试。</p>
+<p>测试分为好几种,</p>
+<ul>
+<li>单元测试: 针对函数或模块的测试</li>
+<li>集成测试: 针对整体产品的某个功能的测试，又称功能测试</li>
+<li>端对端测试: 从用户界面直达数据库的全链路测试</li>
+</ul>
+<p>第一轮至少要跑单元测试。</p>
+</li>
+<li>
+<p>构建</p>
+<p>通过第一轮测试，代码就可以合并进主干，就算可以交付了。</p>
+<p>交付后，就先进行构建 (build)，再进入第二轮测试。所谓构建，指的是将源码转换为可以运行的实际代码，比如安装依赖，配置各种资源 (样式表、JS 脚本、图片) 等等。</p>
+<p>常用的构建工具如下,</p>
+<ul>
+<li>Jenkins</li>
+<li>Travis</li>
+<li>Codeship</li>
+<li>Strider</li>
+</ul>
+<p>Jenkins 和 Strider 是开源软件， Travis 和 Codeship 对于开源项目可以免费使用。它们都会将构建和测试，在一次运行中执行完成。</p>
+</li>
+<li>
+<p>测试 (第二轮)</p>
+<p>构建完成，就要进行第二轮测试。如果第一轮已经涵盖了所有测试内容，第二轮可以省略，当然，这时构建步骤也要移到第一轮测试前面。</p>
+<p>第二轮是全面测试，单元测试和集成测试都会跑，有条件的话，也要做端对端测试。所有测试以自动化为主，少数无法自动化的测试用例，就要人工跑。</p>
+<p>需要强调的是，新版本的每一个更新点都必须测试到。如果测试的覆盖率不高，进入后面的部署阶段后，很可能会出现严重的问题。</p>
+</li>
+<li>
+<p>部署</p>
+<p>通过了第二轮测试，当前代码就是一个可以直接部署的版本 (artifact)。将这个版本的所有文件打包 (tar filename.tar *) 存档，发到生产服务器。</p>
+<p>生产服务器将打包文件，解包成本地的一个目录，再将运行路径的符号链接 (symlink) 指向这个目录，然后重新启动应用。这方面的部署工具有 Ansible， Chef， Puppet 等。</p>
+</li>
+<li>
+<p>回滚</p>
+<p>一旦当前版本发生问题，就要回滚到上一个版本的构建结果。最简单的做法就是修改一下符号链接，指向上一个版本的目录。</p>
+</li>
+</ol></div><nav class="pager" aria-label="上一篇和下一篇" data-astro-cid-n67f4zmd><a class="prev" href="/begun-blog/code/basic/debug/" data-astro-cid-n67f4zmd><small data-astro-cid-n67f4zmd>上一篇</small>开发简介</a><a class="next" href="/begun-blog/code/basic/license/" data-astro-cid-n67f4zmd><small data-astro-cid-n67f4zmd>下一篇</small>开源协议</a></nav><section class="comments" aria-labelledby="comments-h" data-astro-cid-nuen6n26><h2 id="comments-h" class="sr-only" data-astro-cid-nuen6n26>评论</h2><div class="waline-mount" data-server="https://begun-blog-waline.vercel.app/" data-path="/code/basic/ci.html" data-astro-cid-nuen6n26><p class="loading" data-astro-cid-nuen6n26>评论加载中…</p></div></section><script type="module" src="/begun-blog/_astro/Comments.astro_astro_type_script_index_0_lang.BnUirhF4.js"></script></article><aside class="toc-col" data-astro-cid-bnohfldf><div class="toc-sticky" data-astro-cid-bnohfldf><nav class="toc" aria-label="本文目录" data-astro-cid-7k3pnqyz><p class="toc-title" data-astro-cid-7k3pnqyz>本文目录</p><ol data-astro-cid-7k3pnqyz><li class="d2" data-astro-cid-7k3pnqyz><a href="#介绍" data-astro-cid-7k3pnqyz>介绍</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#要点" data-astro-cid-7k3pnqyz>要点</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#优点" data-astro-cid-7k3pnqyz>优点</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#持续交付" data-astro-cid-7k3pnqyz>持续交付</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#持续部署" data-astro-cid-7k3pnqyz>持续部署</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#流程" data-astro-cid-7k3pnqyz>流程</a></li></ol></nav><script type="module">var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>!!e);if(t.length){let n=!1,r=()=>{n=!1;let r=innerHeight*.3,i=0;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>e.classList.toggle(`active`,t===i))};addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r()}</script></div></aside></div></div></main><footer class="site-footer" data-astro-cid-hkbrpulz><div class="container foot wide" data-astro-cid-hkbrpulz><div data-astro-cid-hkbrpulz><a class="brand small" href="/begun-blog/" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="22" height="22" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><p data-astro-cid-hkbrpulz>从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。</p></div><nav aria-label="页脚导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a><a href="/begun-blog/rss.xml" data-astro-cid-hkbrpulz>RSS</a><a href="https://github.com/began-zhao/begun-blog" data-astro-cid-hkbrpulz>GitHub</a></nav><p class="copy" data-astro-cid-hkbrpulz>© 2019–2026 咖飞</p></div></footer></body></html><script type="module">var e=document.querySelector(`.sidebar-box`);if(e){if(matchMedia(`(max-width: 959px)`).matches)e.open=!1;else{let t=e.querySelector(`.sidebar-scroll`),n=t?.querySelector(`[aria-current="page"]`);t&&n&&(t.scrollTop=n.getBoundingClientRect().top-t.getBoundingClientRect().top-t.clientHeight/2)}}</script>

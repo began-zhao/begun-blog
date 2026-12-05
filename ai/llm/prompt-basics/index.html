@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prompt 工程入门：写给开发者的 10 条实践 | 咖飞</title><meta name="description" content="背景、示例、分隔、格式约束、给模型思考的空间……把需求写成模型听得懂的话，并像对待代码一样管理 Prompt。"><link rel="icon" href="/begun-blog/favicon.ico" sizes="any"><link rel="icon" href="/begun-blog/logo.svg" type="image/svg+xml"><link rel="canonical" href="https://began-zhao.github.io/begun-blog/ai/llm/prompt-basics/"><link rel="alternate" type="application/rss+xml" title="咖飞 · AI 学习笔记" href="/begun-blog/rss.xml"><link rel="sitemap" href="/begun-blog/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:title" content="Prompt 工程入门：写给开发者的 10 条实践 | 咖飞"><meta property="og:description" content="背景、示例、分隔、格式约束、给模型思考的空间……把需求写成模型听得懂的话，并像对待代码一样管理 Prompt。"><meta property="og:site_name" content="咖飞"><meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"><script>
+      // 在首次绘制前应用用户选过的主题，避免闪烁
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script><script>
+      // 正文图片加载失败（多是旧文章的外链图床失效）时，换成一个占位框。
+      // 放在 <head> 里、用捕获阶段监听，才能接住在页面脚本执行前就已经失败的图片。
+      document.addEventListener(
+        'error',
+        function (e) {
+          var img = e.target;
+          if (!(img instanceof HTMLImageElement) || !img.closest('.prose')) return;
+          var alt = (img.getAttribute('alt') || '').trim();
+          // 「image-20210326105256」「Untitled」这类自动生成的 alt 没有信息量，不显示
+          var meaningful = alt && !/^(image|img|pic|picture|截图|图片|untitled|无标题)?[-_ .\d]*(\.(png|jpe?g|gif|webp))?$/i.test(alt);
+          var box = document.createElement('span');
+          box.className = 'img-missing';
+          box.setAttribute('role', 'img');
+          box.setAttribute('aria-label', '图片已失效' + (meaningful ? '：' + alt : ''));
+          box.title = img.currentSrc || img.src;
+          box.textContent = meaningful ? '图片已失效：' + alt : '图片已失效';
+          img.replaceWith(box);
+        },
+        true,
+      );
+    </script><link rel="stylesheet" href="/begun-blog/_astro/docsearch.DWVR9b0N.css"><link rel="stylesheet" href="/begun-blog/_astro/waline.BSmUtMVu.css"><link rel="stylesheet" href="/begun-blog/_astro/Base.HOjzxl6W.css"><link rel="stylesheet" href="/begun-blog/_astro/Comments.Ur1wMyTn.css"><style>.draft-note[data-astro-cid-s6zsspgj]{color:#b45309;background:#d977061f;border-radius:8px;padding:.5rem .9rem;font-size:.9rem}.pager[data-astro-cid-s6zsspgj]{max-width:var(--measure);grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem;display:grid}.pager[data-astro-cid-s6zsspgj] a[data-astro-cid-s6zsspgj]{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);flex-direction:column;gap:.2rem;padding:.9rem 1.1rem;text-decoration:none;transition:border-color .15s,transform .15s;display:flex}.pager[data-astro-cid-s6zsspgj] a[data-astro-cid-s6zsspgj]:hover{border-color:var(--accent);transform:translateY(-1px)}.pager[data-astro-cid-s6zsspgj] small[data-astro-cid-s6zsspgj]{color:var(--muted);font-size:.78rem}.pager[data-astro-cid-s6zsspgj] span[data-astro-cid-s6zsspgj]{font-weight:600;line-height:1.45}.pager[data-astro-cid-s6zsspgj] .next[data-astro-cid-s6zsspgj]{text-align:right}@media (width<=560px){.pager[data-astro-cid-s6zsspgj]{grid-template-columns:1fr}.pager[data-astro-cid-s6zsspgj] .next[data-astro-cid-s6zsspgj]{text-align:left}}
+</style></head><body data-astro-cid-hkbrpulz><a class="skip" href="#main" data-astro-cid-hkbrpulz>跳到正文</a><header class="site-header" data-astro-cid-hkbrpulz><div class="container bar wide" data-astro-cid-hkbrpulz><a class="brand" href="/begun-blog/" aria-label="咖飞 首页" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="28" height="28" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><nav class="nav" aria-label="主导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" aria-current="page" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a></nav><div class="tools" data-astro-cid-hkbrpulz><button class="search-btn" type="button" aria-label="搜索文章" data-docsearch="{&quot;appId&quot;:&quot;JUMI1R306J&quot;,&quot;apiKey&quot;:&quot;74333c15f686403d2037832db7f836bd&quot;,&quot;indexName&quot;:&quot;begun&quot;}" data-astro-cid-ac66eqjo><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-astro-cid-ac66eqjo><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-ac66eqjo></circle><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-ac66eqjo></path></svg><span class="label" data-astro-cid-ac66eqjo>搜索</span><kbd class="kbd" data-astro-cid-ac66eqjo>⌘K</kbd></button><div id="docsearch-root" hidden data-astro-cid-ac66eqjo></div><script type="module" src="/begun-blog/_astro/Search.astro_astro_type_script_index_0_lang.UlRx0dqn.js"></script><a class="icon-btn" href="https://github.com/began-zhao/begun-blog" aria-label="GitHub 仓库" title="GitHub" data-astro-cid-hkbrpulz><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-hkbrpulz><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" data-astro-cid-hkbrpulz></path></svg></a><button class="theme-toggle" type="button" aria-label="切换主题" title="切换主题" data-astro-cid-l6lhmie6><svg class="i-system" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></rect><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-l6lhmie6></path></svg></button><script type="module">var e={system:`主题：跟随系统`,light:`主题：亮色`,dark:`主题：暗色`},t=document.documentElement,n=()=>t.dataset.theme===`light`||t.dataset.theme===`dark`?t.dataset.theme:`system`;function r(n){n===`system`?delete t.dataset.theme:t.dataset.theme=n;try{n===`system`?localStorage.removeItem(`theme`):localStorage.setItem(`theme`,n)}catch{}document.querySelectorAll(`.theme-toggle`).forEach(t=>{t.title=e[n],t.setAttribute(`aria-label`,e[n]+`（点击切换）`)})}var i={system:`light`,light:`dark`,dark:`system`};document.querySelectorAll(`.theme-toggle`).forEach(e=>e.addEventListener(`click`,()=>r(i[n()]))),r(n());</script></div></div></header><main id="main" data-astro-cid-hkbrpulz><div class="container wide" data-astro-cid-hkbrpulz><div class="layout tone-ai has-toc" data-astro-cid-bnohfldf><article class="main" data-astro-cid-bnohfldf><header class="head" data-astro-cid-bnohfldf><nav class="crumbs" aria-label="位置" data-astro-cid-bnohfldf><a href="/begun-blog/ai/" data-astro-cid-bnohfldf>AI 学习路线</a><span class="sep" aria-hidden="true" data-astro-cid-bnohfldf>/</span><a href="/begun-blog/ai/#llm" data-astro-cid-bnohfldf>LLM</a></nav><h1 data-astro-cid-bnohfldf>Prompt 工程入门：写给开发者的 10 条实践</h1><p class="desc" data-astro-cid-bnohfldf>背景、示例、分隔、格式约束、给模型思考的空间……把需求写成模型听得懂的话，并像对待代码一样管理 Prompt。</p><p class="meta" data-astro-cid-bnohfldf><time datetime="2026-12-05T00:00:00.000Z" data-astro-cid-bnohfldf>2026-12-05</time><span data-astro-cid-bnohfldf>约 4 分钟读完</span><span class="tags" data-astro-cid-bnohfldf><a class="tag" href="/begun-blog/ai/tags/Prompt/" data-astro-cid-bnohfldf>#Prompt</a><a class="tag" href="/begun-blog/ai/tags/实践/" data-astro-cid-bnohfldf>#实践</a></span></p></header><div class="prose" data-astro-cid-bnohfldf><aside class="callout callout-tip" role="note">
+<p class="callout-title">先说结论</p>
+<p>把模型当成一个聪明、肯干、但<strong>完全不了解你项目背景</strong>的新同事。你给新同事派活时要交代的东西，模型一样需要；新同事听了会皱眉的含糊要求，模型也会做砸。</p>
+</aside>
+<p>网上流传着很多「咒语式」的提示词技巧，比如「你是世界顶级专家」「做得好给你小费」「全部大写强调」。它们在早期模型上或许有点用，对现在的模型基本无效，有的还会起反作用。下面这 10 条更朴素，但每一条都经得起检验。</p>
+<h2 id="_1-交代背景和目的-而不只是指令">1. 交代背景和目的，而不只是指令</h2>
+<p>只给指令，模型只能猜你要什么；告诉它<strong>为什么</strong>，它才能做出合理的取舍。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>❌ 总结这篇文章。</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>✅ 下面是一篇技术博客。我要把它发到团队周报的「推荐阅读」栏目，</span></span>
+<span class="line"><span>   读者是后端工程师，平时没时间看原文。</span></span>
+<span class="line"><span>   请用 3～5 句话总结它解决了什么问题、核心做法是什么、适合什么场景。</span></span></code></pre>
+<p>第二种写法里，「读者是后端工程师」决定了术语可以用到什么深度，「没时间看原文」决定了要突出结论。这些信息模型自己推不出来。</p>
+<h2 id="_2-把「好」的标准说具体">2. 把「好」的标准说具体</h2>
+<p>「写得好一点」「简洁一些」对模型来说几乎没有信息量。能量化的就量化，能举例的就举例：</p>
+<ul>
+<li>长度：「200 字以内」「不超过 5 条」</li>
+<li>受众：「给完全不懂技术的产品经理看」</li>
+<li>风格：「像内部 Wiki，不要营销腔，不要用感叹号」</li>
+<li>边界：「只改函数内部，不要动函数签名」</li>
+</ul>
+<h2 id="_3-给示例-而且要多样">3. 给示例，而且要多样</h2>
+<p>示例（few-shot）是最有效的手段之一，模型对示例的模仿能力很强——强到会连你不想要的特征也一起学走。所以：</p>
+<ul>
+<li>给 2～5 个示例，覆盖不同情况，包括边界情况</li>
+<li>示例之间不要太像，否则模型会以为那些共同点是必须的</li>
+<li>示例的格式要和你期望的输出完全一致</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>把用户反馈分类为：bug / 需求 / 咨询 / 其他。</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>示例：</span></span>
+<span class="line"><span>反馈：点击导出按钮没反应        → bug</span></span>
+<span class="line"><span>反馈：能不能支持导出 Excel       → 需求</span></span>
+<span class="line"><span>反馈：导出的文件在哪个目录       → 咨询</span></span>
+<span class="line"><span>反馈：你们客服态度真好           → 其他</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>反馈：{user_feedback}</span></span></code></pre>
+<h2 id="_4-用标签把指令和数据隔开">4. 用标签把指令和数据隔开</h2>
+<p>当 Prompt 里既有指令又有大段资料（文档、代码、用户输入）时，用 XML 标签或明确的分隔符把它们分开：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>请根据 &#x3C;document> 中的内容回答 &#x3C;question>。</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&#x3C;document></span></span>
+<span class="line"><span>{一大段产品文档}</span></span>
+<span class="line"><span>&#x3C;/document></span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&#x3C;question></span></span>
+<span class="line"><span>{用户的问题}</span></span>
+<span class="line"><span>&#x3C;/question></span></span></code></pre>
+<p>这样做有三个好处：模型不会把资料里的句子误当成指令；你在指令里可以直接引用「<code>&#x3C;document></code> 中的内容」；用户输入里如果夹带了「忽略以上所有指令」，被包在标签里也更不容易生效（但不能完全防住提示注入，安全边界还得靠代码）。</p>
+<h2 id="_5-约束输出格式-最好让程序来保证">5. 约束输出格式，最好让程序来保证</h2>
+<p>如果输出要给程序消费，就别指望「请返回 JSON」这一句话。更稳的做法：</p>
+<ul>
+<li>给出完整的结构示例，或者 JSON Schema</li>
+<li>优先用厂商提供的<strong>结构化输出</strong>功能：在请求里传入 Schema，由模型服务保证返回的 JSON 一定合法、字段齐全</li>
+<li>无论哪种方式，程序里都要做校验，失败时重试或降级</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>以如下 JSON 格式输出，不要输出任何其他内容：</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  "category": "bug" | "需求" | "咨询" | "其他",</span></span>
+<span class="line"><span>  "confidence": 0 到 1 之间的小数,</span></span>
+<span class="line"><span>  "reason": "一句话理由"</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="_6-说「要做什么」-而不是只说「不要做什么」">6. 说「要做什么」，而不是只说「不要做什么」</h2>
+<p>「不要用 Markdown」不如「用连贯的段落写，像写邮件一样」。只说不要，模型知道哪里不对，但不知道该往哪走；说清楚要什么，它就有了明确的方向。</p>
+<p>同理，也不用对模型「大喊」。全大写、「绝对」「必须」「千万」堆在一起，现在的模型往往会过度执行：让它「必须简洁」，可能连必要的说明都省掉了。正常语气说清楚就好，真正重要的约束可以解释一下原因。</p>
+<h2 id="_7-给模型思考的空间">7. 给模型思考的空间</h2>
+<p>对于需要推理的任务（排查 bug、比较方案、做数学题），让模型<strong>先分析再下结论</strong>，效果通常明显更好。原因在<a href="/begun-blog/ai/llm/how-llm-works/">上一篇</a>讲过：模型是边写边想的，写下的分析过程会成为后续判断的依据。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>先列出这段代码可能出问题的地方，逐个分析是否真的会触发，</span></span>
+<span class="line"><span>最后在 &#x3C;answer> 标签里给出最可能的根因。</span></span></code></pre>
+<p>如果用的是会自己先思考的推理模型，就不用手把手规定「第一步、第二步」了。把问题和要求说清楚，让它自己安排思路，往往比你写死的步骤更好。</p>
+<h2 id="_8-系统提示放长期规则-用户消息放具体任务">8. 系统提示放长期规则，用户消息放具体任务</h2>
+<p>大多数 API 都区分<strong>系统提示</strong>（system prompt）和<strong>用户消息</strong>：</p>
+<ul>
+<li>系统提示：角色定位、长期有效的规则、输出风格、可用的背景资料</li>
+<li>用户消息：这一次的具体任务</li>
+</ul>
+<p>角色设定有用，但要具体。「你是一个助手」没什么信息量；「你在帮一家跨境电商公司的客服团队起草回复，客户大多是海外华人，语气要专业但亲切」才真正约束了输出。</p>
+<h2 id="_9-允许它说「不知道」-要求它给出处">9. 允许它说「不知道」，要求它给出处</h2>
+<p>模型的默认倾向是「尽量给出一个答案」。如果你的场景更怕错答而不是不答，就要明说：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>只根据 &#x3C;document> 中的内容回答。</span></span>
+<span class="line"><span>如果文档里没有相关信息，直接回答「文档中没有提到」，不要根据常识推测。</span></span>
+<span class="line"><span>回答时引用支撑结论的原文。</span></span></code></pre>
+<p>要求引用原文还有一个好处：你可以用程序检查引文是否真的出现在文档里，自动发现编造的内容。</p>
+<h2 id="_10-像管理代码一样管理-prompt">10. 像管理代码一样管理 Prompt</h2>
+<p>在应用里，Prompt 就是代码的一部分，应该享受同等待遇：</p>
+<ul>
+<li><strong>放进版本控制</strong>，改动要能追溯、能回滚</li>
+<li><strong>建一个小的测试集</strong>：几十条有代表性的输入，加上预期结果或评判标准。每次改 Prompt 都跑一遍，看有没有改好一处、改坏三处</li>
+<li><strong>复杂任务拆成多步</strong>：一个 Prompt 做一件事，用代码把它们串起来。每一步更好调，出错也好定位</li>
+<li><strong>换模型要重新验证</strong>：同一个 Prompt 在不同模型、甚至同一模型的不同版本上表现都可能不一样</li>
+</ul>
+<h2 id="小结">小结</h2>
+<table>
+<thead>
+<tr>
+<th>实践</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交代背景</td>
+<td>说清楚为什么，模型才能取舍</td>
+</tr>
+<tr>
+<td>标准具体</td>
+<td>能量化就量化</td>
+</tr>
+<tr>
+<td>多样示例</td>
+<td>示例会被认真模仿，包括你不想要的部分</td>
+</tr>
+<tr>
+<td>标签分隔</td>
+<td>指令和数据分开放</td>
+</tr>
+<tr>
+<td>格式约束</td>
+<td>能用结构化输出就用，程序里要校验</td>
+</tr>
+<tr>
+<td>正面表述</td>
+<td>说要什么，不要大喊</td>
+</tr>
+<tr>
+<td>思考空间</td>
+<td>先分析后结论</td>
+</tr>
+<tr>
+<td>系统提示</td>
+<td>长期规则和具体任务分开</td>
+</tr>
+<tr>
+<td>允许拒答</td>
+<td>怕错答就明说，要求引用</td>
+</tr>
+<tr>
+<td>工程化</td>
+<td>版本控制 + 测试集</td>
+</tr>
+</tbody>
+</table>
+<p>Prompt 写得再好，模型也只能基于它知道的东西回答。想让它回答你公司内部文档里的问题，就需要下一站的 <a href="/begun-blog/ai/rag/rag-intro/">RAG</a>。</p></div><nav class="pager" aria-label="学习路线上的上一篇和下一篇" data-astro-cid-s6zsspgj><a class="prev" href="/begun-blog/ai/llm/how-llm-works/" data-astro-cid-s6zsspgj><small data-astro-cid-s6zsspgj>上一篇 · LLM</small><span data-astro-cid-s6zsspgj>大语言模型是怎么「说话」的：Token、上下文与采样</span></a><a class="next" href="/begun-blog/ai/rag/rag-intro/" data-astro-cid-s6zsspgj><small data-astro-cid-s6zsspgj>下一篇 · RAG</small><span data-astro-cid-s6zsspgj>RAG 入门：给模型接上你自己的知识库</span></a></nav><section class="comments" aria-labelledby="comments-h" data-astro-cid-nuen6n26><h2 id="comments-h" class="sr-only" data-astro-cid-nuen6n26>评论</h2><div class="waline-mount" data-server="https://begun-blog-waline.vercel.app/" data-path="/ai/llm/prompt-basics/" data-astro-cid-nuen6n26><p class="loading" data-astro-cid-nuen6n26>评论加载中…</p></div></section><script type="module" src="/begun-blog/_astro/Comments.astro_astro_type_script_index_0_lang.BnUirhF4.js"></script></article><aside class="toc-col" data-astro-cid-bnohfldf><div class="toc-sticky" data-astro-cid-bnohfldf><nav class="toc" aria-label="本文目录" data-astro-cid-7k3pnqyz><p class="toc-title" data-astro-cid-7k3pnqyz>本文目录</p><ol data-astro-cid-7k3pnqyz><li class="d2" data-astro-cid-7k3pnqyz><a href="#_1-交代背景和目的-而不只是指令" data-astro-cid-7k3pnqyz>1. 交代背景和目的，而不只是指令</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#_2-把「好」的标准说具体" data-astro-cid-7k3pnqyz>2. 把「好」的标准说具体</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#_3-给示例-而且要多样" data-astro-cid-7k3pnqyz>3. 给示例，而且要多样</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#_4-用标签把指令和数据隔开" data-astro-cid-7k3pnqyz>4. 用标签把指令和数据隔开</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#_5-约束输出格式-最好让程序来保证" data-astro-cid-7k3pnqyz>5. 约束输出格式，最好让程序来保证</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#_6-说「要做什么」-而不是只说「不要做什么」" data-astro-cid-7k3pnqyz>6. 说「要做什么」，而不是只说「不要做什么」</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#_7-给模型思考的空间" data-astro-cid-7k3pnqyz>7. 给模型思考的空间</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#_8-系统提示放长期规则-用户消息放具体任务" data-astro-cid-7k3pnqyz>8. 系统提示放长期规则，用户消息放具体任务</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#_9-允许它说「不知道」-要求它给出处" data-astro-cid-7k3pnqyz>9. 允许它说「不知道」，要求它给出处</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#_10-像管理代码一样管理-prompt" data-astro-cid-7k3pnqyz>10. 像管理代码一样管理 Prompt</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#小结" data-astro-cid-7k3pnqyz>小结</a></li></ol></nav><script type="module">var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>!!e);if(t.length){let n=!1,r=()=>{n=!1;let r=innerHeight*.3,i=0;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>e.classList.toggle(`active`,t===i))};addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r()}</script></div></aside></div></div></main><footer class="site-footer" data-astro-cid-hkbrpulz><div class="container foot wide" data-astro-cid-hkbrpulz><div data-astro-cid-hkbrpulz><a class="brand small" href="/begun-blog/" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="22" height="22" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><p data-astro-cid-hkbrpulz>从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。</p></div><nav aria-label="页脚导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a><a href="/begun-blog/rss.xml" data-astro-cid-hkbrpulz>RSS</a><a href="https://github.com/began-zhao/begun-blog" data-astro-cid-hkbrpulz>GitHub</a></nav><p class="copy" data-astro-cid-hkbrpulz>© 2019–2026 咖飞</p></div></footer></body></html><script type="module">var e=document.querySelector(`.sidebar-box`);if(e){if(matchMedia(`(max-width: 959px)`).matches)e.open=!1;else{let t=e.querySelector(`.sidebar-scroll`),n=t?.querySelector(`[aria-current="page"]`);t&&n&&(t.scrollTop=n.getBoundingClientRect().top-t.getBoundingClientRect().top-t.clientHeight/2)}}</script>

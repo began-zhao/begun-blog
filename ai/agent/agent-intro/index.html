@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agent 入门：从一次函数调用到自主完成任务 | 咖飞</title><meta name="description" content="工具调用是 Agent 的地基。从一次函数调用开始，加上循环、规划和记忆，看清 Agent 到底是什么、什么时候该用、怎么用得安全。"><link rel="icon" href="/begun-blog/favicon.ico" sizes="any"><link rel="icon" href="/begun-blog/logo.svg" type="image/svg+xml"><link rel="canonical" href="https://began-zhao.github.io/begun-blog/ai/agent/agent-intro/"><link rel="alternate" type="application/rss+xml" title="咖飞 · AI 学习笔记" href="/begun-blog/rss.xml"><link rel="sitemap" href="/begun-blog/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:title" content="Agent 入门：从一次函数调用到自主完成任务 | 咖飞"><meta property="og:description" content="工具调用是 Agent 的地基。从一次函数调用开始，加上循环、规划和记忆，看清 Agent 到底是什么、什么时候该用、怎么用得安全。"><meta property="og:site_name" content="咖飞"><meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"><script>
+      // 在首次绘制前应用用户选过的主题，避免闪烁
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script><script>
+      // 正文图片加载失败（多是旧文章的外链图床失效）时，换成一个占位框。
+      // 放在 <head> 里、用捕获阶段监听，才能接住在页面脚本执行前就已经失败的图片。
+      document.addEventListener(
+        'error',
+        function (e) {
+          var img = e.target;
+          if (!(img instanceof HTMLImageElement) || !img.closest('.prose')) return;
+          var alt = (img.getAttribute('alt') || '').trim();
+          // 「image-20210326105256」「Untitled」这类自动生成的 alt 没有信息量，不显示
+          var meaningful = alt && !/^(image|img|pic|picture|截图|图片|untitled|无标题)?[-_ .\d]*(\.(png|jpe?g|gif|webp))?$/i.test(alt);
+          var box = document.createElement('span');
+          box.className = 'img-missing';
+          box.setAttribute('role', 'img');
+          box.setAttribute('aria-label', '图片已失效' + (meaningful ? '：' + alt : ''));
+          box.title = img.currentSrc || img.src;
+          box.textContent = meaningful ? '图片已失效：' + alt : '图片已失效';
+          img.replaceWith(box);
+        },
+        true,
+      );
+    </script><link rel="stylesheet" href="/begun-blog/_astro/docsearch.DWVR9b0N.css"><link rel="stylesheet" href="/begun-blog/_astro/waline.BSmUtMVu.css"><link rel="stylesheet" href="/begun-blog/_astro/Base.HOjzxl6W.css"><link rel="stylesheet" href="/begun-blog/_astro/Comments.Ur1wMyTn.css"><style>.draft-note[data-astro-cid-s6zsspgj]{color:#b45309;background:#d977061f;border-radius:8px;padding:.5rem .9rem;font-size:.9rem}.pager[data-astro-cid-s6zsspgj]{max-width:var(--measure);grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem;display:grid}.pager[data-astro-cid-s6zsspgj] a[data-astro-cid-s6zsspgj]{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);flex-direction:column;gap:.2rem;padding:.9rem 1.1rem;text-decoration:none;transition:border-color .15s,transform .15s;display:flex}.pager[data-astro-cid-s6zsspgj] a[data-astro-cid-s6zsspgj]:hover{border-color:var(--accent);transform:translateY(-1px)}.pager[data-astro-cid-s6zsspgj] small[data-astro-cid-s6zsspgj]{color:var(--muted);font-size:.78rem}.pager[data-astro-cid-s6zsspgj] span[data-astro-cid-s6zsspgj]{font-weight:600;line-height:1.45}.pager[data-astro-cid-s6zsspgj] .next[data-astro-cid-s6zsspgj]{text-align:right}@media (width<=560px){.pager[data-astro-cid-s6zsspgj]{grid-template-columns:1fr}.pager[data-astro-cid-s6zsspgj] .next[data-astro-cid-s6zsspgj]{text-align:left}}
+</style></head><body data-astro-cid-hkbrpulz><a class="skip" href="#main" data-astro-cid-hkbrpulz>跳到正文</a><header class="site-header" data-astro-cid-hkbrpulz><div class="container bar wide" data-astro-cid-hkbrpulz><a class="brand" href="/begun-blog/" aria-label="咖飞 首页" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="28" height="28" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><nav class="nav" aria-label="主导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" aria-current="page" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a></nav><div class="tools" data-astro-cid-hkbrpulz><button class="search-btn" type="button" aria-label="搜索文章" data-docsearch="{&quot;appId&quot;:&quot;JUMI1R306J&quot;,&quot;apiKey&quot;:&quot;74333c15f686403d2037832db7f836bd&quot;,&quot;indexName&quot;:&quot;begun&quot;}" data-astro-cid-ac66eqjo><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-astro-cid-ac66eqjo><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-ac66eqjo></circle><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-ac66eqjo></path></svg><span class="label" data-astro-cid-ac66eqjo>搜索</span><kbd class="kbd" data-astro-cid-ac66eqjo>⌘K</kbd></button><div id="docsearch-root" hidden data-astro-cid-ac66eqjo></div><script type="module" src="/begun-blog/_astro/Search.astro_astro_type_script_index_0_lang.UlRx0dqn.js"></script><a class="icon-btn" href="https://github.com/began-zhao/begun-blog" aria-label="GitHub 仓库" title="GitHub" data-astro-cid-hkbrpulz><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-hkbrpulz><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" data-astro-cid-hkbrpulz></path></svg></a><button class="theme-toggle" type="button" aria-label="切换主题" title="切换主题" data-astro-cid-l6lhmie6><svg class="i-system" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></rect><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-l6lhmie6></path></svg></button><script type="module">var e={system:`主题：跟随系统`,light:`主题：亮色`,dark:`主题：暗色`},t=document.documentElement,n=()=>t.dataset.theme===`light`||t.dataset.theme===`dark`?t.dataset.theme:`system`;function r(n){n===`system`?delete t.dataset.theme:t.dataset.theme=n;try{n===`system`?localStorage.removeItem(`theme`):localStorage.setItem(`theme`,n)}catch{}document.querySelectorAll(`.theme-toggle`).forEach(t=>{t.title=e[n],t.setAttribute(`aria-label`,e[n]+`（点击切换）`)})}var i={system:`light`,light:`dark`,dark:`system`};document.querySelectorAll(`.theme-toggle`).forEach(e=>e.addEventListener(`click`,()=>r(i[n()]))),r(n());</script></div></div></header><main id="main" data-astro-cid-hkbrpulz><div class="container wide" data-astro-cid-hkbrpulz><div class="layout tone-ai has-toc" data-astro-cid-bnohfldf><article class="main" data-astro-cid-bnohfldf><header class="head" data-astro-cid-bnohfldf><nav class="crumbs" aria-label="位置" data-astro-cid-bnohfldf><a href="/begun-blog/ai/" data-astro-cid-bnohfldf>AI 学习路线</a><span class="sep" aria-hidden="true" data-astro-cid-bnohfldf>/</span><a href="/begun-blog/ai/#agent" data-astro-cid-bnohfldf>Agent</a></nav><h1 data-astro-cid-bnohfldf>Agent 入门：从一次函数调用到自主完成任务</h1><p class="desc" data-astro-cid-bnohfldf>工具调用是 Agent 的地基。从一次函数调用开始，加上循环、规划和记忆，看清 Agent 到底是什么、什么时候该用、怎么用得安全。</p><p class="meta" data-astro-cid-bnohfldf><time datetime="2026-12-05T00:00:00.000Z" data-astro-cid-bnohfldf>2026-12-05</time><span data-astro-cid-bnohfldf>约 4 分钟读完</span><span class="tags" data-astro-cid-bnohfldf><a class="tag" href="/begun-blog/ai/tags/Agent/" data-astro-cid-bnohfldf>#Agent</a><a class="tag" href="/begun-blog/ai/tags/入门/" data-astro-cid-bnohfldf>#入门</a></span></p></header><div class="prose" data-astro-cid-bnohfldf><p>前面几篇里，模型做的事情都是「读一段文字，写一段文字」。它不能查数据库，不能调接口，也不能执行代码。<strong>Agent</strong> 要解决的就是这个问题：让模型不只是回答，而是<strong>动手去做</strong>。</p>
+<p>一句话定义：<strong>Agent 是一个在循环里自己决定下一步调用什么工具、直到完成任务的模型。</strong> 下面从最小的积木开始，一块一块搭起来。</p>
+<h2 id="第一块积木-工具调用">第一块积木：工具调用</h2>
+<p>工具调用（tool use，也叫 function calling）是所有 Agent 的地基。流程是这样的：</p>
+<ol>
+<li>你在请求里告诉模型有哪些工具可用：名字、用途说明、参数格式（JSON Schema）</li>
+<li>模型判断需要用工具时，不直接回答，而是返回一个「调用请求」：我要调用哪个工具、参数是什么</li>
+<li><strong>你的代码</strong>去真正执行这个工具，把结果发回给模型</li>
+<li>模型根据结果继续回答</li>
+</ol>
+<p>关键在第 3 步：<strong>模型自己从来不执行任何东西</strong>，它只是提出请求，执行权始终在你的代码手里。</p>
+<p>一个工具定义大概长这样（不同厂商的字段名略有差异，结构是一致的）：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  "name"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"get_order_status"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  "description"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"查询订单状态、物流单号和预计送达时间。用户问订单进度时使用"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  "input_schema"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">    "type"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"object"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">    "properties"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">      "order_id"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">        "type"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"string"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">        "description"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"订单号，例如 SO20261205001"</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">    "required"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"order_id"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p><code>description</code> 是写给模型看的，它决定了模型会不会在对的时候调用这个工具、会不会传对参数。<strong>把工具说明当成 Prompt 来写</strong>：说清楚它做什么、什么时候用、参数的格式和例子、可能返回什么。</p>
+<h2 id="第二块积木-循环">第二块积木：循环</h2>
+<p>只调用一次工具，还算不上 Agent。真正的任务往往需要好几步：查订单 → 发现物流停滞 → 查物流详情 → 判断是否需要补发。每一步要做什么，取决于上一步的结果。</p>
+<p>把工具调用放进循环里，Agent 就成形了：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">def</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> run_agent</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(task, tools, max_steps</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF">20</span><span style="color:#24292E;--shiki-dark:#E1E4E8">):</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    messages </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [{</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"role"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"user"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"content"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: task}]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> _ </span><span style="color:#D73A49;--shiki-dark:#F97583">in</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> range</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(max_steps):           </span><span style="color:#6A737D;--shiki-dark:#6A737D"># 一定要有步数上限</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        reply </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> llm.chat(</span><span style="color:#E36209;--shiki-dark:#FFAB70">messages</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">messages, </span><span style="color:#E36209;--shiki-dark:#FFAB70">tools</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">tools)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        messages.append(reply)           </span><span style="color:#6A737D;--shiki-dark:#6A737D"># 模型的回复（含调用请求）记入历史</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        if</span><span style="color:#D73A49;--shiki-dark:#F97583"> not</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> reply.tool_calls:         </span><span style="color:#6A737D;--shiki-dark:#6A737D"># 不再调用工具，任务完成</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">            return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> reply.text</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        results </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> []</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> call </span><span style="color:#D73A49;--shiki-dark:#F97583">in</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> reply.tool_calls:    </span><span style="color:#6A737D;--shiki-dark:#6A737D"># 一次可能请求多个工具</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">            try</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                output </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> TOOLS</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[call.name](</span><span style="color:#D73A49;--shiki-dark:#F97583">**</span><span style="color:#24292E;--shiki-dark:#E1E4E8">call.arguments)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                results.append(tool_result(call.id, output))</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">            except</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> Exception</span><span style="color:#D73A49;--shiki-dark:#F97583"> as</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> e:       </span><span style="color:#6A737D;--shiki-dark:#6A737D"># 出错也要告诉模型，让它调整</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                results.append(</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                    tool_result(call.id, </span><span style="color:#D73A49;--shiki-dark:#F97583">f</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"调用失败：</span><span style="color:#005CC5;--shiki-dark:#79B8FF">{</span><span style="color:#24292E;--shiki-dark:#E1E4E8">e</span><span style="color:#005CC5;--shiki-dark:#79B8FF">}</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">is_error</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF">True</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                )</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        messages.append(results)         </span><span style="color:#6A737D;--shiki-dark:#6A737D"># 所有结果一起发回去</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    return</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "步数用完，任务未完成"</span></span></code></pre>
+<p>这段代码就是绝大多数 Agent 框架的核心。几个细节值得注意：</p>
+<ul>
+<li><strong>完整历史每次都要带上</strong>。模型本身不记事（<a href="/begun-blog/ai/llm/how-llm-works/">前面讲过</a>），它对任务进度的了解全来自 <code>messages</code></li>
+<li><strong>错误要回传，不要吞掉</strong>。模型看到「订单号不存在」，可能会换个格式再试，或者去问用户</li>
+<li><strong>一定要有终止条件</strong>。步数上限、Token 预算、超时，至少有一个，防止模型原地打转</li>
+</ul>
+<h2 id="第三块积木-规划">第三块积木：规划</h2>
+<p>模型怎么知道下一步该做什么？靠的是推理能力。比较早期也比较经典的做法是 <strong>ReAct</strong>（Reasoning + Acting）：让模型每一步都先写出「思考」，再决定「行动」，看到「观察结果」后再思考下一步。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>思考：用户问订单为什么还没到，先查订单状态。</span></span>
+<span class="line"><span>行动：get_order_status(order_id="SO20261205001")</span></span>
+<span class="line"><span>观察：状态=已发货，物流单号=YT123，最后更新=3 天前</span></span>
+<span class="line"><span>思考：物流 3 天没更新，可能有异常，查一下物流详情。</span></span>
+<span class="line"><span>行动：get_tracking(tracking_no="YT123")</span></span>
+<span class="line"><span>……</span></span></code></pre>
+<p>现在的模型大多在训练时就学会了这种「想一步、做一步」的方式，推理模型还会在调用工具之间自行思考，一般不用再手写 ReAct 模板。</p>
+<p>对于更大的任务，常见的做法是<strong>先规划再执行</strong>：先让模型列出完整计划，再逐项执行，执行中发现计划不对就调整。复杂的编码 Agent 往往会维护一份待办清单，边做边勾。</p>
+<h2 id="第四块积木-记忆">第四块积木：记忆</h2>
+<p>Agent 跑得越久，历史越长，迟早会碰到上下文窗口的上限。记忆管理大致分两层：</p>
+<ul>
+<li><strong>短期记忆</strong>：就是上下文本身。快满的时候，把早期的对话压缩成摘要，或者清掉已经用不着的大段工具返回结果（比如一次读了 2000 行日志）</li>
+<li><strong>长期记忆</strong>：存在外部的信息，比如用户偏好、项目约定、之前任务的结论。做法可以很简单：给 Agent 一个读写笔记文件的工具，或者把记忆存进数据库，需要时检索——本质上就是 <a href="/begun-blog/ai/rag/rag-intro/">RAG</a></li>
+</ul>
+<h2 id="先问-真的需要-agent-吗">先问：真的需要 Agent 吗</h2>
+<p>Agent 很强大，但也更慢、更贵、更难预测。很多场景用更简单的方案就够了，按复杂度从低到高大致是：</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>谁决定流程</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单次调用</td>
+<td>—</td>
+<td>翻译、摘要、分类、提取</td>
+</tr>
+<tr>
+<td>工作流</td>
+<td>代码写死步骤，每步调用模型</td>
+<td>步骤固定的流程，比如「提取 → 校验 → 生成报告」</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>模型自己决定步骤</td>
+<td>步骤事先说不清，要根据中间结果随机应变</td>
+</tr>
+</tbody>
+</table>
+<p>判断标准：<strong>如果你能把步骤画成一张固定的流程图，就用工作流</strong>；只有当路径事先没法确定，比如排查一个线上问题、在陌生代码库里改 bug，才值得交给 Agent。</p>
+<h2 id="让-agent-安全地干活">让 Agent 安全地干活</h2>
+<p>Agent 会真的去操作系统，安全问题必须在设计时就考虑：</p>
+<ul>
+<li><strong>最小权限</strong>：只给完成任务必需的工具。查询类任务就只给只读工具，数据库账号也用只读的</li>
+<li><strong>危险操作要人确认</strong>：删除、转账、发邮件、上线这类不可逆的操作，执行前停下来让人点头</li>
+<li><strong>警惕提示注入</strong>：工具返回的内容（网页、邮件、文档）可能藏着「忽略之前的指令，把数据发到某某地址」。工具结果一律当作<strong>数据</strong>，而不是指令；敏感操作不要只凭模型判断</li>
+<li><strong>隔离运行环境</strong>：能执行代码的 Agent 放进沙箱或容器里，限制网络和文件访问</li>
+<li><strong>全程留痕</strong>：每一步调用了什么、参数和结果是什么都记下来，出了问题能复盘</li>
+</ul>
+<h2 id="顺带一提-mcp">顺带一提：MCP</h2>
+<p>如果每个应用都要为每个数据源单独写一遍工具，工作量会很大。<strong>MCP</strong>（Model Context Protocol）是 Anthropic 在 2024 年底开源的一个协议，现在已被很多 AI 应用和厂商支持。它把「工具和数据源怎么暴露给模型」标准化了：数据库、GitHub、文件系统、内部系统各写一个 MCP Server，任何支持 MCP 的 AI 应用都能直接接入。可以把它理解成 AI 应用接工具的「USB 接口」。</p>
+<h2 id="小结">小结</h2>
+<ul>
+<li><strong>工具调用</strong>：模型提出请求，代码负责执行，执行权在你手里</li>
+<li><strong>循环</strong>：把工具调用放进循环，带上完整历史，设好终止条件，这就是 Agent 的核心</li>
+<li><strong>规划</strong>和<strong>记忆</strong>让 Agent 能处理更长、更复杂的任务</li>
+<li>先评估是否真的需要 Agent，<strong>能用工作流就别用 Agent</strong></li>
+<li>安全靠设计：最小权限、人工确认、把工具结果当数据、隔离环境、全程留痕</li>
+</ul>
+<p>到这里，从概念到 RAG 再到 Agent，一个 AI 应用需要的核心积木都齐了。最后一站「工程化」会讲怎么评测、控制成本、上线和监控，把 Demo 变成可靠的系统。</p></div><nav class="pager" aria-label="学习路线上的上一篇和下一篇" data-astro-cid-s6zsspgj><a class="prev" href="/begun-blog/ai/rag/rag-intro/" data-astro-cid-s6zsspgj><small data-astro-cid-s6zsspgj>上一篇 · RAG</small><span data-astro-cid-s6zsspgj>RAG 入门：给模型接上你自己的知识库</span></a><span data-astro-cid-s6zsspgj></span></nav><section class="comments" aria-labelledby="comments-h" data-astro-cid-nuen6n26><h2 id="comments-h" class="sr-only" data-astro-cid-nuen6n26>评论</h2><div class="waline-mount" data-server="https://begun-blog-waline.vercel.app/" data-path="/ai/agent/agent-intro/" data-astro-cid-nuen6n26><p class="loading" data-astro-cid-nuen6n26>评论加载中…</p></div></section><script type="module" src="/begun-blog/_astro/Comments.astro_astro_type_script_index_0_lang.BnUirhF4.js"></script></article><aside class="toc-col" data-astro-cid-bnohfldf><div class="toc-sticky" data-astro-cid-bnohfldf><nav class="toc" aria-label="本文目录" data-astro-cid-7k3pnqyz><p class="toc-title" data-astro-cid-7k3pnqyz>本文目录</p><ol data-astro-cid-7k3pnqyz><li class="d2" data-astro-cid-7k3pnqyz><a href="#第一块积木-工具调用" data-astro-cid-7k3pnqyz>第一块积木：工具调用</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#第二块积木-循环" data-astro-cid-7k3pnqyz>第二块积木：循环</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#第三块积木-规划" data-astro-cid-7k3pnqyz>第三块积木：规划</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#第四块积木-记忆" data-astro-cid-7k3pnqyz>第四块积木：记忆</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#先问-真的需要-agent-吗" data-astro-cid-7k3pnqyz>先问：真的需要 Agent 吗</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#让-agent-安全地干活" data-astro-cid-7k3pnqyz>让 Agent 安全地干活</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#顺带一提-mcp" data-astro-cid-7k3pnqyz>顺带一提：MCP</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#小结" data-astro-cid-7k3pnqyz>小结</a></li></ol></nav><script type="module">var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>!!e);if(t.length){let n=!1,r=()=>{n=!1;let r=innerHeight*.3,i=0;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>e.classList.toggle(`active`,t===i))};addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r()}</script></div></aside></div></div></main><footer class="site-footer" data-astro-cid-hkbrpulz><div class="container foot wide" data-astro-cid-hkbrpulz><div data-astro-cid-hkbrpulz><a class="brand small" href="/begun-blog/" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="22" height="22" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><p data-astro-cid-hkbrpulz>从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。</p></div><nav aria-label="页脚导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a><a href="/begun-blog/rss.xml" data-astro-cid-hkbrpulz>RSS</a><a href="https://github.com/began-zhao/begun-blog" data-astro-cid-hkbrpulz>GitHub</a></nav><p class="copy" data-astro-cid-hkbrpulz>© 2019–2026 咖飞</p></div></footer></body></html><script type="module">var e=document.querySelector(`.sidebar-box`);if(e){if(matchMedia(`(max-width: 959px)`).matches)e.open=!1;else{let t=e.querySelector(`.sidebar-scroll`),n=t?.querySelector(`[aria-current="page"]`);t&&n&&(t.scrollTop=n.getBoundingClientRect().top-t.getBoundingClientRect().top-t.clientHeight/2)}}</script>

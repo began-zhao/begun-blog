@@ -1,5 +1,0 @@
-
-User-agent:*
-Disallow:
-
-Sitemap: https://began-zhao.github.io/begun-blog/sitemap.xml

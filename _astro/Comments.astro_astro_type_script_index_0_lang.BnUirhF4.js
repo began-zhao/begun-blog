@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/waline.DMKbm6su.js","_astro/waline.BSmUtMVu.css"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.CEDVXEaU.js";var t=document.querySelector(`.waline-mount`);if(t){let n=()=>e(async()=>{let{mountWaline:e}=await import(`./waline.DMKbm6su.js`);return{mountWaline:e}},__vite__mapDeps([0,1])).then(({mountWaline:e})=>e(t,t.dataset.server,t.dataset.path)),r=new IntersectionObserver(e=>{e.some(e=>e.isIntersecting)&&(r.disconnect(),n())},{rootMargin:`600px 0px`});r.observe(t)}

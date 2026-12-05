@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-hkbrpulz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>线性图标设计 | 咖飞</title><meta name="description" content="从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。"><link rel="icon" href="/begun-blog/favicon.ico" sizes="any"><link rel="icon" href="/begun-blog/logo.svg" type="image/svg+xml"><link rel="canonical" href="https://began-zhao.github.io/begun-blog/design/icon/line/"><link rel="alternate" type="application/rss+xml" title="咖飞 · AI 学习笔记" href="/begun-blog/rss.xml"><link rel="sitemap" href="/begun-blog/sitemap-index.xml"><meta property="og:type" content="website"><meta property="og:title" content="线性图标设计 | 咖飞"><meta property="og:description" content="从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。"><meta property="og:site_name" content="咖飞"><meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)"><script>
+      // 在首次绘制前应用用户选过的主题，避免闪烁
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script><script>
+      // 正文图片加载失败（多是旧文章的外链图床失效）时，换成一个占位框。
+      // 放在 <head> 里、用捕获阶段监听，才能接住在页面脚本执行前就已经失败的图片。
+      document.addEventListener(
+        'error',
+        function (e) {
+          var img = e.target;
+          if (!(img instanceof HTMLImageElement) || !img.closest('.prose')) return;
+          var alt = (img.getAttribute('alt') || '').trim();
+          // 「image-20210326105256」「Untitled」这类自动生成的 alt 没有信息量，不显示
+          var meaningful = alt && !/^(image|img|pic|picture|截图|图片|untitled|无标题)?[-_ .\d]*(\.(png|jpe?g|gif|webp))?$/i.test(alt);
+          var box = document.createElement('span');
+          box.className = 'img-missing';
+          box.setAttribute('role', 'img');
+          box.setAttribute('aria-label', '图片已失效' + (meaningful ? '：' + alt : ''));
+          box.title = img.currentSrc || img.src;
+          box.textContent = meaningful ? '图片已失效：' + alt : '图片已失效';
+          img.replaceWith(box);
+        },
+        true,
+      );
+    </script><link rel="stylesheet" href="/begun-blog/_astro/docsearch.DWVR9b0N.css"><link rel="stylesheet" href="/begun-blog/_astro/waline.BSmUtMVu.css"><link rel="stylesheet" href="/begun-blog/_astro/Base.HOjzxl6W.css"><link rel="stylesheet" href="/begun-blog/_astro/Comments.Ur1wMyTn.css"><style>.nav[data-astro-cid-73gpui7u]{margin:0;padding:0;list-style:none}.nav[data-astro-cid-73gpui7u] .nav[data-astro-cid-73gpui7u]{border-left:1px solid var(--border);margin-left:.25rem;padding-left:.75rem}li[data-astro-cid-73gpui7u]{margin:0}a[data-astro-cid-73gpui7u],summary[data-astro-cid-73gpui7u] span[data-astro-cid-73gpui7u]{color:var(--muted);border-radius:6px;padding:.2rem .5rem;font-size:.875rem;line-height:1.5;text-decoration:none;display:block}a[data-astro-cid-73gpui7u]:hover{color:var(--text)}a[data-astro-cid-73gpui7u][aria-current=page]{color:var(--tone,var(--accent-text));background:var(--tone-soft,var(--accent-soft));font-weight:600}summary[data-astro-cid-73gpui7u]{cursor:pointer;align-items:center;list-style:none;display:flex}summary[data-astro-cid-73gpui7u]::-webkit-details-marker{display:none}summary[data-astro-cid-73gpui7u]:before{content:"▸";color:var(--muted);width:.75rem;font-size:.7rem;transition:transform .15s}details[data-astro-cid-73gpui7u][open]>summary[data-astro-cid-73gpui7u]:before{transform:rotate(90deg)}summary[data-astro-cid-73gpui7u] span[data-astro-cid-73gpui7u],summary[data-astro-cid-73gpui7u] a[data-astro-cid-73gpui7u]{color:var(--text);flex:1;font-weight:600}.dir[data-astro-cid-n67f4zmd]{max-width:var(--measure);margin-top:2.5rem}.dir[data-astro-cid-n67f4zmd] h2[data-astro-cid-n67f4zmd]{margin:1.5rem 0 .75rem;font-size:1.1rem}.subdirs[data-astro-cid-n67f4zmd]{grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.75rem;padding:0;list-style:none;display:grid}.subdirs[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;justify-content:space-between;gap:.5rem;padding:.75rem 1rem;text-decoration:none;display:flex}.subdirs[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]:hover{border-color:var(--accent)}.subdirs[data-astro-cid-n67f4zmd] span[data-astro-cid-n67f4zmd],.articles[data-astro-cid-n67f4zmd] time[data-astro-cid-n67f4zmd]{color:var(--muted);white-space:nowrap;font-size:.8rem}.articles[data-astro-cid-n67f4zmd]{padding-left:1.25rem}.articles[data-astro-cid-n67f4zmd] time[data-astro-cid-n67f4zmd]{margin-left:.5rem}.pager[data-astro-cid-n67f4zmd]{max-width:var(--measure);grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem;display:grid}.pager[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);flex-direction:column;gap:.2rem;padding:.9rem 1.1rem;font-weight:600;line-height:1.45;text-decoration:none;transition:border-color .15s,transform .15s;display:flex}.pager[data-astro-cid-n67f4zmd] a[data-astro-cid-n67f4zmd]:hover{border-color:var(--legacy);transform:translateY(-1px)}.pager[data-astro-cid-n67f4zmd] small[data-astro-cid-n67f4zmd]{color:var(--muted);font-size:.78rem;font-weight:400}.pager[data-astro-cid-n67f4zmd] .next[data-astro-cid-n67f4zmd]{text-align:right}@media (width<=560px){.pager[data-astro-cid-n67f4zmd]{grid-template-columns:1fr}.pager[data-astro-cid-n67f4zmd] .next[data-astro-cid-n67f4zmd]{text-align:left}}
+</style></head><body data-astro-cid-hkbrpulz><a class="skip" href="#main" data-astro-cid-hkbrpulz>跳到正文</a><header class="site-header" data-astro-cid-hkbrpulz><div class="container bar wide" data-astro-cid-hkbrpulz><a class="brand" href="/begun-blog/" aria-label="咖飞 首页" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="28" height="28" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><nav class="nav" aria-label="主导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" aria-current="page" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a></nav><div class="tools" data-astro-cid-hkbrpulz><button class="search-btn" type="button" aria-label="搜索文章" data-docsearch="{&quot;appId&quot;:&quot;JUMI1R306J&quot;,&quot;apiKey&quot;:&quot;74333c15f686403d2037832db7f836bd&quot;,&quot;indexName&quot;:&quot;begun&quot;}" data-astro-cid-ac66eqjo><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-astro-cid-ac66eqjo><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-ac66eqjo></circle><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-ac66eqjo></path></svg><span class="label" data-astro-cid-ac66eqjo>搜索</span><kbd class="kbd" data-astro-cid-ac66eqjo>⌘K</kbd></button><div id="docsearch-root" hidden data-astro-cid-ac66eqjo></div><script type="module" src="/begun-blog/_astro/Search.astro_astro_type_script_index_0_lang.UlRx0dqn.js"></script><a class="icon-btn" href="https://github.com/began-zhao/begun-blog" aria-label="GitHub 仓库" title="GitHub" data-astro-cid-hkbrpulz><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-hkbrpulz><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" data-astro-cid-hkbrpulz></path></svg></a><button class="theme-toggle" type="button" aria-label="切换主题" title="切换主题" data-astro-cid-l6lhmie6><svg class="i-system" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></rect><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-l6lhmie6></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6></path></svg><svg class="i-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" data-astro-cid-l6lhmie6></path></svg></button><script type="module">var e={system:`主题：跟随系统`,light:`主题：亮色`,dark:`主题：暗色`},t=document.documentElement,n=()=>t.dataset.theme===`light`||t.dataset.theme===`dark`?t.dataset.theme:`system`;function r(n){n===`system`?delete t.dataset.theme:t.dataset.theme=n;try{n===`system`?localStorage.removeItem(`theme`):localStorage.setItem(`theme`,n)}catch{}document.querySelectorAll(`.theme-toggle`).forEach(t=>{t.title=e[n],t.setAttribute(`aria-label`,e[n]+`（点击切换）`)})}var i={system:`light`,light:`dark`,dark:`system`};document.querySelectorAll(`.theme-toggle`).forEach(e=>e.addEventListener(`click`,()=>r(i[n()]))),r(n());</script></div></div></header><main id="main" data-astro-cid-hkbrpulz><div class="container wide" data-astro-cid-hkbrpulz><div class="layout tone-legacy has-sidebar has-toc" data-astro-cid-bnohfldf><aside class="sidebar" data-astro-cid-bnohfldf><details class="sidebar-box" open data-astro-cid-bnohfldf><summary data-astro-cid-bnohfldf>产品设计 · 目录</summary><div class="sidebar-scroll" data-astro-cid-bnohfldf><ul class="nav depth-0" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/design/" data-astro-cid-73gpui7u>UI 设计</a></li><li class="group" data-astro-cid-73gpui7u><details open data-astro-cid-73gpui7u><summary data-astro-cid-73gpui7u><span data-astro-cid-73gpui7u>图标</span></summary><ul class="nav depth-1" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/" data-astro-cid-73gpui7u>图标</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/intro/" data-astro-cid-73gpui7u>图标介绍</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/type/" data-astro-cid-73gpui7u>图标种类</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/guide/" data-astro-cid-73gpui7u>图标设计指南</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/software/" data-astro-cid-73gpui7u>学习图标所需的软件</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/draw/" data-astro-cid-73gpui7u>图标绘制流程</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/line/" aria-current="page" data-astro-cid-73gpui7u>线性图标设计</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/flour/" data-astro-cid-73gpui7u>面性图标设计</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/decorative/" data-astro-cid-73gpui7u>装饰性图标设计</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/start/" data-astro-cid-73gpui7u>启动图标设计指南</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/skill/" data-astro-cid-73gpui7u>图标设计技巧</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/apply/" data-astro-cid-73gpui7u>图标应用</a></li></ul></details></li><li class="group" data-astro-cid-73gpui7u><details open data-astro-cid-73gpui7u><summary data-astro-cid-73gpui7u><span data-astro-cid-73gpui7u>导航</span></summary><ul class="nav depth-1" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/design/navigation/intro/" data-astro-cid-73gpui7u>导航设计介绍</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/navigation/navbar/" data-astro-cid-73gpui7u>导航栏设计</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/navigation/navbar-design/" data-astro-cid-73gpui7u>导航栏设计技巧</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/navigation/sidebar-navigate/" data-astro-cid-73gpui7u>侧边栏导航</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/navigation/tabbar/" data-astro-cid-73gpui7u>标签导航设计</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/navigation/tabbar-design/" data-astro-cid-73gpui7u>标签导航设计技巧</a></li></ul></details></li><li class="group" data-astro-cid-73gpui7u><details open data-astro-cid-73gpui7u><summary data-astro-cid-73gpui7u><span data-astro-cid-73gpui7u>交互</span></summary><ul class="nav depth-1" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/design/interact/" data-astro-cid-73gpui7u>交互设计</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/interact/search/" data-astro-cid-73gpui7u>搜索框设计</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/interact/text-field/" data-astro-cid-73gpui7u>文本框设计</a></li></ul></details></li><li class="group" data-astro-cid-73gpui7u><details open data-astro-cid-73gpui7u><summary data-astro-cid-73gpui7u><span data-astro-cid-73gpui7u>文章</span></summary><ul class="nav depth-1" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/design/articles/" data-astro-cid-73gpui7u>设计文章</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/articles/gestalt-principle/" data-astro-cid-73gpui7u>格式塔原则</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/articles/left-or-right/" data-astro-cid-73gpui7u>布局中的左和右</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/articles/infomation-flow/" data-astro-cid-73gpui7u>信息流介绍</a></li></ul></details></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/APP/" data-astro-cid-73gpui7u>APP 组件设计规范</a></li><li class="group" data-astro-cid-73gpui7u><details data-astro-cid-73gpui7u><summary data-astro-cid-73gpui7u><span data-astro-cid-73gpui7u>更多文章</span></summary><ul class="nav depth-1" data-astro-cid-73gpui7u><li data-astro-cid-73gpui7u><a href="/begun-blog/design/icon/rule/" data-astro-cid-73gpui7u>图标设计准则</a></li><li data-astro-cid-73gpui7u><a href="/begun-blog/design/navigation/" data-astro-cid-73gpui7u>导航设计教程</a></li></ul></details></li></ul></div></details></aside><article class="main" data-astro-cid-bnohfldf><header class="head" data-astro-cid-bnohfldf><nav class="crumbs" aria-label="位置" data-astro-cid-bnohfldf><a href="/begun-blog/gufa/" data-astro-cid-bnohfldf>古法编程</a><span class="sep" aria-hidden="true" data-astro-cid-bnohfldf>/</span><a href="/begun-blog/design/" data-astro-cid-bnohfldf>产品设计</a><span class="sep" aria-hidden="true" data-astro-cid-bnohfldf>/</span><a href="/begun-blog/design/icon/" data-astro-cid-bnohfldf>图标</a></nav><h1 data-astro-cid-bnohfldf>线性图标设计</h1><p class="meta" data-astro-cid-bnohfldf><time datetime="2020-09-13T00:00:00.000Z" data-astro-cid-bnohfldf>2020-09-13</time><span data-astro-cid-bnohfldf>约 8 分钟读完</span><span class="tags" data-astro-cid-bnohfldf><span class="tag" data-astro-cid-bnohfldf>#Icon</span></span></p></header><div class="prose" data-astro-cid-bnohfldf><p>线性图标是所有图标中最基础的设计形式，也是最简单的入门。在我们后续设计其它的风格图标前，首先要通过练习线性图标来打下坚实的基础。</p>
+<!-- more -->
+<p><img alt="线性图标" loading="lazy" decoding="async" width="1209" height="361" src="/begun-blog/_astro/line-icon.CJ38sM_F_ZbAUke.webp"></p>
+<h2 id="设计注意事项">设计注意事项</h2>
+<p>设计线性图标需要注意:</p>
+<ul>
+<li>制图的规范性</li>
+<li>图形的合理应用</li>
+</ul>
+<p>只要图形的设计能达到这两个要求，才能在进一步的创作中施展拳脚。</p>
+<p>线性图标的设计首先要确定图标的尺寸、描边的粗细和绘制图标的栅格系统，所以先确定图标的规格为 28pt * 28pt，使用 2pt 的内描边(设计中 PT 可以等同 PX )，然后再画出栅格，并进行编组。</p>
+<p><img alt="栅格示例" loading="lazy" decoding="async" width="1000" height="441" src="/begun-blog/_astro/grid-example.DoIomTkE_Z20h2jJ.webp"></p>
+<h2 id="设计演示">设计演示</h2>
+<h3 id="搜索图标">搜索图标</h3>
+<p>搜索图标是 APP 中最常见的图标，绘制原理也很简单，就是一个圆和圆角矩形的结合。</p>
+<ol>
+<li>
+<p>在案例中，设计的风格主要是偏圆润一点的，那么镜片的比例就要偏大。在这里使用了尺寸为 20pt 的圆，和一个宽 2pt 高 9pt 的圆角矩形。</p>
+<p><img alt="搜索图标绘制步骤 1" loading="lazy" decoding="async" width="1017" height="536" src="/begun-blog/_astro/search-step1.B03gAbD1_1EDE7h.webp"></p>
+</li>
+<li>
+<p>将矩形和圆形进行连接并且垂直方向居中、编组，然后旋转 45 度。之所以要先垂直再旋转，是因为如果直接画出一条倾斜的矩形再去连接镜片，那么矩形的中轴将很难移动到和圆心相交的位置。</p>
+<p><img alt="搜索图标绘制步骤 2" loading="lazy" decoding="async" width="1000" height="308" src="/begun-blog/_astro/search-step2.CKm1fUIg_Zu47jq.webp"></p>
+</li>
+<li>
+<p>调整搜索图标在模版中的位置，因为几何视觉差的关系，要让图标重心平稳，那么就要向右下角偏移，最终效果见下图。</p>
+<p><img alt="搜索图标绘制步骤 3" loading="lazy" decoding="async" width="1000" height="313" src="/begun-blog/_astro/search-step3.DpuTggx4_2hMXFa.webp"></p>
+</li>
+</ol>
+<h3 id="聊天图标">聊天图标</h3>
+<p>聊天图标的设计和搜索图标一样，需要通过几何图形的组合完成，但不同于搜索图标的是，该图标需要应用到路径查找器面板的相关功能。</p>
+<ol>
+<li>
+<p>首先要画出聊天气泡的外轮廓，可以看出它是由一个圆角矩形和三角形组成，所以第一步要做的就是画出这两个元素。</p>
+<p><img alt="聊天图标绘制步骤 1" loading="lazy" decoding="async" width="1206" height="545" src="/begun-blog/_astro/talk-step1.DARNpRK6_Z1gxzLy.webp"></p>
+</li>
+<li>
+<p>将它们连接并垂直方向居中，然后使用路径查找器面板的「联集」选项，将它们合并成一个图形。</p>
+<p><img alt="聊天图标绘制步骤 2" loading="lazy" decoding="async" width="1000" height="251" src="/begun-blog/_astro/talk-step2.Bm05safG_1qxqLt.webp"></p>
+</li>
+<li>
+<p>在轮廓内部画一长一短两条 2pt 宽的矩形。</p>
+<p><img alt="聊天图标绘制步骤 3" loading="lazy" decoding="async" width="1000" height="243" src="/begun-blog/_astro/talk-step3.DQPvkwsE_2aAWJk.webp"></p>
+</li>
+<li>
+<p>调整图标在模版中的位置，根据视觉差要将图标向下偏移，最终效果见下图。</p>
+<p><img alt="聊天图标绘制步骤 4" loading="lazy" decoding="async" width="1000" height="302" src="/begun-blog/_astro/talk-step4.Dd0nGG0Y_1yeNHB.webp"></p>
+</li>
+</ol>
+<h3 id="查看图标">查看图标</h3>
+<p>查看图标的设计也需要应用路径查找器的功能，实现过程也非常简单。</p>
+<ol>
+<li>
+<p>画两个 2pt 描边，垂直方向对齐且相交的圆，并使用路径查找器中的「交集」功能获取它们相交的部分。</p>
+<p><img alt="查看图标绘制步骤 1" loading="lazy" decoding="async" width="1000" height="312" src="/begun-blog/_astro/view-step1.AofzGF8i_Z1Adggf.webp"></p>
+</li>
+<li>
+<p>将这个图形置入到模版中，然后可以通过拖动图形大小的方式，更改它的左右两边到像素对齐的位置(这个形状的比例发生变化是没问题的)。</p>
+<p><img alt="查看图标绘制步骤 2" loading="lazy" decoding="async" width="1000" height="305" src="/begun-blog/_astro/view-step2.Di-eiD1Q_1oq7wI.webp"></p>
+</li>
+<li>
+<p>在中央位置添加一个 8pt 大小的圆，就完成了最终的效果。</p>
+<p><img alt="查看图标绘制步骤 3" loading="lazy" decoding="async" width="1000" height="306" src="/begun-blog/_astro/view-step3.rF9XddhF_1zW4vf.webp"></p>
+</li>
+</ol>
+<h3 id="心形图标">心形图标</h3>
+<p>心形图标如何绘制，对于新人来说是一个非常常见的问题。很多人都不知道具体该怎么画出这个图形，而心形图标又几乎被运用在所有应用中，所以就要巧妙运用几何图形的组合。</p>
+<ol>
+<li>
+<p>画两个矩形，一个竖直一个水平放置，并将上方和右侧的两个边缘进行圆角处理。</p>
+<p><img alt="心性图标绘制步骤 1" loading="lazy" decoding="async" width="1000" height="260" src="/begun-blog/_astro/heart-step1.CDOZi_sh_Z1oTYfk.webp"></p>
+</li>
+<li>
+<p>将两个图形进行移动相交，并保证上方和右侧的两个半圆正好紧贴在另一个矩形的边缘，然后使用路径查找器中的 「联集」功能，就可以得到一个躺着的心形。</p>
+<p><img alt="心性图标绘制步骤 2" loading="lazy" decoding="async" width="1000" height="250" src="/begun-blog/_astro/heart-step2.Om6ItIPH_Zo8jwk.webp"></p>
+</li>
+<li>
+<p>将心形进行旋转，并置入到模版中，添加圆角细节，略微向下偏移，就可以得到下图的最终效果。</p>
+<p><img alt="心性图标绘制步骤 3" loading="lazy" decoding="async" width="1000" height="350" src="/begun-blog/_astro/heart-step3.yGEtJaAy_Z1ffNbr.webp"></p>
+</li>
+</ol>
+<h3 id="卡券图标">卡券图标</h3>
+<p>卡券图标有一个外轮廓和内部的虚线部分，外轮廓在上下有两个半圆的凹槽，要通过两个圆进行裁切。</p>
+<ol>
+<li>
+<p>画一个 28pt * 24pt 的圆角矩形，并在上下方各画一个 4pt 大小的圆，与矩形的边缘相交。</p>
+<p><img alt="卡券图标绘制步骤 1" loading="lazy" decoding="async" width="376" height="263" src="/begun-blog/_astro/ticket-step1.CA_qHkcJ_Z1VgeHl.webp"></p>
+</li>
+<li>
+<p>确认两个小圆图层顺序在矩形的上方，然后选中三个图层，使用路径查找器中的「减去顶层」即可得到外轮廓。</p>
+<p><img alt="卡券图标绘制步骤 2" loading="lazy" decoding="async" width="1000" height="270" src="/begun-blog/_astro/ticket-step2.Cmz2wvfc_Z1MnPV3.webp"></p>
+</li>
+<li>
+<p>最后，就是画出卡片中的两条「虚线」，再置入到模版中，就可以得到下图的最终效果。</p>
+<p><img alt="卡券图标绘制步骤 3" loading="lazy" decoding="async" width="1000" height="315" src="/begun-blog/_astro/ticket-step3.DAtXpApR_ZJqLOM.webp"></p>
+</li>
+</ol>
+<h3 id="房屋图标">房屋图标</h3>
+<p>从房屋图标的形状中，我们可以看出它包含了三角、圆和矩形这三个形状，主要的难点是如何通过三角形和矩形画出外部的轮廓。</p>
+<ol>
+<li>
+<p>首先画出一个 28pt × 10pt 的等腰三角形，再画一个 22pt × 16pt 的矩形，将它们边缘进行重叠。</p>
+<p><img alt="房屋图标绘制步骤 1" loading="lazy" decoding="async" width="1138" height="737" src="/begun-blog/_astro/home-step1.CHeUXFh0_2dp58F.webp"></p>
+</li>
+<li>
+<p>三角形三个尖角的圆角依次设置为 3pt、1pt、1pt(上、左、右)，再将矩形下半部分的两个直角添加 4pt 圆角。</p>
+<p><img alt="房屋图标绘制步骤 2" loading="lazy" decoding="async" width="1000" height="316" src="/begun-blog/_astro/home-step2.RPXVobr0_1LOvOg.webp"></p>
+</li>
+<li>
+<p>执行「联集」操作，生成完整的外轮廓。之所以先做圆角再执行联集，是因为提前合并两个形状，会导致一些尖角无法使用圆角工具。</p>
+<p><img alt="房屋图标绘制步骤 3" loading="lazy" decoding="async" width="1000" height="264" src="/begun-blog/_astro/home-step3.drXsmkEy_Z1nuPry.webp"></p>
+</li>
+<li>
+<p>画出房屋中间的圆形，然后将图形置入模版中，就可以得到下图的最终效果。</p>
+<p><img alt="房屋图标绘制步骤 4" loading="lazy" decoding="async" width="1000" height="305" src="/begun-blog/_astro/home-step4.CNl7e0K0_Z1Jjn5T.webp"></p>
+</li>
+</ol>
+<h3 id="齿轮图标">齿轮图标</h3>
+<p>齿轮在 UI 中一般作为设置的图标使用，也是常用图标中最难画的图标之一。</p>
+<ol>
+<li>
+<p>画一个 28pt 的大圆，然后再画一个 8pt 的小圆，置于圆的左侧。然后使用「旋转工具」，将小圆旋转中心固定到大圆的圆心中，按回车键，在弹出的对话框中选择 60° 然后点击复制按钮，生成第二个圆。之后再按 Ctrl / Command +D 重复操作 4 次，就可以得到完整的圆环。</p>
+<p><img alt="齿轮图标绘制步骤 1" loading="lazy" decoding="async" width="1000" height="247" src="/begun-blog/_astro/setting-step1.DeSKHq5y_2tRpOn.webp"></p>
+</li>
+<li>
+<p>保证周围的 6 个圆在大圆的上层(一般来说，新画的六个小圆必然在大圆上层)，并将 7 个圆全部选中，执行「减去顶层」操作。</p>
+<p><img alt="齿轮图标绘制步骤 2" loading="lazy" decoding="async" width="1000" height="350" src="/begun-blog/_astro/setting-step2.BAWmq92I_nLreY.webp"></p>
+</li>
+<li>
+<p>最后，将所有内圆角改为 2pt，再画一个直径 8pt 的内圆，然后在模版中调整到正确的位置即可，就可以得到下图的最终效果。</p>
+<p><img alt="齿轮图标绘制步骤 3" loading="lazy" decoding="async" width="1000" height="303" src="/begun-blog/_astro/setting-step3.B6G6PR92_1Tq60i.webp"></p>
+</li>
+</ol>
+<h3 id="文件图标">文件图标</h3>
+<p>文件图标也是一个很简单，但是大多数人就是做不好的图标，右下角的折角难倒了很多新手，在这里我们用一个简单的方法进行实现。</p>
+<ol>
+<li>
+<p>先画一个 20pt * 23pt 的圆角矩形(高不是偶数，后面会解释)，然后要先把右下角的缺口做出来。这里如果要使用减去顶层的方法做也可以，但我们要用一个更简单的操作，在右下角顶点上方和左侧 6pt 的位置各添加一个锚点，然后使用「删除锚点工具」删除右下角顶点的锚点，就可以得到一个倾斜的切口。</p>
+<p><img alt="文件图标绘制步骤 1" loading="lazy" decoding="async" width="1000" height="306" src="/begun-blog/_astro/file-step1.B1TcbPQF_Z28jg0O.webp"></p>
+</li>
+<li>
+<p>在右下角画一个圆角为 4pt 的矩形，然后将其中一个边与上个步骤的缺口相交，相交的部分即为折角的部分。这时候选中两个矩形，使用「形状生成器工具」(快捷键 Shift + M)，点击一下图示的部分，就会生成一个新的形状组，接着取消它们的编组，再选中多余的图形进行删除，就可以得到一个完整的折角效果。</p>
+<p><img alt="文件图标绘制步骤 2" loading="lazy" decoding="async" width="1000" height="185" src="/begun-blog/_astro/file-step2.DI8gqLH7_14LEiF.webp"></p>
+</li>
+<li>
+<p>最后，设置大圆角(4pt)和小圆角(2pt)，并在内部添加 3 个圆角矩形，再根据几何的视觉差将图标置入模版中，向下移动一个像素，就可以得到下图的最终效果。</p>
+<p><img alt="文件图标绘制步骤 3" loading="lazy" decoding="async" width="1000" height="307" src="/begun-blog/_astro/file-step3.SaUiA_H6_Z2i0iIC.webp"></p>
+</li>
+</ol>
+<h2 id="总结">总结</h2>
+<h3 id="栅格的使用">栅格的使用</h3>
+<p>针对栅格的使用，为了便于演示都给出了具体的数值，在最后一步才置入到模版中。实际上，我们应该在一开始的绘制中就在模版中进行，而往往刚开始画的图形尺寸是不能代表最终效果的。</p>
+<p>比如最后一个文件图标中，为什么是 23pt，并且偏下 1pt。是因为一开始创建 24pt 高的矩形，在完成最终效果以后会发现重心上移，而且整体偏大了(下图第一行)，这时候缩减高度才能保证视觉的稳定性(下图第二行)。而房屋屋顶的三角形，我们使用的是 28pt 撑满画布，这也是经过了不断地尝试，测试了多种宽度和圆角效果后才确定出来的，并不是一蹴而就的。</p>
+<h3 id="图形的调整">图形的调整</h3>
+<p>图形的不同角度、尺寸和比例，都会影响图标最后呈现的效果，需要我们在制作过程中保持对图形优化的态度，通过持续调整和对比找到最合适的结果。</p>
+<p>比如搜索图标，重点在于圆和矩形的比例，不同比例会带给我们截然不同的感受。</p>
+<p><img alt="风格调整" loading="lazy" decoding="async" width="1000" height="198" src="/begun-blog/_astro/style-adjust.krDVx6A8_uYAyh.webp"></p>
+<p>以及在查看图标中，圆形相切的比例不同，也决定了最终呈现的效果差异，相交越少感觉越尖锐，相交越多则感觉越圆润。</p>
+<p><img alt="风格调整" loading="lazy" decoding="async" width="1000" height="205" src="/begun-blog/_astro/style-adjust2.DbKkEaXj_m9d56.webp"></p>
+<h3 id="多种操作方式">多种操作方式</h3>
+<p>实现同一种效果，可以有非常多的操作方法，殊途同归。虽然软件只是实现设计的工具，但对工具的理解越全面越好，很多时候我们都可以尝试使用不同的方法来实现相同的效果，而不用太拘泥于一种固定的形式。</p>
+<p>比如在房子图标的绘制中，我们用的是三角形和矩形合并的形式制作的外轮廓。因为网格的存在，还可以直接通过钢笔工具绘制，自由度更高，但对我们图形把控能力的要求也更高。</p>
+<p><img alt="钢笔方式" loading="lazy" decoding="async" width="345" height="240" src="/begun-blog/_astro/way1.Dh201SgS_Z1uGLNV.webp"></p>
+<p>再比如文件图标的步骤 2 中，用的是「形状生成器工具」。如果将两个图形轮廓化，再使用路径查找器中的「分割」，也能够达到相同的效果。</p>
+<p><img alt="轮廓化方式" loading="lazy" decoding="async" width="1000" height="192" src="/begun-blog/_astro/way2.D2AEkF1r_QeuRk.webp"></p>
+<hr>
+<p>如果想要开启图标的练习，就要从这些最基础的线性图标入手，不断练习和思考如何通过正确、规范的操作制作图标。如果实在不知道要画什么，可以临摹微信、QQ 等成熟的应用工具图标。</p></div><nav class="pager" aria-label="上一篇和下一篇" data-astro-cid-n67f4zmd><a class="prev" href="/begun-blog/design/icon/draw/" data-astro-cid-n67f4zmd><small data-astro-cid-n67f4zmd>上一篇</small>图标绘制流程</a><a class="next" href="/begun-blog/design/icon/flour/" data-astro-cid-n67f4zmd><small data-astro-cid-n67f4zmd>下一篇</small>面性图标设计</a></nav><section class="comments" aria-labelledby="comments-h" data-astro-cid-nuen6n26><h2 id="comments-h" class="sr-only" data-astro-cid-nuen6n26>评论</h2><div class="waline-mount" data-server="https://begun-blog-waline.vercel.app/" data-path="/design/icon/line.html" data-astro-cid-nuen6n26><p class="loading" data-astro-cid-nuen6n26>评论加载中…</p></div></section><script type="module" src="/begun-blog/_astro/Comments.astro_astro_type_script_index_0_lang.BnUirhF4.js"></script></article><aside class="toc-col" data-astro-cid-bnohfldf><div class="toc-sticky" data-astro-cid-bnohfldf><nav class="toc" aria-label="本文目录" data-astro-cid-7k3pnqyz><p class="toc-title" data-astro-cid-7k3pnqyz>本文目录</p><ol data-astro-cid-7k3pnqyz><li class="d2" data-astro-cid-7k3pnqyz><a href="#设计注意事项" data-astro-cid-7k3pnqyz>设计注意事项</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#设计演示" data-astro-cid-7k3pnqyz>设计演示</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#搜索图标" data-astro-cid-7k3pnqyz>搜索图标</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#聊天图标" data-astro-cid-7k3pnqyz>聊天图标</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#查看图标" data-astro-cid-7k3pnqyz>查看图标</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#心形图标" data-astro-cid-7k3pnqyz>心形图标</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#卡券图标" data-astro-cid-7k3pnqyz>卡券图标</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#房屋图标" data-astro-cid-7k3pnqyz>房屋图标</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#齿轮图标" data-astro-cid-7k3pnqyz>齿轮图标</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#文件图标" data-astro-cid-7k3pnqyz>文件图标</a></li><li class="d2" data-astro-cid-7k3pnqyz><a href="#总结" data-astro-cid-7k3pnqyz>总结</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#栅格的使用" data-astro-cid-7k3pnqyz>栅格的使用</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#图形的调整" data-astro-cid-7k3pnqyz>图形的调整</a></li><li class="d3" data-astro-cid-7k3pnqyz><a href="#多种操作方式" data-astro-cid-7k3pnqyz>多种操作方式</a></li></ol></nav><script type="module">var e=[...document.querySelectorAll(`.toc a`)],t=e.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))).filter(e=>!!e);if(t.length){let n=!1,r=()=>{n=!1;let r=innerHeight*.3,i=0;t.forEach((e,t)=>{e.getBoundingClientRect().top<=r&&(i=t)}),e.forEach((e,t)=>e.classList.toggle(`active`,t===i))};addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r()}</script></div></aside></div></div></main><footer class="site-footer" data-astro-cid-hkbrpulz><div class="container foot wide" data-astro-cid-hkbrpulz><div data-astro-cid-hkbrpulz><a class="brand small" href="/begun-blog/" data-astro-cid-hkbrpulz><img src="/begun-blog/logo.svg" alt="" width="22" height="22" data-astro-cid-hkbrpulz><span data-astro-cid-hkbrpulz>咖飞</span></a><p data-astro-cid-hkbrpulz>从模型原理到 RAG、Agent 与工程落地的 AI 学习路线，以及 2019–2024 年的「古法编程」旧笔记。</p></div><nav aria-label="页脚导航" data-astro-cid-hkbrpulz><a href="/begun-blog/ai/" data-astro-cid-hkbrpulz>AI 学习路线</a><a href="/begun-blog/gufa/" data-astro-cid-hkbrpulz>古法编程</a><a href="/begun-blog/about/author/" data-astro-cid-hkbrpulz>关于</a><a href="/begun-blog/rss.xml" data-astro-cid-hkbrpulz>RSS</a><a href="https://github.com/began-zhao/begun-blog" data-astro-cid-hkbrpulz>GitHub</a></nav><p class="copy" data-astro-cid-hkbrpulz>© 2019–2026 咖飞</p></div></footer></body></html><script type="module">var e=document.querySelector(`.sidebar-box`);if(e){if(matchMedia(`(max-width: 959px)`).matches)e.open=!1;else{let t=e.querySelector(`.sidebar-scroll`),n=t?.querySelector(`[aria-current="page"]`);t&&n&&(t.scrollTop=n.getBoundingClientRect().top-t.getBoundingClientRect().top-t.clientHeight/2)}}</script>
